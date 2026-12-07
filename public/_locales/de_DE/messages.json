@@ -1,6 +1,6 @@
 {
     "extDescription": {
-        "message": "Passman - Der Passwort-Manager für NextCloud",
+        "message": "Passman - Der Passwort-Manager für Nextcloud",
         "description": "Extension description"
     },
     "search_for": {
@@ -60,7 +60,7 @@
         "description": "Toggle advanced options"
     },
     "use_generated_password": {
-        "message": "Nutze Passwort",
+        "message": "Passwort verwenden",
         "description": "Use password"
     },
     "add_hint": {
@@ -76,11 +76,11 @@
         "description": "Minimum amount of digits"
     },
     "avoid_ambiguous": {
-        "message": "Vermeide mehrdeutige Zeichen",
+        "message": "Mehrdeutige Zeichen vermeiden",
         "description": "Avoid ambiguous characters"
     },
     "require_every_character_type": {
-        "message": "Alle Zeichentypen erfordern",
+        "message": "Alle Zeichentypen erforderlich",
         "description": "Require every character type"
     },
     "use_uppercase": {
@@ -236,7 +236,7 @@
         "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
-        "message": "Aktiviere das automatische Ausfüllen von Formularen (für eine einzige passende Anmeldeinformation)",
+        "message": "Automatisches Ausfüllen von Formularen aktivieren (für eine einzige passende Anmeldeinformation)",
         "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
     },
     "enable_autosubmit": {
@@ -872,7 +872,7 @@
         "description": "Error shown when picker tab cannot save page rules"
     },
     "page_rules_search_label": {
-        "message": "Suche Regeln",
+        "message": "Suchregeln",
         "description": "Label for the page rules search input"
     },
     "page_rules_search_placeholder": {
@@ -1032,11 +1032,11 @@
         "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
     },
     "offline_cache_memory_mode_notice": {
-        "message": "Verwenden des In-Memory-Cache. Zwischengespeicherte Tresore gehen verloren, wenn das Hntergrundskript der Erweiterung neu gestartet wird; Sie werden bei Bedarf vom Server neu geladen.",
+        "message": "In-Memory-Cache wird verwendet. Zwischengespeicherte Tresore gehen verloren, wenn das Hintergrundskript der Erweiterung neu gestartet wird; sie werden bei Bedarf vom Server neu geladen.",
         "description": "Amber notice when effective offline cache backend is memory"
     },
     "offline_cache_forced_fallback_notice": {
-        "message": "Native IndexedDB ist in diesem Browserprofil nicht verfügbar (z. B. Firefox mit \"Verlauf nie merken\"). Stattdessen wird der In-Memory-Cache verwendet.",
+        "message": "Native IndexedDB ist in diesem Browserprofil nicht verfügbar (z. B. Firefox mit \"Verlauf nie merken\"). Stattdessen wird der In-Memory-Cache verwendet.",
         "description": "Amber notice when IndexedDB was requested but blocked"
     },
     "offline_cache_size_memory_note": {
@@ -1104,7 +1104,7 @@
         "description": "Error toast when removing a server connection fails"
     },
     "setup_dev_warning": {
-        "message": "Diese überarbeitete Version befindet sich noch in der aktiven Entwicklung. Es kann daher zu Anfangsschwierigkeiten kommen.$BR$Wenn Sie Fehler finden, erstellen Sie bitte ein  Issue auf $LINK_START$GitHub$LINK_END$.",
+        "message": "Diese überarbeitete Version befindet sich noch in der aktiven Entwicklung. Es kann daher zu Anfangsschwierigkeiten kommen.$BR$Wenn Sie Fehler finden, erstellen Sie bitte ein Issue auf $LINK_START$GitHub$LINK_END$.",
         "description": "Development warning shown on the setup welcome screen"
     },
     "set_extension_unlock_password": {
@@ -1148,7 +1148,7 @@
         "description": "Checkbox label to enable unlocking the extension without entering the password automatically when the browser starts"
     },
     "enable_auto_unlock_description": {
-        "message": "Die Erweiterung bleibt auch nach einem Browserneustart entsperrt, ohne Ihr Entsperrpasswort zu speichern. Jeder, der Code in dieser Erweiterung ausführen oder dieses Browserprofil von der Festplatte lesen kann, hat dann ohne Passwort Zugriff auf Ihre Tresordaten. Es ist vergleichbar mit der Option „Angemeldet bleiben“ des Betriebssystems.",
+        "message": "Die Erweiterung bleibt auch nach einem Browserneustart entsperrt, ohne Ihr Entsperrpasswort zu speichern. Jeder, der Code in dieser Erweiterung ausführen oder dieses Browserprofil von der Festplatte lesen kann, hat dann ohne Passwort Zugriff auf Ihre Tresordaten. Es ist vergleichbar mit der Option \"Angemeldet bleiben\" des Betriebssystems.",
         "description": "Trade-off hint under the auto-unlock checkbox"
     },
     "enable_auto_unlock_lock_note": {
@@ -1556,7 +1556,7 @@
         "description": "Extended settings section title for console log level"
     },
     "logging_settings_description": {
-        "message": "Minimale Protokollierungsstufe für diese Erweiterung. Niedrigere Stufen enthalten mehr Details. Standardmäßig ist für den Produktivbetrieb die Stufe „Fehler“ eingestellt.",
+        "message": "Minimale Protokollierungsstufe für diese Erweiterung. Niedrigere Stufen enthalten mehr Details. Standardmäßig ist für den Produktivbetrieb die Stufe \"Fehler\" eingestellt.",
         "description": "Description under the logging settings section"
     },
     "log_level": {
@@ -1636,7 +1636,7 @@
         "description": "Summary counts of a vault recovery scan report"
     },
     "vault_recovery_broken_hint": {
-        "message": "Defekte Anmeldeinformationen konnten mit keinem der angegebenen Passwörter entschlüsselt werden und werden von diesem Tool nicht repariert. Möglicherweise wird  eine manuelle Wiederherstellung nach einer Überarbeitung oder Hilfe von der Passman-Serveradministration benötigt.",
+        "message": "Defekte Anmeldeinformationen konnten mit keinem der angegebenen Passwörter entschlüsselt werden und werden von diesem Tool nicht repariert. Möglicherweise wird eine manuelle Wiederherstellung nach einer Überarbeitung oder Hilfe von der Passman-Serveradministration benötigt.",
         "description": "Explanation shown next to broken/unrecoverable credentials in the vault recovery tool"
     },
     "vault_recovery_broken_fields": {

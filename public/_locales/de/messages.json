@@ -1,6 +1,6 @@
 {
     "extDescription": {
-        "message": "Passman - Der Passwort-Manager für NextCloud",
+        "message": "Passman - Der Passwort-Manager für Nextcloud",
         "description": "Extension description"
     },
     "search_for": {
@@ -72,7 +72,7 @@
         "description": "Password length"
     },
     "min_digits": {
-        "message": "Minimum der Anzahl Nummern",
+        "message": "Mindestanzahl an Ziffern",
         "description": "Minimum amount of digits"
     },
     "avoid_ambiguous": {
@@ -168,7 +168,7 @@
         "description": "Detected changed password for user"
     },
     "browser_action_title_login": {
-        "message": "Passman -  $CREDENTIAL_AMOUNT$ $PLURAL$ Zugangsdaten für diese Seite gefunden",
+        "message": "Passman - $CREDENTIAL_AMOUNT$ $PLURAL$ für diese Seite gefunden",
         "description": "String for the browser action"
     },
     "browser_action_title_locked": {
@@ -848,7 +848,7 @@
         "description": "Label that shows current origin in picker tab"
     },
     "page_rules_picker_intro": {
-        "message": "Passen Sie an, wie sich Passman auf dieser Seite verhält.",
+        "message": "Verhalten von Passman auf dieser Seite anpassen.",
         "description": "Intro text for picker page rules tab"
     },
     "page_rules_picker_reset": {
@@ -872,7 +872,7 @@
         "description": "Error shown when picker tab cannot save page rules"
     },
     "page_rules_search_label": {
-        "message": "Suche Regeln",
+        "message": "Suchregeln",
         "description": "Label for the page rules search input"
     },
     "page_rules_search_placeholder": {
@@ -880,7 +880,7 @@
         "description": "Placeholder for the page rules search input"
     },
     "page_rules_no_results": {
-        "message": "Es wurden keine Seitenregeln gefunden, die Ihrer Suche entsprechen",
+        "message": "Keine Seitenregeln gefunden, die der Suche entsprechen",
         "description": "Shown when no rules match the applied filter"
     },
     "page_rules_cancel_edit": {
@@ -1032,11 +1032,11 @@
         "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
     },
     "offline_cache_memory_mode_notice": {
-        "message": "Verwenden des In-Memory-Cache. Zwischengespeicherte Tresore gehen verloren, wenn das Hntergrundskript der Erweiterung neu gestartet wird; Sie werden bei Bedarf vom Server neu geladen.",
+        "message": "In-Memory-Cache wird verwendet. Zwischengespeicherte Tresore gehen verloren, wenn das Hintergrundskript der Erweiterung neu gestartet wird; sie werden bei Bedarf vom Server neu geladen.",
         "description": "Amber notice when effective offline cache backend is memory"
     },
     "offline_cache_forced_fallback_notice": {
-        "message": "Native IndexedDB ist in diesem Browserprofil nicht verfügbar (z. B. Firefox mit \"Verlauf nie merken\"). Stattdessen wird der In-Memory-Cache verwendet.",
+        "message": "Native IndexedDB ist in diesem Browserprofil nicht verfügbar (z. B. Firefox mit \"Verlauf nie merken\"). Stattdessen wird der In-Memory-Cache verwendet.",
         "description": "Amber notice when IndexedDB was requested but blocked"
     },
     "offline_cache_size_memory_note": {
@@ -1148,7 +1148,7 @@
         "description": "Checkbox label to enable unlocking the extension without entering the password automatically when the browser starts"
     },
     "enable_auto_unlock_description": {
-        "message": "Die Erweiterung bleibt auch nach einem Browserneustart entsperrt, ohne dein Entsperrpasswort zu speichern. Jeder, der Code in dieser Erweiterung ausführen oder dieses Browserprofil von der Festplatte lesen kann, hat dann ohne Passwort Zugriff auf deine Tresordaten. Es ist vergleichbar mit der Option “Angemeldet bleiben“ des Betriebssystems.",
+        "message": "Die Erweiterung bleibt auch nach einem Browserneustart entsperrt, ohne dein Entsperrpasswort zu speichern. Jeder, der Code in dieser Erweiterung ausführen oder dieses Browserprofil von der Festplatte lesen kann, hat dann ohne Passwort Zugriff auf deine Tresordaten. Es ist vergleichbar mit der Option \"Angemeldet bleiben\" des Betriebssystems.",
         "description": "Trade-off hint under the auto-unlock checkbox"
     },
     "enable_auto_unlock_lock_note": {
@@ -1564,7 +1564,7 @@
         "description": "Label for extension console log level dropdown"
     },
     "log_level_debug": {
-        "message": "Debuggern",
+        "message": "Debuggen",
         "description": "Log level option: debug"
     },
     "log_level_log": {
@@ -1636,7 +1636,7 @@
         "description": "Summary counts of a vault recovery scan report"
     },
     "vault_recovery_broken_hint": {
-        "message": "Defekte Anmeldeinformationen konnten mit keinem der angegebenen Passwörter entschlüsselt werden und werden von diesem Tool nicht repariert. Möglicherweise wird  eine manuelle Wiederherstellung nach einer Überarbeitung oder Hilfe von der Passman-Serveradministration benötigt.",
+        "message": "Defekte Anmeldeinformationen konnten mit keinem der angegebenen Passwörter entschlüsselt werden und werden von diesem Tool nicht repariert. Möglicherweise wird eine manuelle Wiederherstellung nach einer Überarbeitung oder Hilfe von der Passman-Serveradministration benötigt.",
         "description": "Explanation shown next to broken/unrecoverable credentials in the vault recovery tool"
     },
     "vault_recovery_broken_fields": {
@@ -1788,7 +1788,7 @@
         "description": "Summary counts after a vault recovery repair"
     },
     "vault_recovery_preferred_password_updated": {
-        "message": "Ihr Standard-Tresor-Passwort wurde auf das bevorzugte Passwort aktualisiert.",
+        "message": "Dein Standard-Tresor-Passwort wurde auf das bevorzugte Passwort aktualisiert.",
         "description": "Shown after the stored default vault password was migrated to the preferred candidate"
     },
     "vault_recovery_back_home": {
@@ -1860,7 +1860,7 @@
         "description": "Pinned safety warning shown before creating a new vault in the vault recovery tool"
     },
     "vault_recovery_write_warning_json": {
-        "message": "Hierdurch wird nur eine Datei zum Download in Ihrem Browser erstellt. Es wird nichts hochgeladen und der ursprüngliche Tresor wird nicht geändert.",
+        "message": "Hierdurch wird nur eine Datei zum Download im Browser erstellt. Es wird nichts hochgeladen und der ursprüngliche Tresor wird nicht geändert.",
         "description": "Pinned safety warning shown before downloading a Passman JSON export in the vault recovery tool"
     },
     "vault_recovery_create_vault_button": {
