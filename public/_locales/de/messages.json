@@ -204,7 +204,7 @@
         "description": "Mark credential password as compromised"
     },
     "refresh_timer": {
-        "message": "Aktualisierungstimer",
+        "message": "Aktualisierungstimer [s]",
         "description": "Password"
     },
     "website_credential_filter_options": {
@@ -232,7 +232,7 @@
         "description": "Checkbox label for ignoring the url path when matching credentials to websites"
     },
     "ignore_page": {
-        "message": "Diese Seite ignorieren, wenn Zugangsdaten vorschlagen werden",
+        "message": "Diese Seite ignorieren, wenn Zugangsdaten vorgeschlagen werden",
         "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
@@ -252,7 +252,7 @@
         "description": "Disable auto fill of forms"
     },
     "ignore_site_placeholder": {
-        "message": "Zu ignorierende Domain oder TLD eingeben und Eingabe betätigen ",
+        "message": "Zu ignorierende Domain oder TLD eingeben und ↵ drücken",
         "description": "Disable auto fill of forms"
     },
     "enable_password_picker": {
@@ -308,7 +308,7 @@
         "description": "Site ignored"
     },
     "url_ignored": {
-        "message": "URL ignorieren",
+        "message": "URL ignoriert",
         "description": "URL ignored"
     },
     "update": {
@@ -352,7 +352,7 @@
         "description": "Default vault"
     },
     "default_vault_desc": {
-        "message": "Wähle den Tresor aus, den du mit dem Browser synchronisieren möchten.",
+        "message": "Wähle den Tresor aus, den du mit dem Browser synchronisieren möchtest.",
         "description": "Select the vault that you want to keep in sync with the webbrowser."
     },
     "enter_master_password": {
@@ -444,7 +444,7 @@
         "description": "Finish"
     },
     "done_donate": {
-        "message": "Wenn du Passman magst, vergesse nicht zu Spenden",
+        "message": "Wenn du Passman magst, vergiss nicht zu spenden",
         "description": "If you like, don't forget to donate"
     },
     "close": {
@@ -484,7 +484,7 @@
         "description": "Select default vault"
     },
     "ignored_sites": {
-        "message": "Ignoriere Seiten / URLs",
+        "message": "Ignorierte Seiten / URLs",
         "description": "Ignored sites"
     },
     "disable_page": {
@@ -652,7 +652,7 @@
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
-        "message": "Browser-extension sperren",
+        "message": "Browser-Extension sperren",
         "description": "Title on the PayPal button"
     },
     "extension_locked": {
@@ -688,7 +688,7 @@
         "description": "Amount of the credentials in the database"
     },
     "auto_login": {
-        "message": "Passman protokolliert dich als $USERNAME$",
+        "message": "Passman meldet dich als $USERNAME$ an",
         "description": "Amount of the credentials in the database"
     },
     "vault": {
@@ -1536,11 +1536,11 @@
         "description": "Help text for doorhanger gravity setting"
     },
     "doorhanger_gravity_top_right": {
-        "message": "Oben links",
+        "message": "Oben rechts",
         "description": "Doorhanger gravity option"
     },
     "doorhanger_gravity_top_left": {
-        "message": "Oben rechts",
+        "message": "Oben links",
         "description": "Doorhanger gravity option"
     },
     "doorhanger_gravity_bottom_right": {
@@ -1720,7 +1720,7 @@
         "description": "Vault recovery credential kind: shared with the current user by someone else"
     },
     "vault_recovery_strategy_rewrap_owned": {
-        "message": "Bitte mit dem neuen Passwort anmelden",
+        "message": "Mit dem bevorzugten Passwort erneut verschlüsseln",
         "description": "Vault recovery repair strategy: rewrap_owned"
     },
     "vault_recovery_strategy_rewrap_shared_by_us_wrapper": {

@@ -232,7 +232,7 @@
         "description": "Checkbox label for ignoring the url path when matching credentials to websites"
     },
     "ignore_page": {
-        "message": "Ignoriere diese Seite, wenn Anmeldeinformationen vorschlagen werden",
+        "message": "Diese Seite ignorieren, wenn Anmeldeinformationen vorgeschlagen werden",
         "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
@@ -252,7 +252,7 @@
         "description": "Disable auto fill of forms"
     },
     "ignore_site_placeholder": {
-        "message": "Geben Sie eine Domäne oder eine TLD ein, die ignoriert werden soll und drücken Sie↵",
+        "message": "Geben Sie eine Domäne oder eine TLD ein, die ignoriert werden soll, und drücken Sie ↵",
         "description": "Disable auto fill of forms"
     },
     "enable_password_picker": {
@@ -452,7 +452,7 @@
         "description": "Close"
     },
     "prev": {
-        "message": "Vorher",
+        "message": "Vorherige",
         "description": "Previous"
     },
     "back": {
@@ -476,7 +476,7 @@
         "description": "Donate"
     },
     "nextcloud_settings": {
-        "message": "Servereinstellungen für Nextcloud / ownCloud ",
+        "message": "Servereinstellungen für Nextcloud / ownCloud",
         "description": "Nextcloud / ownCloud server settings"
     },
     "select_default_vault": {
@@ -652,7 +652,7 @@
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
-        "message": "Sperre Erweiterung",
+        "message": "Erweiterung sperren",
         "description": "Title on the PayPal button"
     },
     "extension_locked": {
@@ -1304,7 +1304,7 @@
         "description": "GitHub product / platform name"
     },
     "click_to_auto_fill": {
-        "message": "Klicken, zum automatischen ausfüllen",
+        "message": "Klicken, um automatisch auszufüllen",
         "description": "Tooltip on a password picker credential to auto-fill the form"
     },
     "add_a_tag": {
@@ -1644,7 +1644,7 @@
         "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
     },
     "vault_recovery_preview_title": {
-        "message": "Details wiederherstellen",
+        "message": "Wiederhergestellte Details",
         "description": "Heading of the expanded recovered-credential preview in the vault recovery scan results"
     },
     "vault_recovery_preview_empty": {
