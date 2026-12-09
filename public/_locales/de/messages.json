@@ -744,7 +744,7 @@
         "description": "Column header for file size in files table"
     },
     "error_file_upload_popup": {
-        "message": "Leider wird das Hochladen von Dateien im Popup-Fenster nicht unterstützt.",
+        "message": "Leider wird das Hochladen von Dateien im Pop-Up-Fenster nicht unterstützt.",
         "description": "Error message when trying to upload a file in the popup"
     },
     "error_file_upload_popup_2": {
@@ -812,7 +812,7 @@
         "description": "Label for page rule URL input"
     },
     "page_rules_url_placeholder": {
-        "message": "beispiel.de",
+        "message": "example.org",
         "description": "Placeholder for page rule URL input"
     },
     "page_rules_new_rule": {
