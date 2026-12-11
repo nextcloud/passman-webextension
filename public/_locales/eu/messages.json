@@ -1,6 +1,6 @@
 {
     "extDescription": {
-        "message": "Passman - NextCloud / ownCloud-entzako pasahitz-kudeatzailea",
+        "message": "Passman - Nextcloud-erako pasahitz-kudeatzailea",
         "description": "Extension description"
     },
     "search_for": {
@@ -15,9 +15,9 @@
         "message": "Ez da kredentzialik aurkitu",
         "description": "No credentials found for the current site"
     },
-    "notes": {
-        "message": "Oharrak",
-        "description": "No credentials found for the current site"
+    "description": {
+        "message": "Deskribapena",
+        "description": "Credential notes / description"
     },
     "invalid_response_from_server": {
         "message": "Zerbitzariaren erantzun baliogabea: [$STATUS_CODE$] $STATUS_TEXT$",
@@ -31,9 +31,21 @@
         "message": "Gorde gunea",
         "description": "Save site"
     },
+    "generator": {
+        "message": "Sortzailea",
+        "description": "Password generator menu entry"
+    },
     "password_generator": {
         "message": "Pasahitz-sortzailea",
         "description": "Password generator"
+    },
+    "password_generation_settings": {
+        "message": "Pasahitzak sortzeko ezarpenak",
+        "description": "Settings for the password generator"
+    },
+    "toggle_extended_password_settings": {
+        "message": "Txandakatu pasahitzaren ezarpen hedatuak",
+        "description": "Toggle extended password settings"
     },
     "generate_password": {
         "message": "Sortu pasahitza",
@@ -71,6 +83,22 @@
         "message": "Egin karaktere mota guztiak beharrezko",
         "description": "Require every character type"
     },
+    "use_uppercase": {
+        "message": "Erabili letra maiuskulak",
+        "description": "Use uppercase letters"
+    },
+    "use_lowercase": {
+        "message": "Erabili letra minuskulak",
+        "description": "Use lowercase letters"
+    },
+    "use_digits": {
+        "message": "Erabili digituak",
+        "description": "Use digits"
+    },
+    "use_special_chars": {
+        "message": "Erabili karaktere bereziak",
+        "description": "Use special characters"
+    },
     "add_account": {
         "message": "Gehitu kontua",
         "description": "Add account"
@@ -88,20 +116,40 @@
         "description": "Username"
     },
     "email": {
-        "message": "E-maila",
+        "message": "Posta elektronikoa",
         "description": "E-mail"
     },
     "add": {
         "message": "Gehitu",
         "description": "Add"
     },
+    "credential_changed": {
+        "message": "Kredentziala aldatu da",
+        "description": "Credential changed"
+    },
     "credential_created": {
         "message": "Kredentzialak sortuta",
         "description": "Credential created"
     },
+    "credentials_expires": {
+        "message": "Kredentziala iraungitzen da",
+        "description": "Credential expires"
+    },
+    "expire_date": {
+        "message": "Iraungitze-data",
+        "description": "Credential password expiration date"
+    },
+    "no_expire_date": {
+        "message": "Ez da iraungitze-datarik ezarri",
+        "description": "No expiration date set for the credential password"
+    },
     "url": {
         "message": "URLa",
         "description": "URL"
+    },
+    "tags": {
+        "message": "Etiketak",
+        "description": "Tags"
     },
     "password": {
         "message": "Pasahitza",
@@ -131,29 +179,49 @@
         "message": "URL aldaketa detektatu da honentzat:",
         "description": "Detected changed URL for"
     },
+    "edit_credential": {
+        "message": "Editatu kredentziala",
+        "description": "Edit credential button label for the edit credential page"
+    },
+    "create_new_credential": {
+        "message": "Sortu kredentzial berria",
+        "description": "Create new credential button label for the new credential page"
+    },
     "credential": {
-        "message": "kredentzial",
-        "description": "credential"
+        "message": "Kredentziala",
+        "description": "Credential singular form"
     },
     "credentials": {
-        "message": "kredentzial",
-        "description": "credentials"
+        "message": "Kredentzialak",
+        "description": "Credentials menu item label"
+    },
+    "compromised_notice": {
+        "message": "Pasahitz hau arriskuan dago. Abisu hau pasahitza aldatuta soilik ken dezakezu.",
+        "description": "Credential compromised notice"
+    },
+    "mark_compromised": {
+        "message": "Markatu arriskuan dagoela",
+        "description": "Mark credential password as compromised"
     },
     "refresh_timer": {
         "message": "Freskatu tenporizadorea [s]",
         "description": "Password"
     },
+    "website_credential_filter_options": {
+        "message": "Webguneetako kredentzialak iragazteko aukerak",
+        "description": "Label for the settings section about modifying default credential matching behavior for all websites"
+    },
     "ignore_protocol": {
         "message": "Ezikusi protokoloa gunearen bat-etortzerako",
-        "description": "Ignore protocol for site matching"
+        "description": "Checkbox label for ignoring the url protocol when matching credentials to websites"
     },
     "ignore_subdomain": {
-        "message": "Ezikusi azpidomeinua guneraren bat-etortzerako",
-        "description": "Password"
+        "message": "Ezikusi azpidomeinua gunearen bat-etortzerako",
+        "description": "Checkbox label for ignoring the url subdomain when matching credentials to websites"
     },
     "ignore_port": {
         "message": "Ezikusi ataka gunearen bat-etortzerako",
-        "description": "Ignore port for site matching"
+        "description": "Checkbox label for ignoring the url port when matching credentials to websites"
     },
     "http_warning": {
         "message": "HTTP erabiltzen ari zara! Saio hasierako kredentzialak testu arrunt bezala bidaliko dira. Zure Passman kredentzialek enkriptatuta jarraitzen dute.",
@@ -161,14 +229,18 @@
     },
     "ignore_path": {
         "message": "Ezikusi bide-izena gunearen bat-etortzerako",
-        "description": "Ignore path for site matching"
+        "description": "Checkbox label for ignoring the url path when matching credentials to websites"
+    },
+    "ignore_page": {
+        "message": "Ezikusi orri hau kredentzialak iradokitzean",
+        "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
-        "message": "Gaitu formularioak automatikoki betetzea",
-        "description": "Disable auto fill of forms"
+        "message": "Gaitu formularioen betetze automatikoa (bat datorren kredentzial bakarra dagoenean)",
+        "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
     },
     "enable_autosubmit": {
-        "message": "Gaitu formularioak automatikoki betetzea kontua aukeratu ondoren",
+        "message": "Gaitu formularioak automatikoki bidaltzea kontua aukeratu ondoren",
         "description": "Enable form auto submit"
     },
     "enable_update_url": {
@@ -180,12 +252,12 @@
         "description": "Disable auto fill of forms"
     },
     "ignore_site_placeholder": {
-        "message": "Sartu domeinu edo TLD bat ez ikusia egiteko eta sakatu ↵",
+        "message": "Sartu domeinu edo TLD bat ezikusia egiteko eta sakatu  ",
         "description": "Disable auto fill of forms"
     },
     "enable_password_picker": {
-        "message": "Gaitu pasahitz-hautatzailea",
-        "description": "Disable password picker"
+        "message": "Gaitu pasahitz-hautatzailearen geruza pasahitzak hautatzeko / formularioak betetzeko",
+        "description": "Setting label for whether to enable the password picker in-page-overlay for selecting passwords / filling forms"
     },
     "password_picker_gotolist": {
         "message": "Pasahitz bat aurkitzen denean, joan zerrendara, ez azken fitxa aktibora",
@@ -219,12 +291,24 @@
         "message": "Kredentziala eguneratuta",
         "description": "updated, lowercase"
     },
+    "credential_update_error": {
+        "message": "Errore bat gertatu da kredentziala eguneratzean",
+        "description": "An error occurred while updating the credential"
+    },
+    "credential_create_error": {
+        "message": "Errore bat gertatu da kredentziala sortzean",
+        "description": "An error occurred while creating the credential"
+    },
+    "open_options_page": {
+        "message": "Ireki aukeren orria",
+        "description": "Open options page button label for the browser extension options page"
+    },
     "site_ignored": {
         "message": "Gune ezikusia",
         "description": "Site ignored"
     },
     "url_ignored": {
-        "message": "URLa ez ikusi eginda",
+        "message": "URLa ezikusi eginda",
         "description": "URL ignored"
     },
     "update": {
@@ -244,7 +328,7 @@
         "description": "Search credentials"
     },
     "welcome_to_passman": {
-        "message": "Ongi etorri Pass web hedapenera",
+        "message": "Ongi etorri Passman web-hedapenera",
         "description": "Intro at the setup"
     },
     "server_url": {
@@ -253,11 +337,11 @@
     },
     "begin": {
         "message": "Has gaitezen!",
-        "description": "Let's begin!"
+        "description": "Primary CTA on the setup welcome screen"
     },
     "intro_text": {
-        "message": "Morroi honek hedapena konfiguratu eta zure pasahitz guztiak sinkronizatuta edukitzeko urratsetatik gidatuko zaitu.",
-        "description": "Cancel"
+        "message": "Zure Nextcloud pasahitzak, nabigatzailean prest. Konfigurazio labur batek hedapen hau zure Passman gordailura konektatzen du.",
+        "description": "Supporting sentence under the setup welcome title"
     },
     "cancel": {
         "message": "Utzi",
@@ -295,9 +379,41 @@
         "message": "Eremu pertsonalizatuak",
         "description": "Custom fields"
     },
+    "custom_fields_types_text": {
+        "message": "Testua",
+        "description": "Custom field type text"
+    },
+    "custom_fields_types_password": {
+        "message": "Pasahitza",
+        "description": "Custom field type password"
+    },
+    "custom_fields_types_file": {
+        "message": "Fitxategia",
+        "description": "Custom field type file"
+    },
+    "custom_fields_header_add": {
+        "message": "Gehitu eremua",
+        "description": "Custom field add"
+    },
+    "custom_fields_header_label": {
+        "message": "Eremuaren etiketa",
+        "description": "Custom field label"
+    },
+    "custom_fields_header_value": {
+        "message": "Eremuaren balioa",
+        "description": "Custom field value"
+    },
+    "custom_fields_header_type": {
+        "message": "Eremu mota",
+        "description": "Custom field type"
+    },
+    "custom_fields_error_no_file_selected": {
+        "message": "Ez da fitxategirik hautatu",
+        "description": "Custom field no file selected"
+    },
     "general": {
         "message": "Orokorra",
-        "description": "Custom fields"
+        "description": "Credential edit general section"
     },
     "value": {
         "message": "Balioa",
@@ -356,7 +472,7 @@
         "description": "Continue"
     },
     "donate": {
-        "message": "Donazioa egin",
+        "message": "Dohaintza egin",
         "description": "Donate"
     },
     "nextcloud_settings": {
@@ -419,6 +535,42 @@
         "message": "OTP",
         "description": "One time password"
     },
+    "otp_configuration_invalid": {
+        "message": "OTP konfigurazio baliogabea",
+        "description": "Invalid one time password configuration"
+    },
+    "otp_secret": {
+        "message": "OTP sekretua",
+        "description": "OTP secret"
+    },
+    "otp_clear_all": {
+        "message": "Garbitu OTP konfigurazioa",
+        "description": "Clear OTP configuration"
+    },
+    "issuer": {
+        "message": "Jaulkitzailea",
+        "description": "OTP issuer"
+    },
+    "type": {
+        "message": "Mota",
+        "description": "OTP type"
+    },
+    "digits": {
+        "message": "Digituak",
+        "description": "OTP digits"
+    },
+    "period": {
+        "message": "Aldia",
+        "description": "OTP period"
+    },
+    "algorithm": {
+        "message": "Algoritmoa",
+        "description": "OTP algorithm"
+    },
+    "files": {
+        "message": "Fitxategiak",
+        "description": "Credential files"
+    },
     "settings": {
         "message": "Ezarpenak",
         "description": "Settings"
@@ -443,9 +595,17 @@
         "message": "Bilatu",
         "description": "Search"
     },
+    "type_to_search": {
+        "message": "Idatzi bilatzeko",
+        "description": "Type to search placeholder for the search input"
+    },
     "credential_deleted": {
         "message": "Kredentziala ezabatuta",
         "description": "Credential deleted"
+    },
+    "mark_credential_deleted": {
+        "message": "Markatu kredentziala ezabatuta gisa",
+        "description": "Mark credential as deleted button label"
     },
     "select_password_picker_default_tab": {
         "message": "Pasahitz-hautatzaileak kredentzialik ezin badu aurkitu, hona joango da:",
@@ -466,6 +626,10 @@
     "reset_extension": {
         "message": "Berrezarri hedapena",
         "description": "Search"
+    },
+    "reset_settings": {
+        "message": "Berrezarri ezarpenak",
+        "description": "Reset settings button label"
     },
     "iam_sure": {
         "message": "Bai, ziur nago!",
@@ -501,7 +665,11 @@
     },
     "unlock": {
         "message": "Desblokeatu",
-        "description": "Unlock"
+        "description": "Unlock button label"
+    },
+    "unlock_without_refresh": {
+        "message": "Desblokeatu freskatu gabe",
+        "description": "Unlock without refresh button label"
     },
     "credentials_found_for_site": {
         "message": " $AMOUNT$ kredentzial aurkitu ditugu gune honentzat",
@@ -534,6 +702,1262 @@
     "text": {
         "message": "testua",
         "description": "To describe a textual input field"
+    },
+    "copy_to_clipboard": {
+        "message": "Kopiatu $FIELDNAME$ arbelera",
+        "description": "Copy to clipboard"
+    },
+    "files_upload_box_text": {
+        "message": "$START_HTML_TAG$Egin klik igotzeko$END_HTML_TAG$ edo arrastatu eta jaregin",
+        "description": "Text shown in the drag and drop upload box"
+    },
+    "files_any_type_info": {
+        "message": "Edozein fitxategi mota",
+        "description": "File type info shown in the drag and drop upload box"
+    },
+    "files_upload_succeeded": {
+        "message": "Fitxategia behar bezala igo da",
+        "description": "Shown when a file has been successfully uploaded"
+    },
+    "files_upload_failed": {
+        "message": "Ezin izan da fitxategia igo",
+        "description": "Shown when a file upload has failed"
+    },
+    "files_deletion_succeeded": {
+        "message": "Fitxategia behar bezala ezabatu da",
+        "description": "Shown when a file has been successfully deleted"
+    },
+    "files_deletion_failed": {
+        "message": "Ezin izan da fitxategia ezabatu",
+        "description": "Shown when a file deletion has failed"
+    },
+    "files_header_name": {
+        "message": "Fitxategi-izena",
+        "description": "Column header for file name in files table"
+    },
+    "files_header_created": {
+        "message": "Sortze-data",
+        "description": "Column header for creation date in files table"
+    },
+    "files_header_size": {
+        "message": "Tamaina",
+        "description": "Column header for file size in files table"
+    },
+    "error_file_upload_popup": {
+        "message": "Zoritxarrez, laster-leihoan ezin da fitxategirik igo.",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "error_file_upload_popup_2": {
+        "message": "Erabili web-hedapenaren aukeren orria edo beste bezero bat fitxategiak gehitzeko.",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "clear_tab_url_filter": {
+        "message": "Garbitu fitxaren URL iragazkia",
+        "description": "Clear tab url filter button label"
+    },
+    "no_matching_credentials": {
+        "message": "Ez dago bat datorren kredentzialik",
+        "description": "No matching credentials"
+    },
+    "update_default_settings": {
+        "message": "Eguneratu ezarpen lehenetsiak",
+        "description": "Update default settings button label"
+    },
+    "save_settings": {
+        "message": "Gorde ezarpenak",
+        "description": "Save settings button label"
+    },
+    "extended_settings": {
+        "message": "Ezarpen hedatuak",
+        "description": "Extended settings"
+    },
+    "extended_settings_description": {
+        "message": "Konfiguratu ezarpen hedatu globalak",
+        "description": "Extended settings card description"
+    },
+    "nextcloud_server_setup": {
+        "message": "Nextcloud zerbitzariaren konfigurazioa",
+        "description": "Nextcloud server setup"
+    },
+    "nextcloud_server_setup_description": {
+        "message": "Konfiguratu zure Nextcloud zerbitzaria eta gordailuko kredentzialak",
+        "description": "Nextcloud server setup card description"
+    },
+    "setup_server_step_title": {
+        "message": "Konektatu zure zerbitzaria",
+        "description": "Hero title on the initial Nextcloud server setup step"
+    },
+    "setup_server_step_intro": {
+        "message": "Hasi saioa Nextcloud-en eta, ondoren, aukeratu nabigatzaile honek sinkronizatuta mantendu behar duen Passman gordailua.",
+        "description": "Supporting sentence on the initial Nextcloud server setup step"
+    },
+    "page_rules": {
+        "message": "Orri-arauak",
+        "description": "Page rules"
+    },
+    "page_rules_description": {
+        "message": "Konfiguratu orri jakin batzuetarako arauak hedapenaren portaera globala pertsonalizatzeko. Oraingoz domeinuetarako soilik dago eginda, ez bide-izen zehatzetarako (etorkizunean etor daiteke).",
+        "description": "Page rules card description"
+    },
+    "page_rules_existing_rules": {
+        "message": "Gordetako orri-arauak",
+        "description": "Heading for the list of saved page rules"
+    },
+    "page_rules_no_rules": {
+        "message": "Oraindik ez da orri-araurik definitu",
+        "description": "Shown when there are no page rules"
+    },
+    "page_rules_url_label": {
+        "message": "Orriaren URLa",
+        "description": "Label for page rule URL input"
+    },
+    "page_rules_url_placeholder": {
+        "message": "example.com",
+        "description": "Placeholder for page rule URL input"
+    },
+    "page_rules_new_rule": {
+        "message": "Arau berria",
+        "description": "Label for creating a new page rule"
+    },
+    "page_rules_save_rule": {
+        "message": "Gorde araua",
+        "description": "Label for saving a new page rule"
+    },
+    "page_rules_update_rule": {
+        "message": "Eguneratu araua",
+        "description": "Label for updating an existing page rule"
+    },
+    "page_rules_delete_rule": {
+        "message": "Ezabatu araua",
+        "description": "Label for deleting a page rule"
+    },
+    "page_rules_rule_saved": {
+        "message": "Orri-araua gorde da",
+        "description": "Success notification when saving a page rule"
+    },
+    "page_rules_rule_deleted": {
+        "message": "Orri-araua ezabatu da",
+        "description": "Success notification when deleting a page rule"
+    },
+    "page_rules_override_section": {
+        "message": "Gainidatzi ezarpen globalak",
+        "description": "Heading for page rule override settings"
+    },
+    "page_rules_picker_current_site": {
+        "message": "Uneko gunea",
+        "description": "Label that shows current origin in picker tab"
+    },
+    "page_rules_picker_intro": {
+        "message": "Doitu Passmanek orri honetan nola jokatzen duen.",
+        "description": "Intro text for picker page rules tab"
+    },
+    "page_rules_picker_reset": {
+        "message": "Berrezarri aldaketak",
+        "description": "Reset button label in picker page rules tab"
+    },
+    "page_rules_picker_loading": {
+        "message": "Orriaren ezarpenak kargatzen…",
+        "description": "Loading label for picker page rules tab"
+    },
+    "page_rules_picker_retry": {
+        "message": "Saiatu berriro",
+        "description": "Retry button label for picker page rules tab"
+    },
+    "page_rules_picker_load_error": {
+        "message": "Ezin dira gune honetako orri-arauak kargatu",
+        "description": "Error shown when picker tab cannot fetch page rules"
+    },
+    "page_rules_picker_save_error": {
+        "message": "Ezin izan dira orri-arauak gorde",
+        "description": "Error shown when picker tab cannot save page rules"
+    },
+    "page_rules_search_label": {
+        "message": "Bilatu arauak",
+        "description": "Label for the page rules search input"
+    },
+    "page_rules_search_placeholder": {
+        "message": "Iragazi URLaren arabera…",
+        "description": "Placeholder for the page rules search input"
+    },
+    "page_rules_no_results": {
+        "message": "Ez dago zure bilaketarekin bat datorren orri-araurik",
+        "description": "Shown when no rules match the applied filter"
+    },
+    "page_rules_cancel_edit": {
+        "message": "Bertan behera utzi",
+        "description": "Button label to go back to the page rules list"
+    },
+    "page_rules_use_global": {
+        "message": "Erabili ezarpen globala",
+        "description": "Select option label for inheriting from global settings"
+    },
+    "page_rules_force_enable": {
+        "message": "Behartu gaitzea",
+        "description": "Select option label for forcing setting to enabled"
+    },
+    "page_rules_force_disable": {
+        "message": "Behartu desgaitzea",
+        "description": "Select option label for forcing setting to disabled"
+    },
+    "page_rules_selected_rule": {
+        "message": "Une honetan editatzen: $PAGE_URL$",
+        "description": "Indicator for the page rule that is being edited"
+    },
+    "page_rules_url_required": {
+        "message": "Orriaren URLa derrigorrezkoa da",
+        "description": "Error message when the page rule URL is missing"
+    },
+    "page_rules_load_failed": {
+        "message": "Ezin izan dira orri-arauak kargatu",
+        "description": "Error message when page rules fail to load"
+    },
+    "page_rules_save_failed": {
+        "message": "Ezin izan da orri-araua gorde",
+        "description": "Error message when page rule save fails"
+    },
+    "page_rules_delete_failed": {
+        "message": "Ezin izan da orri-araua ezabatu",
+        "description": "Error message when page rule delete fails"
+    },
+    "page_rules_overrides_count": {
+        "message": "Gainidazketak: $COUNT$",
+        "description": "Summary text that shows how many overrides a page rule has"
+    },
+    "save_default_vault_settings": {
+        "message": "Gorde gordailu lehenetsiaren ezarpenak",
+        "description": "Save default vault settings button label"
+    },
+    "settings_updated_successfully": {
+        "message": "Ezarpenak behar bezala eguneratu dira",
+        "description": "Settings updated successfully"
+    },
+    "extension_version": {
+        "message": "Hedapenaren bertsioa",
+        "description": "Extension version"
+    },
+    "enable_email_as_username_fallback_filling": {
+        "message": "Gaitu posta elektronikoa erabiltzea erabiltzaile-izenaren ordezko gisa betetzean (eta alderantziz)",
+        "description": "Enable email as username fallback filling (and vice versa)"
+    },
+    "form_detection_settings": {
+        "message": "Formularioak detektatzeko ezarpenak",
+        "description": "Form detection settings"
+    },
+    "enable_user_event_based_form_detection": {
+        "message": "Gaitu erabiltzailearen gertaeretan oinarritutako formularioen detekzioa",
+        "description": "Enable user event based form detection"
+    },
+    "enable_user_event_based_form_detection_description": {
+        "message": "Erabiltzailearen gertaera berezi batzuk entzun, debouncing eta throttling logikarekin",
+        "description": "Description for user event based form detection"
+    },
+    "enable_form_detection_on_url_popstate_events": {
+        "message": "Gaitu formularioen detekzioa URLaren popstate gertaeretan",
+        "description": "Enable form detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_popstate_events_description": {
+        "message": "Batez ere SPAetarako erabilgarria (baina ez nahitaez)",
+        "description": "Description for detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_changes_by_interval": {
+        "message": "Gaitu formularioen detekzioa URL aldaketetan, tarteka egiaztatuta (1 s-ro)",
+        "description": "Enable form detection on URL changes by interval"
+    },
+    "enable_form_detection_by_mutation_observer": {
+        "message": "Gaitu MutationObserver DOM aldaketetan dinamikoki gehitutako formularioak eta sarrera-eremuak detektatzeko",
+        "description": "Enable form detection by mutation observer"
+    },
+    "enable_form_detection_by_mutation_observer_description": {
+        "message": "DOM aldaketetan dinamikoki gehitutako formularioak eta sarrera-eremuak detektatzeko modurik eraginkorrena, baina baita baliabide gehien kontsumitzen duena ere",
+        "description": "Description for detection by mutation observer"
+    },
+    "page_rules_global_value_enabled": {
+        "message": "gaituta",
+        "description": "Shown when global setting is enabled"
+    },
+    "page_rules_global_value_disabled": {
+        "message": "desgaituta",
+        "description": "Shown when global setting is disabled"
+    },
+    "offline_cache": {
+        "message": "Lineaz kanpoko katxea",
+        "description": "Offline cache section heading in extended settings"
+    },
+    "offline_cache_description": {
+        "message": "Gordailuetako datu enkriptatuak lokalean gordetzen dira lineaz kanpo erabiltzeko. Garbitutako katxea automatikoki betetzen da hurrengoan zerbitzaritik gordailuak kargatzen dituzunean.",
+        "description": "Explains what the offline model-store cache is"
+    },
+    "offline_cache_size": {
+        "message": "Gutxi gorabeherako tamaina: $1 ($2 kredentzial $3 gordailutan)",
+        "description": "Shows approximate IndexedDB offline cache size"
+    },
+    "offline_cache_size_loading": {
+        "message": "Lineaz kanpoko katxea neurtzen…",
+        "description": "Shown while estimating IndexedDB size"
+    },
+    "offline_cache_size_unavailable": {
+        "message": "Ezin izan da lineaz kanpoko katxearen tamaina neurtu",
+        "description": "Error measuring IndexedDB size"
+    },
+    "clear_offline_cache": {
+        "message": "Garbitu lineaz kanpoko katxea",
+        "description": "Button to delete the passman-model-store IndexedDB"
+    },
+    "clear_offline_cache_confirm": {
+        "message": "Gordailuen lineaz kanpoko katxe lokala ezabatu nahi duzu? Sare-konexioa beharko duzu gordailuak berriro kargatzeko.",
+        "description": "Confirm dialog before clearing offline IndexedDB cache"
+    },
+    "offline_cache_cleared_successfully": {
+        "message": "Lineaz kanpoko katxea garbitu da",
+        "description": "Success toast after clearing offline cache"
+    },
+    "offline_cache_clear_failed": {
+        "message": "Ezin izan da lineaz kanpoko katxea garbitu",
+        "description": "Error toast after failing to clear offline cache"
+    },
+    "offline_cache_storage_backend": {
+        "message": "Katxearen biltegiratzea",
+        "description": "Label for offline cache backend select (IndexedDB vs in-memory)"
+    },
+    "offline_cache_storage_backend_description": {
+        "message": "Gordailuen katxe enkriptatua non gordetzen den. IndexedDB berrabiaraztean mantentzen da; memoriakoa hedapenaren atzeko planoko scripta berrabiaraztean garbitzen da.",
+        "description": "Explains the two offline cache storage backends"
+    },
+    "offline_cache_storage_backend_indexeddb": {
+        "message": "IndexedDB (iraunkorra)",
+        "description": "Offline cache backend option: native IndexedDB"
+    },
+    "offline_cache_storage_backend_memory": {
+        "message": "Memorian (saioa / denbora mugatua)",
+        "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
+    },
+    "offline_cache_memory_mode_notice": {
+        "message": "Memoriako katxea erabiltzen ari da. Katxeko gordailuak galdu egiten dira hedapenaren atzeko planoko scripta berrabiaraztean; behar direnean zerbitzaritik kargatzen dira berriro.",
+        "description": "Amber notice when effective offline cache backend is memory"
+    },
+    "offline_cache_forced_fallback_notice": {
+        "message": "IndexedDB natiboa ez dago erabilgarri nabigatzailearen profil honetan (adibidez, Firefox “Ez gogoratu inoiz historia” aukerarekin). Memoriako katxea erabiltzen da horren ordez.",
+        "description": "Amber notice when IndexedDB was requested but blocked"
+    },
+    "offline_cache_size_memory_note": {
+        "message": "Tamainak uneko saioa soilik islatzen du.",
+        "description": "Footnote under cache size when using in-memory backend"
+    },
+    "offline_cache_indexeddb_unavailable_warning": {
+        "message": "IndexedDB ez dago erabilgarri hemen; beraz, memoriako katxeak aktibo jarraitzen du.",
+        "description": "Warning toast when user chose IndexedDB but probe forced memory"
+    },
+    "offline_cache_quota_notice": {
+        "message": "Lineaz kanpoko katxearen biltegia beteta dago (kuota gainditu da). Askatu lekua edo garbitu lineaz kanpoko katxea Ezarpen hedatuetan.",
+        "description": "Pinned toast when IndexedDB quota is exceeded"
+    },
+    "setup_offline_cache_fallback_notice": {
+        "message": "Nabigatzailearen profil honek ezin du IndexedDB erabili (adibidez, Firefox “Ez gogoratu inoiz historia” aukerarekin). Passmanek memoriako katxe bat erabiliko du, hedapenaren atzeko planoko scripta berrabiaraztean garbitzen dena.",
+        "description": "Amber banner during setup when native IndexedDB is unavailable"
+    },
+    "server_connections": {
+        "message": "Gordetako zerbitzariak",
+        "description": "Heading for the Nextcloud connection directory list"
+    },
+    "server_connections_desc": {
+        "message": "Hedapenak Nextcloud zerbitzari aktibo bakarra erabiltzen du aldi berean. Gehitu ordezko instantzia bat hemen, zerbitzari nagusia erabilgarri ez badago azkar aldatu ahal izateko.",
+        "description": "Description under the connection directory heading"
+    },
+    "server_connection_active": {
+        "message": "aktiboa",
+        "description": "Label marker for the currently active server connection"
+    },
+    "server_connection_switch": {
+        "message": "Aldatu",
+        "description": "Button to make another saved server the active connection"
+    },
+    "server_connection_remove": {
+        "message": "Ezabatu",
+        "description": "Button to remove a saved server connection"
+    },
+    "server_connection_add": {
+        "message": "Gehitu zerbitzaria",
+        "description": "Button / heading to add another Nextcloud server connection"
+    },
+    "server_connection_edit_active": {
+        "message": "Zerbitzari aktiboaren kredentzialak",
+        "description": "Heading for editing the currently active Nextcloud server login"
+    },
+    "server_connection_remove_confirm": {
+        "message": "Gordetako zerbitzari hau hedapenetik kendu nahi duzu? Haren lineaz kanpoko katxeak bertan jarrai dezake garbitu arte.",
+        "description": "Confirm dialog before removing a server connection"
+    },
+    "server_connection_switched": {
+        "message": "Zerbitzari aktiboa aldatu da",
+        "description": "Success toast after switching the active Nextcloud connection"
+    },
+    "server_connection_switch_failed": {
+        "message": "Ezin izan da zerbitzaria aldatu",
+        "description": "Error toast when switching the active connection fails"
+    },
+    "server_connection_removed": {
+        "message": "Zerbitzaria kendu da",
+        "description": "Success toast after removing a server connection"
+    },
+    "server_connection_remove_failed": {
+        "message": "Ezin izan da zerbitzaria kendu",
+        "description": "Error toast when removing a server connection fails"
+    },
+    "setup_dev_warning": {
+        "message": "Berridazketa hau garapen aktiboan dago oraindik. Ertz zakarrak egon daitezke.$BR$Akats bat aurkitu duzu? Ireki arazo bat $LINK_START$GitHub$LINK_END$-en.",
+        "description": "Development warning shown on the setup welcome screen"
+    },
+    "set_extension_unlock_password": {
+        "message": "Aukeratu desblokeatze-pasahitz bat",
+        "description": "Label for the extension unlock password field during setup"
+    },
+    "setup_unlock_password_hint": {
+        "message": "Pasahitz honek hedapena blokeatzen du gailu honetan, eta ezarpen lokalak enkriptatzeko erabiltzen da. Ez da zure gordailuaren pasahitza.",
+        "description": "Helper text under the unlock password field on the setup welcome screen"
+    },
+    "save_password_and_unlock": {
+        "message": "Gorde eta jarraitu",
+        "description": "Button to save the extension unlock password and continue setup"
+    },
+    "change_unlock_password": {
+        "message": "Aldatu desblokeatze-pasahitza",
+        "description": "Section title for changing the extension unlock password in extended settings"
+    },
+    "current_unlock_password": {
+        "message": "Uneko desblokeatze-pasahitza",
+        "description": "Label for the current extension unlock password field"
+    },
+    "new_unlock_password": {
+        "message": "Desblokeatze-pasahitz berria",
+        "description": "Label for the new extension unlock password field"
+    },
+    "change_unlock_password_button": {
+        "message": "Aldatu pasahitza",
+        "description": "Button to submit a change of the extension unlock password"
+    },
+    "unlock_password_changed_successfully": {
+        "message": "Desblokeatze-pasahitza behar bezala aldatu da",
+        "description": "Success toast after changing the extension unlock password"
+    },
+    "unlock_password_change_failed": {
+        "message": "Ezin izan da desblokeatze-pasahitza aldatu. Egiaztatu uneko pasahitza eta saiatu berriro.",
+        "description": "Error when changing the extension unlock password fails"
+    },
+    "enable_auto_unlock": {
+        "message": "Desblokeatu automatikoki nabigatzailea abiaraztean",
+        "description": "Checkbox label to enable unlocking the extension without entering the password automatically when the browser starts"
+    },
+    "enable_auto_unlock_description": {
+        "message": "Hedapena desblokeatuta mantentzen du nabigatzailea berrabiarazi arren, zure desblokeatze-pasahitza gorde gabe. Hedapen honetan kodea exekuta dezakeen edo nabigatzailearen profil hau diskotik irakur dezakeen edonork zure gordailuko datuak atzi ditzake pasahitzik gabe. Sistema eragile baten “mantendu saioa hasita” aukeraren antzekoa da.",
+        "description": "Trade-off hint under the auto-unlock checkbox"
+    },
+    "enable_auto_unlock_lock_note": {
+        "message": "Hedapena blokeatzeak desblokeatze automatikoa desaktibatzen du. Gaitu berriro hemen ondoren.",
+        "description": "Note that an explicit lock permanently disables auto-unlock until the user re-enables it"
+    },
+    "enable_auto_unlock_local_fallback_notice": {
+        "message": "IndexedDB ezin da erabili nabigatzailearen profil honetan; beraz, desblokeatze automatikoaren gakoa hedapenaren biltegi lokalean gordetzen da. Hori ahulagoa da: hedapenaren biltegia irakur dezakeen edonork desblokea dezake zure pasahitzik gabe.",
+        "description": "Amber notice when auto-unlock falls back from IndexedDB to browser.storage.local"
+    },
+    "auto_unlock_enable_failed": {
+        "message": "Ezin izan da desblokeatze automatikoa gaitu. Desblokeatu edo berrabiarazi hedapena eta saiatu berriro.",
+        "description": "Error toast when enabling auto-unlock fails"
+    },
+    "auto_unlock_disable_failed": {
+        "message": "Ezin izan da desblokeatze automatikoa desgaitu.",
+        "description": "Error toast when disabling auto-unlock fails"
+    },
+    "migrate_legacy_title": {
+        "message": "Inportatu aurreko ezarpenak",
+        "description": "Title for the legacy MV2 settings import block on the setup screen"
+    },
+    "migrate_legacy_hint": {
+        "message": "Sartu zure aurreko Passman hedapeneko pasahitz nagusia. Inportazioa berresten duzunean, zure desblokeatze-pasahitz berria ere izango da.",
+        "description": "Explanation under the legacy master password field on the migrate page"
+    },
+    "migrate_legacy_setup_teaser": {
+        "message": "Aurreko Passman hedapen bateko ezarpenak aurkitu dira. Berrikusi eta editatu itzazu inportatu aurretik.",
+        "description": "Teaser on the setup welcome screen linking to /setup/migrate"
+    },
+    "migrate_legacy_password": {
+        "message": "Aurreko pasahitz nagusia",
+        "description": "Label for the legacy master password field used during import"
+    },
+    "migrate_legacy_button": {
+        "message": "Inportatu aurreko ezarpenak",
+        "description": "Button/link from setup welcome to the legacy migrate review page"
+    },
+    "migrate_legacy_page_title": {
+        "message": "Inportatu aurreko instalazioa",
+        "description": "Title on the /setup/migrate review page"
+    },
+    "migrate_legacy_page_intro_unlock": {
+        "message": "Desblokeatu aurreko ezarpenak zure pasahitz nagusi zaharrarekin, zer inportatuko den berrikusteko.",
+        "description": "Intro on migrate page before decrypt"
+    },
+    "migrate_legacy_page_intro_review": {
+        "message": "Editatu konexioak eta hobespenak behar bezala. Konexioen eta gordailuen egoera zure zerbitzarien aurka egiaztatzen da.",
+        "description": "Intro on migrate page after decrypt, during review"
+    },
+    "migrate_legacy_continue_review": {
+        "message": "Jarraitu berrikusteko",
+        "description": "Button to decrypt legacy settings and open the editable review"
+    },
+    "migrate_legacy_confirm": {
+        "message": "Inportatu eta amaitu konfigurazioa",
+        "description": "Confirm button on the migrate review page"
+    },
+    "migrate_legacy_test_connection": {
+        "message": "Probatu konexioa",
+        "description": "Button to probe one legacy connection during migrate review"
+    },
+    "migrate_legacy_recheck_all": {
+        "message": "Egiaztatu berriro denak",
+        "description": "Button to probe every connection on the migrate review page"
+    },
+    "migrate_legacy_set_active": {
+        "message": "Erabili konexio aktibo gisa",
+        "description": "Radio label to mark which imported connection becomes active"
+    },
+    "migrate_legacy_prefs_title": {
+        "message": "Bat-etortzeen eta betetze automatikoaren hobespenak",
+        "description": "Section title for global prefs on the migrate review page"
+    },
+    "migrate_legacy_ignored_sites_hint": {
+        "message": "Gune bat lerro bakoitzeko. “Ezikusi orria” gaituta duten orri-arau bihurtuko dira.",
+        "description": "Hint under ignored sites textarea on migrate review"
+    },
+    "migrate_legacy_status_idle": {
+        "message": "egiaztatu gabe",
+        "description": "Probe status: idle"
+    },
+    "migrate_legacy_status_checking": {
+        "message": "egiaztatzen…",
+        "description": "Probe status: in progress"
+    },
+    "server": {
+        "message": "Zerbitzaria",
+        "description": "Label for a server connection"
+    },
+    "experimental": {
+        "message": "Esperimentala",
+        "description": "Label for an experimental feature"
+    },
+    "migrate_legacy_error_password": {
+        "message": "Ezin izan dira aurreko ezarpenak desenkriptatu. Egiaztatu pasahitz nagusia eta saiatu berriro.",
+        "description": "Error when the legacy master password is wrong"
+    },
+    "migrate_legacy_error_no_accounts": {
+        "message": "Aurreko ezarpenek ez dute inportatzeko zerbitzari-konturik.",
+        "description": "Error when decrypted legacy settings have an empty accounts list"
+    },
+    "migrate_legacy_error_generic": {
+        "message": "Ezin izan dira aurreko ezarpenak inportatu.",
+        "description": "Fallback error when legacy settings import fails for another reason"
+    },
+    "migrate_legacy_success": {
+        "message": "Zerbitzari-konexio $COUNT$ inportatu dira aurreko instalaziotik.",
+        "description": "Success toast after importing legacy settings"
+    },
+    "passman_app_required": {
+        "message": "Hedapen honek $LINK_START$Passman aplikazioa$LINK_END$ instalatuta egotea behar du zure Nextcloud zerbitzarian.",
+        "description": "Notice that the Passman Nextcloud app must be installed"
+    },
+    "no_data_transferred_elsewhere": {
+        "message": "Ez da daturik transferitzen zehaztutako Nextcloud zerbitzaria ez den beste iturri batera.",
+        "description": "Privacy notice on the server settings card"
+    },
+    "no_selected_vault_info_found": {
+        "message": "Ez da hautatutako gordailuaren informaziorik aurkitu",
+        "description": "Error when selected vault metadata is missing"
+    },
+    "could_not_decrypt_vault": {
+        "message": "Ezin izan da gordailua desenkriptatu",
+        "description": "Error when vault decryption fails"
+    },
+    "no_default_vault_info_found": {
+        "message": "Ez da gordailu lehenetsiaren informaziorik aurkitu",
+        "description": "Error when metadata about the default vault is missing"
+    },
+    "could_not_get_or_decrypt_vault": {
+        "message": "Ezin izan da gordailua eskuratu edo desenkriptatu",
+        "description": "Error when loading or decrypting the vault fails"
+    },
+    "unknown_error_refresh_credential_list": {
+        "message": "Errore ezezaguna refreshCredentialList-en",
+        "description": "Fallback error when refreshing the credential list fails without a message"
+    },
+    "expected_extension_page_not_found": {
+        "message": "Ez da espero zen hedapen-orria aurkitu",
+        "description": "Shown when a routed extension page does not exist"
+    },
+    "report_an_issue": {
+        "message": "Jakinarazi arazo bat",
+        "description": "Title / tooltip for the issues button in the bottom navigation"
+    },
+    "issues": {
+        "message": "Arazoak",
+        "description": "Short label for the issues button in the bottom navigation"
+    },
+    "github": {
+        "message": "GitHub",
+        "description": "GitHub product / platform name"
+    },
+    "click_to_auto_fill": {
+        "message": "Egin klik automatikoki betetzeko",
+        "description": "Tooltip on a password picker credential to auto-fill the form"
+    },
+    "add_a_tag": {
+        "message": "Gehitu etiketa bat",
+        "description": "Placeholder for the credential tags input"
+    },
+    "remove_tag": {
+        "message": "Kendu $TAG$ etiketa",
+        "description": "Accessible label for removing a credential tag"
+    },
+    "click_to_add": {
+        "message": "-- Egin klik gehitzeko --",
+        "description": "Placeholder shown for empty in-place editable fields"
+    },
+    "no_field_to_copy": {
+        "message": "Ez dago kopiatzeko $FIELDNAME$ eremurik",
+        "description": "Tooltip when a credential field has no value to copy"
+    },
+    "could_not_find_selected_credential": {
+        "message": "Ezin izan da hautatutako kredentziala aurkitu",
+        "description": "Error when the selected credential cannot be loaded for editing"
+    },
+    "credential_delete_unknown_error": {
+        "message": "Errore ezezagun bat gertatu da kredentzial bat ezabatzean",
+        "description": "Fallback error when credential deletion fails without details"
+    },
+    "credential_delete_error": {
+        "message": "Errore bat gertatu da kredentzial bat ezabatzean",
+        "description": "Error when credential deletion fails"
+    },
+    "password_strength_poor": {
+        "message": "oso ahula",
+        "description": "Password strength meter label"
+    },
+    "password_strength_weak": {
+        "message": "ahula",
+        "description": "Password strength meter label"
+    },
+    "password_strength_good": {
+        "message": "ona",
+        "description": "Password strength meter label"
+    },
+    "password_strength_strong": {
+        "message": "sendoa",
+        "description": "Password strength meter label"
+    },
+    "dismiss_alert": {
+        "message": "Baztertu alerta",
+        "description": "Accessible label for dismissing a toast / alert"
+    },
+    "credential_icon": {
+        "message": "Kredentzialaren ikonoa",
+        "description": "Alt text for a credential favicon / icon"
+    },
+    "otp_qr_code": {
+        "message": "OTP QR kodea",
+        "description": "Alt text for the OTP configuration QR code image"
+    },
+    "context_menu_auto_fill": {
+        "message": "Bete automatikoki",
+        "description": "Browser context menu item to auto-fill credentials"
+    },
+    "context_menu_copy_username": {
+        "message": "Kopiatu erabiltzaile-izena",
+        "description": "Browser context menu item to copy username"
+    },
+    "context_menu_copy_email": {
+        "message": "Kopiatu posta elektronikoa",
+        "description": "Browser context menu item to copy email"
+    },
+    "context_menu_copy_password": {
+        "message": "Kopiatu pasahitza",
+        "description": "Browser context menu item to copy password"
+    },
+    "context_menu_copy_url": {
+        "message": "Kopiatu URLa",
+        "description": "Browser context menu item to copy URL"
+    },
+    "context_menu_copy_otp": {
+        "message": "Kopiatu OTPa",
+        "description": "Browser context menu item to copy one-time password"
+    },
+    "context_menu_reload_password_picker": {
+        "message": "Birkargatu pasahitz-hautatzailea",
+        "description": "Browser context menu item to reload the password picker"
+    },
+    "context_menu_and_copy_to_clipboard": {
+        "message": "Eta kopiatu arbelera",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "context_menu_and_fill_fields": {
+        "message": "Eta bete eremuak",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "field_copied_to_clipboard": {
+        "message": "$FIELDNAME$ arbelera kopiatu da",
+        "description": "Success toast after copying a field to the clipboard"
+    },
+    "failed_to_copy_field": {
+        "message": "Ezin izan da $FIELDNAME$ kopiatu",
+        "description": "Error toast when copying a field to the clipboard fails"
+    },
+    "unknown_error_checking_lock_state": {
+        "message": "Errore ezezaguna hedapenaren blokeo-egoera egiaztatzean!",
+        "description": "Alert when extension lock-state check fails unexpectedly"
+    },
+    "login_succeeded": {
+        "message": "Saioa behar bezala hasi da",
+        "description": "Success message after Nextcloud login"
+    },
+    "login_failed": {
+        "message": "Ezin izan da saioa hasi",
+        "description": "Error message after Nextcloud login failure"
+    },
+    "no_server_info_provided": {
+        "message": "Ez da zerbitzariaren informaziorik eman",
+        "description": "Error when server connection details are missing"
+    },
+    "unknown_error": {
+        "message": "Errore ezezaguna",
+        "description": "Generic unknown error fallback"
+    },
+    "no_credential_data_provided": {
+        "message": "Ez da kredentzialaren daturik eman",
+        "description": "Error when creating a credential without payload data"
+    },
+    "no_source_tab_found": {
+        "message": "Ez da jatorrizko fitxarik aurkitu",
+        "description": "Error when the originating browser tab cannot be resolved"
+    },
+    "failed_to_save_credential": {
+        "message": "Ezin izan da kredentziala gorde",
+        "description": "Error when saving a new credential fails"
+    },
+    "could_not_get_backend_passman_client": {
+        "message": "Ezin izan da backend-eko Passman bezeroa eskuratu",
+        "description": "Error when the backend Passman client is unavailable"
+    },
+    "invalid_request_check_body": {
+        "message": "Eskaera baliogabea (egiaztatu eskaeraren gorputza)",
+        "description": "Error for an invalid extension message request body"
+    },
+    "could_not_get_default_vault_info": {
+        "message": "Ezin izan da gordailu lehenetsiaren informazioa eskuratu",
+        "description": "Error when default vault info cannot be loaded"
+    },
+    "no_connection_id_provided": {
+        "message": "Ez da konexioaren IDrik eman",
+        "description": "Error when a server connection id is missing from the request"
+    },
+    "could_not_get_passman_client": {
+        "message": "Ezin izan da Passman bezeroa eskuratu",
+        "description": "Error when the Passman client instance is unavailable"
+    },
+    "no_managed_connection_with_id": {
+        "message": "Ez dago $CONNECTION_ID$ IDa duen konexio kudeaturik",
+        "description": "Error when a saved server connection id cannot be found"
+    },
+    "vault_decrypt_failed_with_password": {
+        "message": "Hautatutako gordailua ezin izan da emandako pasahitzarekin desenkriptatu",
+        "description": "Error when the provided vault password is wrong"
+    },
+    "could_not_get_selected_vault_by_guid": {
+        "message": "Ezin izan da hautatutako gordailua GUIDaren bidez eskuratu",
+        "description": "Error when the selected vault cannot be resolved by GUID"
+    },
+    "no_vault_info_in_extension_settings": {
+        "message": "Hedapenaren ezarpenek ez dute gordailuaren informaziorik eman",
+        "description": "Error when vault info is missing from extension settings"
+    },
+    "could_not_get_password_generator_configuration": {
+        "message": "Ezin izan da pasahitz-sortzailearen konfigurazio pertsonalizatua eskuratu",
+        "description": "Error when loading password generator settings fails"
+    },
+    "enable_doorhanger": {
+        "message": "Gaitu pasahitz berriak eta eguneratuak gordetzeko leihoarekin biltzea",
+        "description": "Setting label for whether to enable the doorhanger overlay for collecting passwords"
+    },
+    "doorhanger_save_title": {
+        "message": "Saio-hasiera Passmanen gorde nahi duzu?",
+        "description": "Doorhanger title when offering to add a new credential"
+    },
+    "doorhanger_update_title": {
+        "message": "Saio-hasiera Passmanen eguneratu nahi duzu?",
+        "description": "Doorhanger title when offering to update a matched credential"
+    },
+    "doorhanger_dismiss": {
+        "message": "Orain ez",
+        "description": "Doorhanger button to dismiss the prompt for this attempt"
+    },
+    "doorhanger_select_credential": {
+        "message": "Eguneratu beharreko kredentziala",
+        "description": "Label for selecting which matched credential to update"
+    },
+    "doorhanger_unnamed_credential": {
+        "message": "Izenik gabeko kredentziala",
+        "description": "Fallback label when a doorhanger update candidate has no label"
+    },
+    "doorhanger_settings": {
+        "message": "Gordetzeko leihoa",
+        "description": "Extended settings section title for doorhanger appearance"
+    },
+    "doorhanger_settings_description": {
+        "message": "Aukeratu nola erakutsiko den webguneetan saioa hasi ondoren gordetzeko/eguneratzeko galdera.",
+        "description": "Description under the doorhanger settings section"
+    },
+    "doorhanger_layout": {
+        "message": "Diseinua",
+        "description": "Label for doorhanger layout dropdown"
+    },
+    "doorhanger_layout_description": {
+        "message": "Txartela izkina batean flotatzen da. Goiko errenkada orriaren goiko aldean zehar dagoen zabalera osoko banda bat da.",
+        "description": "Help text for doorhanger layout setting"
+    },
+    "doorhanger_layout_card": {
+        "message": "Txartela",
+        "description": "Doorhanger layout option: floating card"
+    },
+    "doorhanger_layout_top_row": {
+        "message": "Goiko errenkada",
+        "description": "Doorhanger layout option: full-width top banner"
+    },
+    "doorhanger_gravity": {
+        "message": "Posizioa",
+        "description": "Label for doorhanger gravity/position dropdown"
+    },
+    "doorhanger_gravity_description": {
+        "message": "Txartelaren diseinurako izkina, edo goiko errenkadaren diseinurako edukiaren lerrokatzea.",
+        "description": "Help text for doorhanger gravity setting"
+    },
+    "doorhanger_gravity_top_right": {
+        "message": "Goian eskuinean",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_top_left": {
+        "message": "Goian ezkerrean",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_right": {
+        "message": "Behean eskuinean",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_left": {
+        "message": "Behean ezkerrean",
+        "description": "Doorhanger gravity option"
+    },
+    "logging_settings": {
+        "message": "Egunkariak",
+        "description": "Extended settings section title for console log level"
+    },
+    "logging_settings_description": {
+        "message": "Hedapen honen kontsolako egunkari-maila minimoa. Maila baxuagoek xehetasun gehiago dituzte. Ekoizpenerako lehenetsia errorea da.",
+        "description": "Description under the logging settings section"
+    },
+    "log_level": {
+        "message": "Egunkari-maila",
+        "description": "Label for extension console log level dropdown"
+    },
+    "log_level_debug": {
+        "message": "Arazketa",
+        "description": "Log level option: debug"
+    },
+    "log_level_log": {
+        "message": "Egunkaria",
+        "description": "Log level option: log"
+    },
+    "log_level_info": {
+        "message": "Informazioa",
+        "description": "Log level option: info"
+    },
+    "log_level_warn": {
+        "message": "Abisua",
+        "description": "Log level option: warn"
+    },
+    "log_level_error": {
+        "message": "Errorea",
+        "description": "Log level option: error"
+    },
+    "vault_recovery": {
+        "message": "Gordailuaren berreskurapena",
+        "description": "Title of the vault recovery tool"
+    },
+    "vault_recovery_description": {
+        "message": "Diagnostikatu eta konpondu gordailuaren pasahitz-aldaketa eten baten ondoren gordailu-gako okerrean geratu diren kredentzialak, edo kredentzial partekatuen gako bat ez datozenak. Tresna honek ez du ezer igotzen konponketa bat esplizituki abiarazi arte.",
+        "description": "Explanation shown at the top of the vault recovery tool"
+    },
+    "vault_recovery_keys_section": {
+        "message": "Gordailu-gakoak",
+        "description": "Section title for entering candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_label": {
+        "message": "Gordailuaren pasahitz hobetsia (unekoa)",
+        "description": "Label for the preferred/target vault password field in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_hint": {
+        "message": "Konpondutako kredentzial guztiak pasahitz honekin enkriptatuko dira berriro. Zure gordailu lehenetsiaren uneko pasahitzarekin aurrez betetzen da.",
+        "description": "Hint below the preferred vault password field in the vault recovery tool"
+    },
+    "vault_recovery_alternate_passwords_label": {
+        "message": "Gordailuaren ordezko pasahitzak / pasahitz zaharrak",
+        "description": "Label for the list of alternate candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_add_alternate_password": {
+        "message": "Gehitu pasahitza",
+        "description": "Button to add another alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_remove_alternate_password": {
+        "message": "Ezabatu",
+        "description": "Button to remove an alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_scan_button": {
+        "message": "Eskaneatu gordailua",
+        "description": "Button to start a read-only vault recovery scan"
+    },
+    "vault_recovery_preferred_password_required": {
+        "message": "Sartu gordailuaren pasahitz hobetsia eskaneatu aurretik.",
+        "description": "Validation error when scanning without a preferred vault password"
+    },
+    "vault_recovery_scan_failed": {
+        "message": "Ezin izan da gordailua eskaneatu. Saiatu berriro.",
+        "description": "Error toast when the vault recovery scan fails"
+    },
+    "vault_recovery_scan_results_section": {
+        "message": "Eskaneatzearen emaitzak",
+        "description": "Section title for the vault recovery scan results"
+    },
+    "vault_recovery_scan_summary": {
+        "message": "$OK_COUNT$ ondo, $ACTIONABLE_COUNT$ konpon daitezke, $BROKEN_COUNT$ hondatuta, $SKIPPED_COUNT$ saltatuta.",
+        "description": "Summary counts of a vault recovery scan report"
+    },
+    "vault_recovery_broken_hint": {
+        "message": "Hondatutako kredentzialak ezin izan dira emandako pasahitzetako batekin ere desenkriptatu, eta tresna honek ez ditu konpontzen. Baliteke berrikuspen batetik eskuz berreskuratu behar izatea, edo Passman zerbitzariaren administratzailearen laguntza behar izatea.",
+        "description": "Explanation shown next to broken/unrecoverable credentials in the vault recovery tool"
+    },
+    "vault_recovery_broken_fields": {
+        "message": "Desenkriptatu ezin diren eremuak: $FIELDS$",
+        "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
+    },
+    "vault_recovery_preview_title": {
+        "message": "Berreskuratutako xehetasunak",
+        "description": "Heading of the expanded recovered-credential preview in the vault recovery scan results"
+    },
+    "vault_recovery_preview_empty": {
+        "message": "Ez dago aurrebista egiteko desenkriptatutako eremurik.",
+        "description": "Shown in an expanded vault recovery scan row when no decrypted credential fields are available"
+    },
+    "vault_recovery_readonly_notice": {
+        "message": "Irakurtzeko soilik den aurrebista. Fitxategien edukia ez da deskargatzen.",
+        "description": "Notice above the recovered credential field preview in the vault recovery tool"
+    },
+    "vault_recovery_ok_detail": {
+        "message": "Kredentzial hau dagoeneko pasahitz hobetsiarekin desenkriptatzen da; beraz, ez dago berreskuratze-aurrebistarik.",
+        "description": "Shown when expanding a healthy credential in the vault recovery scan results"
+    },
+    "vault_recovery_file_hits_title": {
+        "message": "Eranskinak",
+        "description": "Heading for per-file decrypt status inside an expanded vault recovery scan row"
+    },
+    "vault_recovery_original_json_title": {
+        "message": "Kredentzialaren jatorrizko JSONa",
+        "description": "Heading for the encrypted credential snapshot shown in an expanded vault recovery scan row"
+    },
+    "vault_recovery_show_original_json": {
+        "message": "Erakutsi jatorrizko JSONa",
+        "description": "Toggle that reveals the encrypted credential snapshot under a recovered preview"
+    },
+    "vault_recovery_copy_json": {
+        "message": "Kopiatu JSONa",
+        "description": "Copies the original encrypted credential JSON from an expanded vault recovery scan row"
+    },
+    "vault_recovery_select_all": {
+        "message": "Hautatu konpon daitezkeen kredentzial guztiak",
+        "description": "Checkbox label to select all actionable hits in the vault recovery tool"
+    },
+    "vault_recovery_selected_count": {
+        "message": "$SELECTED$/$TOTAL$ hautatuta",
+        "description": "Shows how many repairable credentials are currently selected in the vault recovery tool"
+    },
+    "vault_recovery_status_ok": {
+        "message": "Ados",
+        "description": "Vault recovery credential status: already encrypted with the preferred key"
+    },
+    "vault_recovery_status_needs_rewrap": {
+        "message": "Berriro enkriptatu behar da",
+        "description": "Vault recovery credential status: decrypts with a non-preferred candidate key"
+    },
+    "vault_recovery_status_shared_key_mismatch": {
+        "message": "Gako partekatua ez dator bat",
+        "description": "Vault recovery credential status: shared_key is set but the payload decrypts with a vault key instead"
+    },
+    "vault_recovery_status_partially_broken": {
+        "message": "Partzialki hondatuta",
+        "description": "Vault recovery credential status: some fields decrypt with a candidate, others decrypt with none"
+    },
+    "vault_recovery_status_broken": {
+        "message": "Hondatuta",
+        "description": "Vault recovery credential status: no candidate key decrypts the credential"
+    },
+    "vault_recovery_status_skipped": {
+        "message": "Saltatuta",
+        "description": "Vault recovery credential status: not evaluated (e.g. deleted or without probeable fields)"
+    },
+    "vault_recovery_kind_owned": {
+        "message": "Norberarena",
+        "description": "Vault recovery credential kind: owned by the current user"
+    },
+    "vault_recovery_kind_shared_by_us": {
+        "message": "Zuk partekatua",
+        "description": "Vault recovery credential kind: shared by the current user with others"
+    },
+    "vault_recovery_kind_shared_with_us": {
+        "message": "Zurekin partekatua",
+        "description": "Vault recovery credential kind: shared with the current user by someone else"
+    },
+    "vault_recovery_strategy_rewrap_owned": {
+        "message": "Enkriptatu berriro pasahitz hobetsiarekin",
+        "description": "Vault recovery repair strategy: rewrap_owned"
+    },
+    "vault_recovery_strategy_rewrap_shared_by_us_wrapper": {
+        "message": "Enkriptatu berriro gako partekatua pasahitz hobetsiarekin",
+        "description": "Vault recovery repair strategy: rewrap_shared_by_us_wrapper"
+    },
+    "vault_recovery_strategy_fix_shared_key_mismatch": {
+        "message": "Leheneratu gako partekatuaren enkriptatze-eredua",
+        "description": "Vault recovery repair strategy: fix_shared_key_mismatch"
+    },
+    "vault_recovery_strategy_clear_undecryptable_shared_key": {
+        "message": "Kendu irakur ezin den gako partekatua eta enkriptatu berriro pasahitz hobetsiarekin",
+        "description": "Vault recovery repair strategy: clear_undecryptable_shared_key"
+    },
+    "vault_recovery_strategy_rewrap_acl_shared_with_us": {
+        "message": "Enkriptatu berriro zure sarbide-gakoa pasahitz hobetsiarekin",
+        "description": "Vault recovery repair strategy: rewrap_acl_shared_with_us"
+    },
+    "vault_recovery_write_warning": {
+        "message": "Konpontzean, berriro enkriptatutako kredentzialak zure Passman zerbitzarian idazten dira. Ezin da desegin.",
+        "description": "Pinned safety warning shown before repairing in the vault recovery tool"
+    },
+    "vault_recovery_dry_run_label": {
+        "message": "Simulazioa (aurrebista soilik, ez da ezer igotzen)",
+        "description": "Checkbox label to run the vault recovery repair without uploading changes"
+    },
+    "vault_recovery_dry_run_hint": {
+        "message": "Erabili hau hautatutako pasahitz guztiek behar bezala desenkriptatzen dutela egiaztatzeko, zerbitzarian aldaketarik idatzi aurretik.",
+        "description": "Hint below the vault recovery dry run checkbox"
+    },
+    "vault_recovery_repair_button": {
+        "message": "Konpondu hautatutakoak",
+        "description": "Button to start repairing the selected credentials in the vault recovery tool"
+    },
+    "vault_recovery_repair_confirm": {
+        "message": "Hautatutako kredentzialak berriro enkriptatu eta zure Passman zerbitzarira igoko dira. Jarraitu nahi duzu?",
+        "description": "Confirmation dialog before a non-dry-run vault recovery repair"
+    },
+    "vault_recovery_repair_failed": {
+        "message": "Ezin izan da gordailua konpondu. Saiatu berriro.",
+        "description": "Error toast when the vault recovery repair request fails"
+    },
+    "vault_recovery_repair_succeeded": {
+        "message": "Hautatutako kredentzial guztiak behar bezala konpondu dira.",
+        "description": "Success toast after a vault recovery repair with no failures"
+    },
+    "vault_recovery_repair_partial": {
+        "message": "Kredentzial batzuk ezin izan dira konpondu. Ikusi xehetasunak behean.",
+        "description": "Warning toast after a vault recovery repair with partial success"
+    },
+    "vault_recovery_repair_item_success": {
+        "message": "Behar bezala konpondu da",
+        "description": "Per-credential success note in the vault recovery repair results"
+    },
+    "vault_recovery_repair_item_failed": {
+        "message": "Ezin izan da konpondu: $ERROR$",
+        "description": "Per-credential error note in the vault recovery repair results"
+    },
+    "vault_recovery_done_section": {
+        "message": "Konponketaren laburpena",
+        "description": "Section title for the vault recovery repair summary"
+    },
+    "vault_recovery_repair_summary": {
+        "message": "$SUCCEEDED$ konponduta, $FAILED$ huts eginda.",
+        "description": "Summary counts after a vault recovery repair"
+    },
+    "vault_recovery_preferred_password_updated": {
+        "message": "Zure gordailu lehenetsiaren pasahitza pasahitz hobetsira eguneratu da.",
+        "description": "Shown after the stored default vault password was migrated to the preferred candidate"
+    },
+    "vault_recovery_back_home": {
+        "message": "Itzuli ikuspegi orokorrera",
+        "description": "Link back to the credential list from the vault recovery tool"
+    },
+    "vault_recovery_open_tool": {
+        "message": "Ireki gordailuaren berreskurapena",
+        "description": "Button on the credential list to open the vault recovery tool after a decrypt failure"
+    },
+    "vault_recovery_entry_hint": {
+        "message": "Gordailuaren pasahitz-aldaketa bat eten bada, edo kredentzial partekatu batzuek gako okerra erabiltzen badute, gordailua berreskuratzeko tresnak eragindako kredentzialak diagnostikatu eta konpon ditzake.",
+        "description": "Explanation shown next to the vault recovery entry point on the credential list decrypt-failure error"
+    },
+    "vault_recovery_skipped_encryption_hint": {
+        "message": "Desenkriptatze-erroreak dituzten $COUNT$ kredentzial detektatu dira eta zerrenda honetatik kanpo utzi dira. Gordailuaren berreskurapenak gordailua diagnostika dezake.",
+        "description": "Notice on the credential list when some credentials were skipped after an encryption error"
+    },
+    "vault_recovery_destination_section": {
+        "message": "Helburua",
+        "description": "Section title for choosing where recovered credentials are written to in the vault recovery tool"
+    },
+    "vault_recovery_destination_new_vault_label": {
+        "message": "Sortu gordailu berri bat (gomendatua)",
+        "description": "Radio option label: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_new_vault_hint": {
+        "message": "Berreskura daitezkeen eta osasuntsu dauden kredentzialak kredentzial berri eta norberaren gisa kopiatzen ditu gordailu guztiz berri batera. Jatorrizko gordailua ez da ukitzen.",
+        "description": "Radio option hint: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_json_label": {
+        "message": "Deskargatu Passman JSON esportazioa",
+        "description": "Radio option label: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_json_hint": {
+        "message": "Berreskura daitezkeen eta osasuntsu dauden kredentzialen Passman JSON esportazio klasiko bat sortzen du deskargatzeko. Ez da ezer igotzen eta jatorrizko gordailua ez da ukitzen.",
+        "description": "Radio option hint: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_in_place_label": {
+        "message": "Konpondu bere lekuan",
+        "description": "Radio option label: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_destination_in_place_hint": {
+        "message": "Hautatutako kredentzialak berriro enkriptatu eta zuzenean gainidazten ditu jatorrizko gordailuan. Horrek zure datuak aldatzen ditu eta ezin da desegin.",
+        "description": "Radio option hint: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_in_place_nothing_to_repair": {
+        "message": "Eskaneatutako kredentzialetako bat ere ezin da bere lekuan konpondu. Aukeratu beste helburu bat haiek kopiatzeko edo esportatzeko, edo eskaneatu berriro beste pasahitz batzuekin.",
+        "description": "Shown when in-place repair is selected but the scan found no repairable credentials, while the destination radios stay available"
+    },
+    "vault_recovery_new_vault_name_label": {
+        "message": "Gordailu berriaren izena",
+        "description": "Label for the name field of the vault created by the new-vault recovery destination"
+    },
+    "vault_recovery_new_vault_name_required": {
+        "message": "Sartu gordailu berriaren izena.",
+        "description": "Validation error when the new vault name is empty"
+    },
+    "vault_recovery_include_healthy_label": {
+        "message": "Sartu dagoeneko osasuntsu dauden kredentzialak ere",
+        "description": "Checkbox label to also copy/export credentials that are already fine, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_include_healthy_hint": {
+        "message": "Gaituta dagoenean, behar bezala desenkriptatzen diren kredentzialak ere kopiatzen dira; horrela, emaitza ordezko oso eta erabilgarria da, ez hondatutako zatia soilik.",
+        "description": "Hint below the include-healthy-credentials checkbox"
+    },
+    "vault_recovery_write_warning_new_vault": {
+        "message": "Honek gordailu berri bat sortzen du zure Passman zerbitzarian eta kopiatutako kredentzialak igotzen ditu bertara. Ezin da desegin.",
+        "description": "Pinned safety warning shown before creating a new vault in the vault recovery tool"
+    },
+    "vault_recovery_write_warning_json": {
+        "message": "Honek zure nabigatzailean deskargatzeko fitxategi bat sortzen du soilik. Ez da ezer igotzen eta jatorrizko gordailua ez da aldatzen.",
+        "description": "Pinned safety warning shown before downloading a Passman JSON export in the vault recovery tool"
+    },
+    "vault_recovery_create_vault_button": {
+        "message": "Sortu gordailu berria",
+        "description": "Button to create a new vault and copy the selected credentials into it"
+    },
+    "vault_recovery_download_json_button": {
+        "message": "Deskargatu JSON esportazioa",
+        "description": "Button to build and download a Passman JSON export of the selected credentials"
+    },
+    "vault_recovery_repair_confirm_new_vault": {
+        "message": "\"$NAME$\" izeneko gordailu berri bat sortuko da zure Passman zerbitzarian eta kopiatutako kredentzialak igoko dira bertara. Jarraitu nahi duzu?",
+        "description": "Confirmation dialog before a non-dry-run new-vault copy"
+    },
+    "vault_recovery_created_vault_success": {
+        "message": "\"$NAME$\" gordailu berria sortu da. Gordailu lehenetsi gisa hauta dezakezu hedapenaren ezarpenetan.",
+        "description": "Shown after a successful new-vault copy in the vault recovery tool"
+    },
+    "vault_recovery_json_downloaded_hint": {
+        "message": "Passman JSON esportazioa deskargatu da.",
+        "description": "Shown after a successful Passman JSON export download in the vault recovery tool"
+    },
+    "vault_recovery_shared_with_us_hint": {
+        "message": "Hau hautatzean, kredentzial berri eta norberaren gisa kopiatzen da helburura. Jatorrizko partekatzea ez da ukitzen.",
+        "description": "Hint next to a shared-with-us credential explaining that selecting it copies it as owned, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_file_status_ok": {
+        "message": "Ados",
+        "description": "Vault recovery file blob status: already on the preferred key"
+    },
+    "vault_recovery_file_status_needs_rewrap": {
+        "message": "Berriro enkriptatu behar da",
+        "description": "Vault recovery file blob status: decrypts with a non-preferred key"
+    },
+    "vault_recovery_file_status_broken": {
+        "message": "Hondatuta",
+        "description": "Vault recovery file blob status: no candidate key decrypts this file"
+    },
+    "vault_recovery_skip_deleted": {
+        "message": "Saltatu ezabatutako kredentzialak",
+        "description": "Checkbox label to skip deleted credentials during the vault recovery scan"
+    },
+    "vault_recovery_config_changed_hint": {
+        "message": "Gordailuaren pasahitzak edo aukerak aldatu egin dira eskaneatu zenetik. Sakatu berriro 'Eskaneatu gordailua' ezer konpondu edo kopiatu aurretik.",
+        "description": "Shown when the scanned report no longer matches the current password/skip-deleted configuration, in the vault recovery tool"
+    },
+    "vault_recovery_apply_disabled_hint": {
+        "message": "Eskaneatu gordailua uneko pasahitzekin ezer konpondu edo kopiatu aurretik.",
+        "description": "Shown under the destination controls while no dry run matching the current configuration exists yet"
+    },
+    "vault_recovery_dry_run_item_failed": {
+        "message": "Simulazioaren egiaztapenak huts egin du: $ERROR$",
+        "description": "Per-credential error note from the dry-run preview in the vault recovery tool"
+    },
+    "vault_recovery_scan_results_collapsed_hint": {
+        "message": "Eskaneatzearen emaitzak ezkutatuta daude lekua aurrezteko. Eskaneatu berriro gordailua haiek ikusteko, edo erakutsi eskuz.",
+        "description": "Shown instead of the scan results card after a repair/copy was applied, in the vault recovery tool"
+    },
+    "vault_recovery_show_scan_results": {
+        "message": "Erakutsi eskaneatzearen emaitzak",
+        "description": "Button to manually re-expand the collapsed scan results card in the vault recovery tool"
+    },
+    "vault_recovery_hide_scan_results": {
+        "message": "Ezkutatu",
+        "description": "Button to manually collapse the scan results card in the vault recovery tool"
+    },
+    "vault_recovery_working_on_vault": {
+        "message": "Gordailu honetan lanean: $NAME$",
+        "description": "Shown at the top of the vault recovery tool to indicate which vault is being scanned/repaired"
+    },
+    "vault_recovery_progress_working": {
+        "message": "Lanean…",
+        "description": "Fallback progress label in the vault recovery tool while a scan/repair step has not reported a stage yet"
+    },
+    "vault_recovery_stage_loading": {
+        "message": "Gordailua zerbitzaritik kargatzen",
+        "description": "Vault recovery progress stage: fetching the full vault, before any decrypt/probe step starts"
+    },
+    "vault_recovery_stage_credentials": {
+        "message": "Kredentzialak eskaneatzen",
+        "description": "Vault recovery progress stage: scanning credential ciphertext"
+    },
+    "vault_recovery_stage_files": {
+        "message": "Fitxategiak aztertzen",
+        "description": "Vault recovery progress stage: probing file blobs"
+    },
+    "vault_recovery_stage_repair": {
+        "message": "Konpontzen",
+        "description": "Vault recovery progress stage: applying in-place repairs"
+    },
+    "vault_recovery_stage_materialize": {
+        "message": "Kredentzialak prestatzen",
+        "description": "Vault recovery progress stage: decrypting credentials/files for a copy destination"
+    },
+    "vault_recovery_stage_write": {
+        "message": "Idazten",
+        "description": "Vault recovery progress stage: creating the new vault / uploading copied credentials"
     },
     "extName": {
         "message": "Passman",

@@ -1,6 +1,6 @@
 {
     "extDescription": {
-        "message": "تطبيق Passman - مدير كلمات المرور لخادم نكست كلود/ أون كلود ",
+        "message": "Passman - The password manager for Nextcloud",
         "description": "Extension description"
     },
     "search_for": {
@@ -15,9 +15,9 @@
         "message": "لم يتم العثور على بيانات اعتماد",
         "description": "No credentials found for the current site"
     },
-    "notes": {
-        "message": "الملاحظات",
-        "description": "No credentials found for the current site"
+    "description": {
+        "message": "الوصف",
+        "description": "Credential notes / description"
     },
     "invalid_response_from_server": {
         "message": "استجابة غير صالحة من الخادم: [$STATUS_CODE$] $STATUS_TEXT$",
@@ -31,9 +31,21 @@
         "message": "حفظ الموقع",
         "description": "Save site"
     },
+    "generator": {
+        "message": "المولّد",
+        "description": "Password generator menu entry"
+    },
     "password_generator": {
         "message": "مُنشئ كلمة المرور",
         "description": "Password generator"
+    },
+    "password_generation_settings": {
+        "message": "إعدادات توليد كلمة المرور",
+        "description": "Settings for the password generator"
+    },
+    "toggle_extended_password_settings": {
+        "message": "تبديل إعدادات كلمة المرور الموسّعة",
+        "description": "Toggle extended password settings"
     },
     "generate_password": {
         "message": "توليد كلمة مرور",
@@ -71,6 +83,22 @@
         "message": "تتطلب نوع كل رمز",
         "description": "Require every character type"
     },
+    "use_uppercase": {
+        "message": "استخدام الأحرف الكبيرة",
+        "description": "Use uppercase letters"
+    },
+    "use_lowercase": {
+        "message": "استخدام الأحرف الصغيرة",
+        "description": "Use lowercase letters"
+    },
+    "use_digits": {
+        "message": "استخدام الأرقام",
+        "description": "Use digits"
+    },
+    "use_special_chars": {
+        "message": "استخدام الأحرف الخاصة",
+        "description": "Use special characters"
+    },
     "add_account": {
         "message": "أضف حسابا",
         "description": "Add account"
@@ -95,13 +123,33 @@
         "message": "إضافة",
         "description": "Add"
     },
+    "credential_changed": {
+        "message": "تاريخ تغيير بيانات الاعتماد",
+        "description": "Credential changed"
+    },
     "credential_created": {
         "message": "تم إنشاء بيانات الاعتماد",
         "description": "Credential created"
     },
+    "credentials_expires": {
+        "message": "تاريخ انتهاء بيانات الاعتماد",
+        "description": "Credential expires"
+    },
+    "expire_date": {
+        "message": "تاريخ انتهاء الصلاحية",
+        "description": "Credential password expiration date"
+    },
+    "no_expire_date": {
+        "message": "لم يتم تعيين تاريخ انتهاء الصلاحية",
+        "description": "No expiration date set for the credential password"
+    },
     "url": {
         "message": "الرابط",
         "description": "URL"
+    },
+    "tags": {
+        "message": "الوسوم",
+        "description": "Tags"
     },
     "password": {
         "message": "كلمة المرور",
@@ -131,29 +179,49 @@
         "message": "تم اكتشاف تغيير عنوان URL لـ",
         "description": "Detected changed URL for"
     },
+    "edit_credential": {
+        "message": "تعديل بيانات الاعتماد",
+        "description": "Edit credential button label for the edit credential page"
+    },
+    "create_new_credential": {
+        "message": "إنشاء بيانات اعتماد جديدة",
+        "description": "Create new credential button label for the new credential page"
+    },
     "credential": {
         "message": "بيانات الاعتماد",
-        "description": "credential"
+        "description": "Credential singular form"
     },
     "credentials": {
-        "message": "بيانات الاعتماد",
-        "description": "credentials"
+        "message": "بيانات تسجيل الدخول",
+        "description": "Credentials menu item label"
+    },
+    "compromised_notice": {
+        "message": "This password is compromised. You can only remove this warning by changing the password.",
+        "description": "Credential compromised notice"
+    },
+    "mark_compromised": {
+        "message": "وضع علامة كمخترقة",
+        "description": "Mark credential password as compromised"
     },
     "refresh_timer": {
         "message": "مؤقت [مؤقتات] الإنعاش",
         "description": "Password"
     },
+    "website_credential_filter_options": {
+        "message": "خيارات تصفية بيانات اعتماد المواقع",
+        "description": "Label for the settings section about modifying default credential matching behavior for all websites"
+    },
     "ignore_protocol": {
         "message": "تجاهل بروتوكول مطابقة الموقع",
-        "description": "Ignore protocol for site matching"
+        "description": "Checkbox label for ignoring the url protocol when matching credentials to websites"
     },
     "ignore_subdomain": {
         "message": "تجاهل النطاق الفرعي لمطابقة الموقع",
-        "description": "Password"
+        "description": "Checkbox label for ignoring the url subdomain when matching credentials to websites"
     },
     "ignore_port": {
         "message": "تجاهل منفذ لمطابقة الموقع",
-        "description": "Ignore port for site matching"
+        "description": "Checkbox label for ignoring the url port when matching credentials to websites"
     },
     "http_warning": {
         "message": "أنت تستخدم بروتوكول HTTP! سيتم إرسال بيانات اعتماد تسجيل الدخول كنص عادي. لا تزال بيانات اعتماد تطبيق إدارة كلمات المرور Passman الخاص بك مشفرة.",
@@ -161,11 +229,15 @@
     },
     "ignore_path": {
         "message": "تجاهل مسار مطابقة الموقع",
-        "description": "Ignore path for site matching"
+        "description": "Checkbox label for ignoring the url path when matching credentials to websites"
+    },
+    "ignore_page": {
+        "message": "Ignore this page when suggesting credentials",
+        "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
-        "message": "تفعيل الملء التلقائي للنموذج",
-        "description": "Disable auto fill of forms"
+        "message": "Enable form auto fill (for a single matching credential)",
+        "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
     },
     "enable_autosubmit": {
         "message": "تفعيل الإرسال التلقائي للنموذج بعد اختيار الحساب",
@@ -184,8 +256,8 @@
         "description": "Disable auto fill of forms"
     },
     "enable_password_picker": {
-        "message": "تفعيل منتقي كلمة المرور",
-        "description": "Disable password picker"
+        "message": "Enable password picker overlay for selecting passwords / filling forms",
+        "description": "Setting label for whether to enable the password picker in-page-overlay for selecting passwords / filling forms"
     },
     "password_picker_gotolist": {
         "message": "عند العثور على كلمة مرور، انتقل إلى القائمة بدلاً من آخر علامة تبويب نشطة",
@@ -219,6 +291,18 @@
         "message": "تم تحديث بيانات الاعتماد",
         "description": "updated, lowercase"
     },
+    "credential_update_error": {
+        "message": "An error occurred while updating the credential",
+        "description": "An error occurred while updating the credential"
+    },
+    "credential_create_error": {
+        "message": "An error occurred while creating the credential",
+        "description": "An error occurred while creating the credential"
+    },
+    "open_options_page": {
+        "message": "فتح صفحة الخيارات",
+        "description": "Open options page button label for the browser extension options page"
+    },
     "site_ignored": {
         "message": "تم تجاهل الموقع",
         "description": "Site ignored"
@@ -244,7 +328,7 @@
         "description": "Search credentials"
     },
     "welcome_to_passman": {
-        "message": "مرحبًا بك في ملحق ويب Passman webextension",
+        "message": "مرحبًا بك في Passman Webextension",
         "description": "Intro at the setup"
     },
     "server_url": {
@@ -253,11 +337,11 @@
     },
     "begin": {
         "message": "لنبدأ!",
-        "description": "Let's begin!"
+        "description": "Primary CTA on the setup welcome screen"
     },
     "intro_text": {
-        "message": "سوف يقوم هذا المعالج بإرشادك خلال خطوات إعداد الملحق والحفاظ على مزامنة جميع كلمات المرور الخاصة بك.",
-        "description": "Cancel"
+        "message": "Your Nextcloud passwords, ready in the browser. A short setup connects this extension to your Passman vault.",
+        "description": "Supporting sentence under the setup welcome title"
     },
     "cancel": {
         "message": "إلغاء",
@@ -295,9 +379,41 @@
         "message": "الحقول المخصصة",
         "description": "Custom fields"
     },
+    "custom_fields_types_text": {
+        "message": "نص",
+        "description": "Custom field type text"
+    },
+    "custom_fields_types_password": {
+        "message": "كلمة المرور",
+        "description": "Custom field type password"
+    },
+    "custom_fields_types_file": {
+        "message": "File",
+        "description": "Custom field type file"
+    },
+    "custom_fields_header_add": {
+        "message": "إضافة حقل",
+        "description": "Custom field add"
+    },
+    "custom_fields_header_label": {
+        "message": "تسمية الحقل",
+        "description": "Custom field label"
+    },
+    "custom_fields_header_value": {
+        "message": "قيمة الحقل",
+        "description": "Custom field value"
+    },
+    "custom_fields_header_type": {
+        "message": "نوع الحقل",
+        "description": "Custom field type"
+    },
+    "custom_fields_error_no_file_selected": {
+        "message": "لم يتم اختيار ملف",
+        "description": "Custom field no file selected"
+    },
     "general": {
         "message": "العامة",
-        "description": "Custom fields"
+        "description": "Credential edit general section"
     },
     "value": {
         "message": "القيمة",
@@ -419,6 +535,42 @@
         "message": "كلمة المرور لمرة واحدة \"OTP\"",
         "description": "One time password"
     },
+    "otp_configuration_invalid": {
+        "message": "تكوين OTP غير صالح",
+        "description": "Invalid one time password configuration"
+    },
+    "otp_secret": {
+        "message": "سر OTP",
+        "description": "OTP secret"
+    },
+    "otp_clear_all": {
+        "message": "مسح تكوين OTP",
+        "description": "Clear OTP configuration"
+    },
+    "issuer": {
+        "message": "الجهة المُصدِرة",
+        "description": "OTP issuer"
+    },
+    "type": {
+        "message": "نوع",
+        "description": "OTP type"
+    },
+    "digits": {
+        "message": "الأرقام",
+        "description": "OTP digits"
+    },
+    "period": {
+        "message": "المدة",
+        "description": "OTP period"
+    },
+    "algorithm": {
+        "message": "الخوارزمية",
+        "description": "OTP algorithm"
+    },
+    "files": {
+        "message": "الملفات",
+        "description": "Credential files"
+    },
     "settings": {
         "message": "الإعدادات",
         "description": "Settings"
@@ -443,9 +595,17 @@
         "message": "البحث",
         "description": "Search"
     },
+    "type_to_search": {
+        "message": "اكتب للبحث",
+        "description": "Type to search placeholder for the search input"
+    },
     "credential_deleted": {
         "message": "تم حذف بيانات الاعتماد",
         "description": "Credential deleted"
+    },
+    "mark_credential_deleted": {
+        "message": "وضع علامة على بيانات الاعتماد كمحذوفة",
+        "description": "Mark credential as deleted button label"
     },
     "select_password_picker_default_tab": {
         "message": "عند تعذر منتقي كلمة المرور في العثور على أي بيانات اعتماد، فسوف ينتقل إلى:",
@@ -466,6 +626,10 @@
     "reset_extension": {
         "message": "إعادة تعيين الملحق ",
         "description": "Search"
+    },
+    "reset_settings": {
+        "message": "إعادة تعيين الإعدادات",
+        "description": "Reset settings button label"
     },
     "iam_sure": {
         "message": "نعم أنا متأكد!",
@@ -501,7 +665,11 @@
     },
     "unlock": {
         "message": "الغاء القفل",
-        "description": "Unlock"
+        "description": "Unlock button label"
+    },
+    "unlock_without_refresh": {
+        "message": "إلغاء القفل دون تحديث",
+        "description": "Unlock without refresh button label"
     },
     "credentials_found_for_site": {
         "message": "لقد وجدنا $AMOUNT$بيانات اعتماد لهذا الموقع",
@@ -534,6 +702,1262 @@
     "text": {
         "message": "نص",
         "description": "To describe a textual input field"
+    },
+    "copy_to_clipboard": {
+        "message": "نسخ $FIELDNAME$ إلى الحافظة",
+        "description": "Copy to clipboard"
+    },
+    "files_upload_box_text": {
+        "message": "$START_HTML_TAG$Click to upload$END_HTML_TAG$ or drag and drop",
+        "description": "Text shown in the drag and drop upload box"
+    },
+    "files_any_type_info": {
+        "message": "أي نوع ملف",
+        "description": "File type info shown in the drag and drop upload box"
+    },
+    "files_upload_succeeded": {
+        "message": "تم رفع الملف بنجاح",
+        "description": "Shown when a file has been successfully uploaded"
+    },
+    "files_upload_failed": {
+        "message": "فشل رفع الملف",
+        "description": "Shown when a file upload has failed"
+    },
+    "files_deletion_succeeded": {
+        "message": "تم حذف الملف بنجاح",
+        "description": "Shown when a file has been successfully deleted"
+    },
+    "files_deletion_failed": {
+        "message": "فشل حذف الملف",
+        "description": "Shown when a file deletion has failed"
+    },
+    "files_header_name": {
+        "message": "اسم الملف",
+        "description": "Column header for file name in files table"
+    },
+    "files_header_created": {
+        "message": "تاريخ الإنشاء",
+        "description": "Column header for creation date in files table"
+    },
+    "files_header_size": {
+        "message": "الحجم",
+        "description": "Column header for file size in files table"
+    },
+    "error_file_upload_popup": {
+        "message": "Unfortunately, file upload is not supported in the popup.",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "error_file_upload_popup_2": {
+        "message": "Please use the webextension options page or another client to add files.",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "clear_tab_url_filter": {
+        "message": "مسح عامل تصفية عنوان URL للتبويب",
+        "description": "Clear tab url filter button label"
+    },
+    "no_matching_credentials": {
+        "message": "لا توجد بيانات اعتماد مطابقة",
+        "description": "No matching credentials"
+    },
+    "update_default_settings": {
+        "message": "تحديث الإعدادات الافتراضية",
+        "description": "Update default settings button label"
+    },
+    "save_settings": {
+        "message": "حفظ الإعدادات",
+        "description": "Save settings button label"
+    },
+    "extended_settings": {
+        "message": "الإعدادات الموسّعة",
+        "description": "Extended settings"
+    },
+    "extended_settings_description": {
+        "message": "إعداد الإعدادات الموسّعة العامة",
+        "description": "Extended settings card description"
+    },
+    "nextcloud_server_setup": {
+        "message": "إعداد خادم Nextcloud",
+        "description": "Nextcloud server setup"
+    },
+    "nextcloud_server_setup_description": {
+        "message": "Setup your Nextcloud server and vault credentials",
+        "description": "Nextcloud server setup card description"
+    },
+    "setup_server_step_title": {
+        "message": "اتصل بخادمك",
+        "description": "Hero title on the initial Nextcloud server setup step"
+    },
+    "setup_server_step_intro": {
+        "message": "Sign in to Nextcloud, then choose the Passman vault this browser should keep in sync.",
+        "description": "Supporting sentence on the initial Nextcloud server setup step"
+    },
+    "page_rules": {
+        "message": "قواعد الصفحات",
+        "description": "Page rules"
+    },
+    "page_rules_description": {
+        "message": "Setup page specific rules to customize the global extension behavior. This is currently build only for domains, not for specific paths. (may coming in future)",
+        "description": "Page rules card description"
+    },
+    "page_rules_existing_rules": {
+        "message": "قواعد الصفحات المحفوظة",
+        "description": "Heading for the list of saved page rules"
+    },
+    "page_rules_no_rules": {
+        "message": "لم يتم تعريف قواعد صفحات بعد",
+        "description": "Shown when there are no page rules"
+    },
+    "page_rules_url_label": {
+        "message": "عنوان URL للصفحة",
+        "description": "Label for page rule URL input"
+    },
+    "page_rules_url_placeholder": {
+        "message": "example.com",
+        "description": "Placeholder for page rule URL input"
+    },
+    "page_rules_new_rule": {
+        "message": "قاعدة جديدة",
+        "description": "Label for creating a new page rule"
+    },
+    "page_rules_save_rule": {
+        "message": "حفظ القاعدة",
+        "description": "Label for saving a new page rule"
+    },
+    "page_rules_update_rule": {
+        "message": "تحديث القاعدة",
+        "description": "Label for updating an existing page rule"
+    },
+    "page_rules_delete_rule": {
+        "message": "حذف القاعدة",
+        "description": "Label for deleting a page rule"
+    },
+    "page_rules_rule_saved": {
+        "message": "تم حفظ قاعدة الصفحة",
+        "description": "Success notification when saving a page rule"
+    },
+    "page_rules_rule_deleted": {
+        "message": "تم حذف قاعدة الصفحة",
+        "description": "Success notification when deleting a page rule"
+    },
+    "page_rules_override_section": {
+        "message": "تجاوز الإعدادات العامة",
+        "description": "Heading for page rule override settings"
+    },
+    "page_rules_picker_current_site": {
+        "message": "الموقع الحالي",
+        "description": "Label that shows current origin in picker tab"
+    },
+    "page_rules_picker_intro": {
+        "message": "Adjust how Passman behaves on this page.",
+        "description": "Intro text for picker page rules tab"
+    },
+    "page_rules_picker_reset": {
+        "message": "إعادة تعيين التغييرات",
+        "description": "Reset button label in picker page rules tab"
+    },
+    "page_rules_picker_loading": {
+        "message": "جارٍ تحميل إعدادات الصفحة...",
+        "description": "Loading label for picker page rules tab"
+    },
+    "page_rules_picker_retry": {
+        "message": "أعد المحاولة",
+        "description": "Retry button label for picker page rules tab"
+    },
+    "page_rules_picker_load_error": {
+        "message": "Unable to load page rules for this site",
+        "description": "Error shown when picker tab cannot fetch page rules"
+    },
+    "page_rules_picker_save_error": {
+        "message": "فشل حفظ قواعد الصفحات",
+        "description": "Error shown when picker tab cannot save page rules"
+    },
+    "page_rules_search_label": {
+        "message": "البحث في القواعد",
+        "description": "Label for the page rules search input"
+    },
+    "page_rules_search_placeholder": {
+        "message": "التصفية حسب URL...",
+        "description": "Placeholder for the page rules search input"
+    },
+    "page_rules_no_results": {
+        "message": "No page rules match your search",
+        "description": "Shown when no rules match the applied filter"
+    },
+    "page_rules_cancel_edit": {
+        "message": "إلغاء",
+        "description": "Button label to go back to the page rules list"
+    },
+    "page_rules_use_global": {
+        "message": "استخدام الإعداد العام",
+        "description": "Select option label for inheriting from global settings"
+    },
+    "page_rules_force_enable": {
+        "message": "فرض التفعيل",
+        "description": "Select option label for forcing setting to enabled"
+    },
+    "page_rules_force_disable": {
+        "message": "فرض التعطيل",
+        "description": "Select option label for forcing setting to disabled"
+    },
+    "page_rules_selected_rule": {
+        "message": "يجري التعديل حاليًا: $PAGE_URL$",
+        "description": "Indicator for the page rule that is being edited"
+    },
+    "page_rules_url_required": {
+        "message": "عنوان URL للصفحة مطلوب",
+        "description": "Error message when the page rule URL is missing"
+    },
+    "page_rules_load_failed": {
+        "message": "تعذّر تحميل قواعد الصفحات",
+        "description": "Error message when page rules fail to load"
+    },
+    "page_rules_save_failed": {
+        "message": "تعذّر حفظ قاعدة الصفحة",
+        "description": "Error message when page rule save fails"
+    },
+    "page_rules_delete_failed": {
+        "message": "تعذّر حذف قاعدة الصفحة",
+        "description": "Error message when page rule delete fails"
+    },
+    "page_rules_overrides_count": {
+        "message": "التجاوزات: $COUNT$",
+        "description": "Summary text that shows how many overrides a page rule has"
+    },
+    "save_default_vault_settings": {
+        "message": "حفظ الإعدادات الافتراضية للخزينة",
+        "description": "Save default vault settings button label"
+    },
+    "settings_updated_successfully": {
+        "message": "تم تحديث الإعدادات بنجاح",
+        "description": "Settings updated successfully"
+    },
+    "extension_version": {
+        "message": "إصدار الإضافة",
+        "description": "Extension version"
+    },
+    "enable_email_as_username_fallback_filling": {
+        "message": "Enable email as username fallback filling (and vice versa)",
+        "description": "Enable email as username fallback filling (and vice versa)"
+    },
+    "form_detection_settings": {
+        "message": "إعدادات اكتشاف النماذج",
+        "description": "Form detection settings"
+    },
+    "enable_user_event_based_form_detection": {
+        "message": "Enable user event based form detection",
+        "description": "Enable user event based form detection"
+    },
+    "enable_user_event_based_form_detection_description": {
+        "message": "Listen to some special user events with debouncing and throttling logic",
+        "description": "Description for user event based form detection"
+    },
+    "enable_form_detection_on_url_popstate_events": {
+        "message": "Enable form detection on URL popstate events",
+        "description": "Enable form detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_popstate_events_description": {
+        "message": "Basically useful for SPAs (but not necessarily)",
+        "description": "Description for detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_changes_by_interval": {
+        "message": "Enable form detection on URL changes, checked by interval (of 1s)",
+        "description": "Enable form detection on URL changes by interval"
+    },
+    "enable_form_detection_by_mutation_observer": {
+        "message": "Enable MutationObserver to detect dynamically added forms and input fields on DOM changes",
+        "description": "Enable form detection by mutation observer"
+    },
+    "enable_form_detection_by_mutation_observer_description": {
+        "message": "The most effective, but also most resource intensive way to detect dynamically added forms and input fields on DOM changes",
+        "description": "Description for detection by mutation observer"
+    },
+    "page_rules_global_value_enabled": {
+        "message": "مفعّل",
+        "description": "Shown when global setting is enabled"
+    },
+    "page_rules_global_value_disabled": {
+        "message": "معطّل",
+        "description": "Shown when global setting is disabled"
+    },
+    "offline_cache": {
+        "message": "ذاكرة التخزين المؤقت دون اتصال",
+        "description": "Offline cache section heading in extended settings"
+    },
+    "offline_cache_description": {
+        "message": "Encrypted vault data kept locally for offline use. Cleared cache is refilled automatically when you next load vaults from the server.",
+        "description": "Explains what the offline model-store cache is"
+    },
+    "offline_cache_size": {
+        "message": "Estimated size: $1 ($2 credentials in $3 vaults)",
+        "description": "Shows approximate IndexedDB offline cache size"
+    },
+    "offline_cache_size_loading": {
+        "message": "جارٍ قياس ذاكرة التخزين المؤقت دون اتصال…",
+        "description": "Shown while estimating IndexedDB size"
+    },
+    "offline_cache_size_unavailable": {
+        "message": "Could not measure offline cache size",
+        "description": "Error measuring IndexedDB size"
+    },
+    "clear_offline_cache": {
+        "message": "مسح ذاكرة التخزين المؤقت دون اتصال",
+        "description": "Button to delete the passman-model-store IndexedDB"
+    },
+    "clear_offline_cache_confirm": {
+        "message": "Delete the local offline vault cache? You will need a network connection to reload vaults.",
+        "description": "Confirm dialog before clearing offline IndexedDB cache"
+    },
+    "offline_cache_cleared_successfully": {
+        "message": "تم مسح ذاكرة التخزين المؤقت دون اتصال",
+        "description": "Success toast after clearing offline cache"
+    },
+    "offline_cache_clear_failed": {
+        "message": "تعذّر مسح ذاكرة التخزين المؤقت دون اتصال",
+        "description": "Error toast after failing to clear offline cache"
+    },
+    "offline_cache_storage_backend": {
+        "message": "تخزين ذاكرة التخزين المؤقت",
+        "description": "Label for offline cache backend select (IndexedDB vs in-memory)"
+    },
+    "offline_cache_storage_backend_description": {
+        "message": "Where encrypted vault cache is kept. IndexedDB persists across restarts; in-memory is cleared when the extension background script restarts.",
+        "description": "Explains the two offline cache storage backends"
+    },
+    "offline_cache_storage_backend_indexeddb": {
+        "message": "IndexedDB (دائم)",
+        "description": "Offline cache backend option: native IndexedDB"
+    },
+    "offline_cache_storage_backend_memory": {
+        "message": "في الذاكرة (محدود بالجلسة / بالوقت)",
+        "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
+    },
+    "offline_cache_memory_mode_notice": {
+        "message": "Using in-memory cache. Cached vaults are lost when the extension background script restarts; they reload from the server when needed.",
+        "description": "Amber notice when effective offline cache backend is memory"
+    },
+    "offline_cache_forced_fallback_notice": {
+        "message": "Native IndexedDB is not available in this browser profile (for example Firefox with “Never remember history”). In-memory cache is used instead.",
+        "description": "Amber notice when IndexedDB was requested but blocked"
+    },
+    "offline_cache_size_memory_note": {
+        "message": "Size reflects the current session only.",
+        "description": "Footnote under cache size when using in-memory backend"
+    },
+    "offline_cache_indexeddb_unavailable_warning": {
+        "message": "IndexedDB is not available here, so in-memory cache stays active.",
+        "description": "Warning toast when user chose IndexedDB but probe forced memory"
+    },
+    "offline_cache_quota_notice": {
+        "message": "Offline cache storage is full (quota exceeded). Free space or clear the offline cache in Extended settings.",
+        "description": "Pinned toast when IndexedDB quota is exceeded"
+    },
+    "setup_offline_cache_fallback_notice": {
+        "message": "This browser profile cannot use IndexedDB (for example Firefox with “Never remember history”). Passman will use an in-memory cache that is cleared when the extension background script restarts.",
+        "description": "Amber banner during setup when native IndexedDB is unavailable"
+    },
+    "server_connections": {
+        "message": "الخوادم المحفوظة",
+        "description": "Heading for the Nextcloud connection directory list"
+    },
+    "server_connections_desc": {
+        "message": "The extension uses one active Nextcloud server at a time. Add a backup instance here so you can switch quickly if the primary server is unavailable.",
+        "description": "Description under the connection directory heading"
+    },
+    "server_connection_active": {
+        "message": "نشط",
+        "description": "Label marker for the currently active server connection"
+    },
+    "server_connection_switch": {
+        "message": "تبديل",
+        "description": "Button to make another saved server the active connection"
+    },
+    "server_connection_remove": {
+        "message": "حذف",
+        "description": "Button to remove a saved server connection"
+    },
+    "server_connection_add": {
+        "message": "إضافة خادم",
+        "description": "Button / heading to add another Nextcloud server connection"
+    },
+    "server_connection_edit_active": {
+        "message": "بيانات اعتماد الخادم النشط",
+        "description": "Heading for editing the currently active Nextcloud server login"
+    },
+    "server_connection_remove_confirm": {
+        "message": "Remove this saved server from the extension? Offline cache for it may remain until cleared.",
+        "description": "Confirm dialog before removing a server connection"
+    },
+    "server_connection_switched": {
+        "message": "تم تبديل الخادم النشط",
+        "description": "Success toast after switching the active Nextcloud connection"
+    },
+    "server_connection_switch_failed": {
+        "message": "تعذّر تبديل الخادم",
+        "description": "Error toast when switching the active connection fails"
+    },
+    "server_connection_removed": {
+        "message": "تمت إزالة الخادم",
+        "description": "Success toast after removing a server connection"
+    },
+    "server_connection_remove_failed": {
+        "message": "تعذّر إزالة الخادم",
+        "description": "Error toast when removing a server connection fails"
+    },
+    "setup_dev_warning": {
+        "message": "This rewrite is still under active development. Expect rough edges.$BR$Found a bug? Please open an issue on $LINK_START$GitHub$LINK_END$.",
+        "description": "Development warning shown on the setup welcome screen"
+    },
+    "set_extension_unlock_password": {
+        "message": "اختر كلمة مرور لإلغاء القفل",
+        "description": "Label for the extension unlock password field during setup"
+    },
+    "setup_unlock_password_hint": {
+        "message": "This password locks the extension on this device and is used for the local settings encryption. It is not your vault password.",
+        "description": "Helper text under the unlock password field on the setup welcome screen"
+    },
+    "save_password_and_unlock": {
+        "message": "حفظ ومتابعة",
+        "description": "Button to save the extension unlock password and continue setup"
+    },
+    "change_unlock_password": {
+        "message": "تغيير كلمة مرور إلغاء القفل",
+        "description": "Section title for changing the extension unlock password in extended settings"
+    },
+    "current_unlock_password": {
+        "message": "كلمة مرور إلغاء القفل الحالية",
+        "description": "Label for the current extension unlock password field"
+    },
+    "new_unlock_password": {
+        "message": "كلمة مرور إلغاء القفل الجديدة",
+        "description": "Label for the new extension unlock password field"
+    },
+    "change_unlock_password_button": {
+        "message": "تعديل كلمة المرور",
+        "description": "Button to submit a change of the extension unlock password"
+    },
+    "unlock_password_changed_successfully": {
+        "message": "تم تغيير كلمة مرور إلغاء القفل بنجاح",
+        "description": "Success toast after changing the extension unlock password"
+    },
+    "unlock_password_change_failed": {
+        "message": "Could not change the unlock password. Check the current password and try again.",
+        "description": "Error when changing the extension unlock password fails"
+    },
+    "enable_auto_unlock": {
+        "message": "إلغاء القفل تلقائيًا عند بدء المتصفح",
+        "description": "Checkbox label to enable unlocking the extension without entering the password automatically when the browser starts"
+    },
+    "enable_auto_unlock_description": {
+        "message": "Keeps the extension unlocked across browser restarts without storing your unlock password. Anyone who can run code in this extension, or read this browser profile from disk, can then access your vault data without the password. It is like an OS “stay signed in” option.",
+        "description": "Trade-off hint under the auto-unlock checkbox"
+    },
+    "enable_auto_unlock_lock_note": {
+        "message": "Locking the extension turns auto-unlock off. Re-enable it here afterwards.",
+        "description": "Note that an explicit lock permanently disables auto-unlock until the user re-enables it"
+    },
+    "enable_auto_unlock_local_fallback_notice": {
+        "message": "IndexedDB is not usable in this browser profile, so the auto-unlock key is stored in extension local storage. That is weaker: anyone who can read the extension storage can unlock without your password.",
+        "description": "Amber notice when auto-unlock falls back from IndexedDB to browser.storage.local"
+    },
+    "auto_unlock_enable_failed": {
+        "message": "Could not enable auto-unlock. Unlock or restart the extension and try again.",
+        "description": "Error toast when enabling auto-unlock fails"
+    },
+    "auto_unlock_disable_failed": {
+        "message": "تعذّر تعطيل إلغاء القفل التلقائي.",
+        "description": "Error toast when disabling auto-unlock fails"
+    },
+    "migrate_legacy_title": {
+        "message": "استيراد الإعدادات السابقة",
+        "description": "Title for the legacy MV2 settings import block on the setup screen"
+    },
+    "migrate_legacy_hint": {
+        "message": "Enter the master password from your previous Passman extension. It will also become your new unlock password after you confirm the import.",
+        "description": "Explanation under the legacy master password field on the migrate page"
+    },
+    "migrate_legacy_setup_teaser": {
+        "message": "Settings from a previous Passman extension were found. Review and edit them before importing.",
+        "description": "Teaser on the setup welcome screen linking to /setup/migrate"
+    },
+    "migrate_legacy_password": {
+        "message": "كلمة المرور الرئيسية السابقة",
+        "description": "Label for the legacy master password field used during import"
+    },
+    "migrate_legacy_button": {
+        "message": "استيراد الإعدادات السابقة",
+        "description": "Button/link from setup welcome to the legacy migrate review page"
+    },
+    "migrate_legacy_page_title": {
+        "message": "استيراد التثبيت السابق",
+        "description": "Title on the /setup/migrate review page"
+    },
+    "migrate_legacy_page_intro_unlock": {
+        "message": "Unlock the previous settings with your old master password to review what will be imported.",
+        "description": "Intro on migrate page before decrypt"
+    },
+    "migrate_legacy_page_intro_review": {
+        "message": "Edit connections and preferences as needed. Connection and vault status are checked against your servers.",
+        "description": "Intro on migrate page after decrypt, during review"
+    },
+    "migrate_legacy_continue_review": {
+        "message": "المتابعة إلى المراجعة",
+        "description": "Button to decrypt legacy settings and open the editable review"
+    },
+    "migrate_legacy_confirm": {
+        "message": "استيراد وإنهاء الإعداد",
+        "description": "Confirm button on the migrate review page"
+    },
+    "migrate_legacy_test_connection": {
+        "message": "اختبار الاتصال",
+        "description": "Button to probe one legacy connection during migrate review"
+    },
+    "migrate_legacy_recheck_all": {
+        "message": "إعادة فحص الكل",
+        "description": "Button to probe every connection on the migrate review page"
+    },
+    "migrate_legacy_set_active": {
+        "message": "استخدام كاتصال نشط",
+        "description": "Radio label to mark which imported connection becomes active"
+    },
+    "migrate_legacy_prefs_title": {
+        "message": "تفضيلات المطابقة والتعبئة التلقائية",
+        "description": "Section title for global prefs on the migrate review page"
+    },
+    "migrate_legacy_ignored_sites_hint": {
+        "message": "One site per line. These become page rules with “ignore page” enabled.",
+        "description": "Hint under ignored sites textarea on migrate review"
+    },
+    "migrate_legacy_status_idle": {
+        "message": "لم يتم الفحص",
+        "description": "Probe status: idle"
+    },
+    "migrate_legacy_status_checking": {
+        "message": "جارٍ الفحص…",
+        "description": "Probe status: in progress"
+    },
+    "server": {
+        "message": "الخادوم",
+        "description": "Label for a server connection"
+    },
+    "experimental": {
+        "message": "تجريبي",
+        "description": "Label for an experimental feature"
+    },
+    "migrate_legacy_error_password": {
+        "message": "Could not decrypt the previous settings. Check the master password and try again.",
+        "description": "Error when the legacy master password is wrong"
+    },
+    "migrate_legacy_error_no_accounts": {
+        "message": "The previous settings do not contain any server accounts to import.",
+        "description": "Error when decrypted legacy settings have an empty accounts list"
+    },
+    "migrate_legacy_error_generic": {
+        "message": "تعذّر استيراد الإعدادات السابقة.",
+        "description": "Fallback error when legacy settings import fails for another reason"
+    },
+    "migrate_legacy_success": {
+        "message": "Imported $COUNT$ server connection(s) from the previous installation.",
+        "description": "Success toast after importing legacy settings"
+    },
+    "passman_app_required": {
+        "message": "This extension requires the $LINK_START$Passman App$LINK_END$ to be installed on your Nextcloud server.",
+        "description": "Notice that the Passman Nextcloud app must be installed"
+    },
+    "no_data_transferred_elsewhere": {
+        "message": "No data is transferred to sources other than the specified Nextcloud server.",
+        "description": "Privacy notice on the server settings card"
+    },
+    "no_selected_vault_info_found": {
+        "message": "لم يتم العثور على معلومات الخزينة المحددة",
+        "description": "Error when selected vault metadata is missing"
+    },
+    "could_not_decrypt_vault": {
+        "message": "تعذّر فك تشفير الخزينة",
+        "description": "Error when vault decryption fails"
+    },
+    "no_default_vault_info_found": {
+        "message": "لم يتم العثور على معلومات الخزينة الافتراضية",
+        "description": "Error when metadata about the default vault is missing"
+    },
+    "could_not_get_or_decrypt_vault": {
+        "message": "Could not get or decrypt vault",
+        "description": "Error when loading or decrypting the vault fails"
+    },
+    "unknown_error_refresh_credential_list": {
+        "message": "خطأ غير معروف في refreshCredentialList",
+        "description": "Fallback error when refreshing the credential list fails without a message"
+    },
+    "expected_extension_page_not_found": {
+        "message": "لم يتم العثور على صفحة الإضافة المتوقعة",
+        "description": "Shown when a routed extension page does not exist"
+    },
+    "report_an_issue": {
+        "message": "الإبلاغ عن مشكلة",
+        "description": "Title / tooltip for the issues button in the bottom navigation"
+    },
+    "issues": {
+        "message": "المشكلات",
+        "description": "Short label for the issues button in the bottom navigation"
+    },
+    "github": {
+        "message": "GitHub",
+        "description": "GitHub product / platform name"
+    },
+    "click_to_auto_fill": {
+        "message": "انقر للتعبئة التلقائية",
+        "description": "Tooltip on a password picker credential to auto-fill the form"
+    },
+    "add_a_tag": {
+        "message": "إضافة وسم",
+        "description": "Placeholder for the credential tags input"
+    },
+    "remove_tag": {
+        "message": "إزالة الوسم $TAG$",
+        "description": "Accessible label for removing a credential tag"
+    },
+    "click_to_add": {
+        "message": "-- انقر للإضافة --",
+        "description": "Placeholder shown for empty in-place editable fields"
+    },
+    "no_field_to_copy": {
+        "message": "لا يوجد $FIELDNAME$ لنسخه",
+        "description": "Tooltip when a credential field has no value to copy"
+    },
+    "could_not_find_selected_credential": {
+        "message": "تعذّر العثور على بيانات الاعتماد المحددة",
+        "description": "Error when the selected credential cannot be loaded for editing"
+    },
+    "credential_delete_unknown_error": {
+        "message": "Unknown error occurred while deleting a credential",
+        "description": "Fallback error when credential deletion fails without details"
+    },
+    "credential_delete_error": {
+        "message": "An error occurred while deleting a credential",
+        "description": "Error when credential deletion fails"
+    },
+    "password_strength_poor": {
+        "message": "ضعيفة جدًا",
+        "description": "Password strength meter label"
+    },
+    "password_strength_weak": {
+        "message": "ضعيفة",
+        "description": "Password strength meter label"
+    },
+    "password_strength_good": {
+        "message": "جيدة",
+        "description": "Password strength meter label"
+    },
+    "password_strength_strong": {
+        "message": "قوية",
+        "description": "Password strength meter label"
+    },
+    "dismiss_alert": {
+        "message": "تجاهل التنبيه",
+        "description": "Accessible label for dismissing a toast / alert"
+    },
+    "credential_icon": {
+        "message": "أيقونة بيانات الاعتماد",
+        "description": "Alt text for a credential favicon / icon"
+    },
+    "otp_qr_code": {
+        "message": "رمز QR لـ OTP",
+        "description": "Alt text for the OTP configuration QR code image"
+    },
+    "context_menu_auto_fill": {
+        "message": "تعبئة تلقائية",
+        "description": "Browser context menu item to auto-fill credentials"
+    },
+    "context_menu_copy_username": {
+        "message": "نسخ اسم المستخدم",
+        "description": "Browser context menu item to copy username"
+    },
+    "context_menu_copy_email": {
+        "message": "نسخ البريد الإلكتروني",
+        "description": "Browser context menu item to copy email"
+    },
+    "context_menu_copy_password": {
+        "message": "نسخ كلمة المرور",
+        "description": "Browser context menu item to copy password"
+    },
+    "context_menu_copy_url": {
+        "message": "نسخ URL",
+        "description": "Browser context menu item to copy URL"
+    },
+    "context_menu_copy_otp": {
+        "message": "نسخ OTP",
+        "description": "Browser context menu item to copy one-time password"
+    },
+    "context_menu_reload_password_picker": {
+        "message": "إعادة تحميل منتقي كلمات المرور",
+        "description": "Browser context menu item to reload the password picker"
+    },
+    "context_menu_and_copy_to_clipboard": {
+        "message": "ونسخها إلى الحافظة",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "context_menu_and_fill_fields": {
+        "message": "وتعبئة الحقول",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "field_copied_to_clipboard": {
+        "message": "تم نسخ $FIELDNAME$ إلى الحافظة",
+        "description": "Success toast after copying a field to the clipboard"
+    },
+    "failed_to_copy_field": {
+        "message": "تعذّر نسخ $FIELDNAME$",
+        "description": "Error toast when copying a field to the clipboard fails"
+    },
+    "unknown_error_checking_lock_state": {
+        "message": "Unknown error while checking extension lock state!",
+        "description": "Alert when extension lock-state check fails unexpectedly"
+    },
+    "login_succeeded": {
+        "message": "نجح تسجيل الدخول",
+        "description": "Success message after Nextcloud login"
+    },
+    "login_failed": {
+        "message": "فشل تسجيل الدخول",
+        "description": "Error message after Nextcloud login failure"
+    },
+    "no_server_info_provided": {
+        "message": "لم يتم توفير معلومات الخادم",
+        "description": "Error when server connection details are missing"
+    },
+    "unknown_error": {
+        "message": "خطأ غير معروف",
+        "description": "Generic unknown error fallback"
+    },
+    "no_credential_data_provided": {
+        "message": "لم يتم توفير بيانات الاعتماد",
+        "description": "Error when creating a credential without payload data"
+    },
+    "no_source_tab_found": {
+        "message": "لم يتم العثور على التبويب المصدر",
+        "description": "Error when the originating browser tab cannot be resolved"
+    },
+    "failed_to_save_credential": {
+        "message": "تعذّر حفظ بيانات الاعتماد",
+        "description": "Error when saving a new credential fails"
+    },
+    "could_not_get_backend_passman_client": {
+        "message": "Could not get backend passman client",
+        "description": "Error when the backend Passman client is unavailable"
+    },
+    "invalid_request_check_body": {
+        "message": "طلب غير صالح (تحقق من نص الطلب)",
+        "description": "Error for an invalid extension message request body"
+    },
+    "could_not_get_default_vault_info": {
+        "message": "Could not get default vault info",
+        "description": "Error when default vault info cannot be loaded"
+    },
+    "no_connection_id_provided": {
+        "message": "لم يتم توفير معرّف الاتصال",
+        "description": "Error when a server connection id is missing from the request"
+    },
+    "could_not_get_passman_client": {
+        "message": "تعذّر الحصول على عميل Passman",
+        "description": "Error when the Passman client instance is unavailable"
+    },
+    "no_managed_connection_with_id": {
+        "message": "No managed connection with ID $CONNECTION_ID$",
+        "description": "Error when a saved server connection id cannot be found"
+    },
+    "vault_decrypt_failed_with_password": {
+        "message": "Selected vault could not be decrypted with the given password",
+        "description": "Error when the provided vault password is wrong"
+    },
+    "could_not_get_selected_vault_by_guid": {
+        "message": "Could not get selected vault by guid",
+        "description": "Error when the selected vault cannot be resolved by GUID"
+    },
+    "no_vault_info_in_extension_settings": {
+        "message": "No vault info provided by extension settings",
+        "description": "Error when vault info is missing from extension settings"
+    },
+    "could_not_get_password_generator_configuration": {
+        "message": "Could not get custom password generator configuration",
+        "description": "Error when loading password generator settings fails"
+    },
+    "enable_doorhanger": {
+        "message": "Enable collecting new and updated passwords with the doorhanger overlay",
+        "description": "Setting label for whether to enable the doorhanger overlay for collecting passwords"
+    },
+    "doorhanger_save_title": {
+        "message": "حفظ بيانات تسجيل الدخول في Passman؟",
+        "description": "Doorhanger title when offering to add a new credential"
+    },
+    "doorhanger_update_title": {
+        "message": "تحديث بيانات تسجيل الدخول في Passman؟",
+        "description": "Doorhanger title when offering to update a matched credential"
+    },
+    "doorhanger_dismiss": {
+        "message": "ليس الآن",
+        "description": "Doorhanger button to dismiss the prompt for this attempt"
+    },
+    "doorhanger_select_credential": {
+        "message": "بيانات الاعتماد المراد تحديثها",
+        "description": "Label for selecting which matched credential to update"
+    },
+    "doorhanger_unnamed_credential": {
+        "message": "بيانات اعتماد بلا عنوان",
+        "description": "Fallback label when a doorhanger update candidate has no label"
+    },
+    "doorhanger_settings": {
+        "message": "نافذة الحفظ المنبثقة",
+        "description": "Extended settings section title for doorhanger appearance"
+    },
+    "doorhanger_settings_description": {
+        "message": "Choose how the post-login save/update prompt is shown on websites.",
+        "description": "Description under the doorhanger settings section"
+    },
+    "doorhanger_layout": {
+        "message": "التخطيط",
+        "description": "Label for doorhanger layout dropdown"
+    },
+    "doorhanger_layout_description": {
+        "message": "Card floats in a corner. Top row is a full-width banner along the top of the page.",
+        "description": "Help text for doorhanger layout setting"
+    },
+    "doorhanger_layout_card": {
+        "message": "بطاقة",
+        "description": "Doorhanger layout option: floating card"
+    },
+    "doorhanger_layout_top_row": {
+        "message": "الصف العلوي",
+        "description": "Doorhanger layout option: full-width top banner"
+    },
+    "doorhanger_gravity": {
+        "message": "الموضع",
+        "description": "Label for doorhanger gravity/position dropdown"
+    },
+    "doorhanger_gravity_description": {
+        "message": "Corner for the card layout, or content alignment for the top row layout.",
+        "description": "Help text for doorhanger gravity setting"
+    },
+    "doorhanger_gravity_top_right": {
+        "message": "أعلى اليمين",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_top_left": {
+        "message": "أعلى اليسار",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_right": {
+        "message": "أسفل اليمين",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_left": {
+        "message": "أسفل اليسار",
+        "description": "Doorhanger gravity option"
+    },
+    "logging_settings": {
+        "message": "التسجيل",
+        "description": "Extended settings section title for console log level"
+    },
+    "logging_settings_description": {
+        "message": "Minimum console log level for this extension. Lower levels include more detail. The default for production is error.",
+        "description": "Description under the logging settings section"
+    },
+    "log_level": {
+        "message": "مستوى السجل",
+        "description": "Label for extension console log level dropdown"
+    },
+    "log_level_debug": {
+        "message": "تصحيح الأخطاء",
+        "description": "Log level option: debug"
+    },
+    "log_level_log": {
+        "message": "سجل",
+        "description": "Log level option: log"
+    },
+    "log_level_info": {
+        "message": "معلومات",
+        "description": "Log level option: info"
+    },
+    "log_level_warn": {
+        "message": "تحذير",
+        "description": "Log level option: warn"
+    },
+    "log_level_error": {
+        "message": "خطأ",
+        "description": "Log level option: error"
+    },
+    "vault_recovery": {
+        "message": "استرداد الخزينة",
+        "description": "Title of the vault recovery tool"
+    },
+    "vault_recovery_description": {
+        "message": "Diagnose and repair credentials left on the wrong vault key after an interrupted vault password change, or with a shared-credential key mismatch. This tool never uploads anything until you explicitly start a repair.",
+        "description": "Explanation shown at the top of the vault recovery tool"
+    },
+    "vault_recovery_keys_section": {
+        "message": "مفاتيح الخزينة",
+        "description": "Section title for entering candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_label": {
+        "message": "كلمة مرور الخزينة المفضّلة (الحالية)",
+        "description": "Label for the preferred/target vault password field in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_hint": {
+        "message": "All repaired credentials will be re-encrypted with this password. Prefilled with your current default vault password.",
+        "description": "Hint below the preferred vault password field in the vault recovery tool"
+    },
+    "vault_recovery_alternate_passwords_label": {
+        "message": "كلمات مرور الخزينة البديلة / القديمة",
+        "description": "Label for the list of alternate candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_add_alternate_password": {
+        "message": "إضافة كلمة مرور",
+        "description": "Button to add another alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_remove_alternate_password": {
+        "message": "حذف",
+        "description": "Button to remove an alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_scan_button": {
+        "message": "فحص الخزينة",
+        "description": "Button to start a read-only vault recovery scan"
+    },
+    "vault_recovery_preferred_password_required": {
+        "message": "Enter the preferred vault password before scanning.",
+        "description": "Validation error when scanning without a preferred vault password"
+    },
+    "vault_recovery_scan_failed": {
+        "message": "Scanning the vault failed. Please try again.",
+        "description": "Error toast when the vault recovery scan fails"
+    },
+    "vault_recovery_scan_results_section": {
+        "message": "نتائج الفحص",
+        "description": "Section title for the vault recovery scan results"
+    },
+    "vault_recovery_scan_summary": {
+        "message": "$OK_COUNT$ OK, $ACTIONABLE_COUNT$ can be repaired, $BROKEN_COUNT$ broken, $SKIPPED_COUNT$ skipped.",
+        "description": "Summary counts of a vault recovery scan report"
+    },
+    "vault_recovery_broken_hint": {
+        "message": "Broken credentials could not be decrypted with any provided password and are not repaired by this tool. They may need manual recovery from a revision, or help from the Passman server administrator.",
+        "description": "Explanation shown next to broken/unrecoverable credentials in the vault recovery tool"
+    },
+    "vault_recovery_broken_fields": {
+        "message": "حقول يتعذّر فك تشفيرها: $FIELDS$",
+        "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
+    },
+    "vault_recovery_preview_title": {
+        "message": "التفاصيل المستردة",
+        "description": "Heading of the expanded recovered-credential preview in the vault recovery scan results"
+    },
+    "vault_recovery_preview_empty": {
+        "message": "No decrypted fields available for preview.",
+        "description": "Shown in an expanded vault recovery scan row when no decrypted credential fields are available"
+    },
+    "vault_recovery_readonly_notice": {
+        "message": "Read-only preview. File contents are not downloaded.",
+        "description": "Notice above the recovered credential field preview in the vault recovery tool"
+    },
+    "vault_recovery_ok_detail": {
+        "message": "This credential already decrypts with the preferred password, so there is no recovery preview.",
+        "description": "Shown when expanding a healthy credential in the vault recovery scan results"
+    },
+    "vault_recovery_file_hits_title": {
+        "message": "المرفقات",
+        "description": "Heading for per-file decrypt status inside an expanded vault recovery scan row"
+    },
+    "vault_recovery_original_json_title": {
+        "message": "JSON الأصلي لبيانات الاعتماد",
+        "description": "Heading for the encrypted credential snapshot shown in an expanded vault recovery scan row"
+    },
+    "vault_recovery_show_original_json": {
+        "message": "إظهار JSON الأصلي",
+        "description": "Toggle that reveals the encrypted credential snapshot under a recovered preview"
+    },
+    "vault_recovery_copy_json": {
+        "message": "نسخ JSON",
+        "description": "Copies the original encrypted credential JSON from an expanded vault recovery scan row"
+    },
+    "vault_recovery_select_all": {
+        "message": "تحديد كل بيانات الاعتماد القابلة للإصلاح",
+        "description": "Checkbox label to select all actionable hits in the vault recovery tool"
+    },
+    "vault_recovery_selected_count": {
+        "message": "تم تحديد $SELECTED$ من $TOTAL$",
+        "description": "Shows how many repairable credentials are currently selected in the vault recovery tool"
+    },
+    "vault_recovery_status_ok": {
+        "message": "تم",
+        "description": "Vault recovery credential status: already encrypted with the preferred key"
+    },
+    "vault_recovery_status_needs_rewrap": {
+        "message": "تحتاج إلى إعادة تشفير",
+        "description": "Vault recovery credential status: decrypts with a non-preferred candidate key"
+    },
+    "vault_recovery_status_shared_key_mismatch": {
+        "message": "عدم تطابق المفتاح المشترك",
+        "description": "Vault recovery credential status: shared_key is set but the payload decrypts with a vault key instead"
+    },
+    "vault_recovery_status_partially_broken": {
+        "message": "تالفة جزئيًا",
+        "description": "Vault recovery credential status: some fields decrypt with a candidate, others decrypt with none"
+    },
+    "vault_recovery_status_broken": {
+        "message": "تالفة",
+        "description": "Vault recovery credential status: no candidate key decrypts the credential"
+    },
+    "vault_recovery_status_skipped": {
+        "message": "تم التخطي",
+        "description": "Vault recovery credential status: not evaluated (e.g. deleted or without probeable fields)"
+    },
+    "vault_recovery_kind_owned": {
+        "message": "مملوكة",
+        "description": "Vault recovery credential kind: owned by the current user"
+    },
+    "vault_recovery_kind_shared_by_us": {
+        "message": "شاركتها أنت",
+        "description": "Vault recovery credential kind: shared by the current user with others"
+    },
+    "vault_recovery_kind_shared_with_us": {
+        "message": "Shared with you",
+        "description": "Vault recovery credential kind: shared with the current user by someone else"
+    },
+    "vault_recovery_strategy_rewrap_owned": {
+        "message": "إعادة التشفير بكلمة المرور المفضّلة",
+        "description": "Vault recovery repair strategy: rewrap_owned"
+    },
+    "vault_recovery_strategy_rewrap_shared_by_us_wrapper": {
+        "message": "Re-encrypt the shared key with the preferred password",
+        "description": "Vault recovery repair strategy: rewrap_shared_by_us_wrapper"
+    },
+    "vault_recovery_strategy_fix_shared_key_mismatch": {
+        "message": "استعادة نموذج التشفير بالمفتاح المشترك",
+        "description": "Vault recovery repair strategy: fix_shared_key_mismatch"
+    },
+    "vault_recovery_strategy_clear_undecryptable_shared_key": {
+        "message": "Remove the unreadable shared key and re-encrypt with the preferred password",
+        "description": "Vault recovery repair strategy: clear_undecryptable_shared_key"
+    },
+    "vault_recovery_strategy_rewrap_acl_shared_with_us": {
+        "message": "Re-encrypt your access key with the preferred password",
+        "description": "Vault recovery repair strategy: rewrap_acl_shared_with_us"
+    },
+    "vault_recovery_write_warning": {
+        "message": "Repairing writes the re-encrypted credentials to your Passman server. This cannot be undone.",
+        "description": "Pinned safety warning shown before repairing in the vault recovery tool"
+    },
+    "vault_recovery_dry_run_label": {
+        "message": "Dry run (preview only, nothing is uploaded)",
+        "description": "Checkbox label to run the vault recovery repair without uploading changes"
+    },
+    "vault_recovery_dry_run_hint": {
+        "message": "Use this to check that all selected passwords decrypt correctly before writing any changes to the server.",
+        "description": "Hint below the vault recovery dry run checkbox"
+    },
+    "vault_recovery_repair_button": {
+        "message": "إصلاح المحدد",
+        "description": "Button to start repairing the selected credentials in the vault recovery tool"
+    },
+    "vault_recovery_repair_confirm": {
+        "message": "This will re-encrypt and upload the selected credentials to your Passman server. Continue?",
+        "description": "Confirmation dialog before a non-dry-run vault recovery repair"
+    },
+    "vault_recovery_repair_failed": {
+        "message": "Repairing the vault failed. Please try again.",
+        "description": "Error toast when the vault recovery repair request fails"
+    },
+    "vault_recovery_repair_succeeded": {
+        "message": "All selected credentials were repaired successfully.",
+        "description": "Success toast after a vault recovery repair with no failures"
+    },
+    "vault_recovery_repair_partial": {
+        "message": "Some credentials could not be repaired. See the details below.",
+        "description": "Warning toast after a vault recovery repair with partial success"
+    },
+    "vault_recovery_repair_item_success": {
+        "message": "تم الإصلاح بنجاح",
+        "description": "Per-credential success note in the vault recovery repair results"
+    },
+    "vault_recovery_repair_item_failed": {
+        "message": "فشل الإصلاح: $ERROR$",
+        "description": "Per-credential error note in the vault recovery repair results"
+    },
+    "vault_recovery_done_section": {
+        "message": "ملخص الإصلاح",
+        "description": "Section title for the vault recovery repair summary"
+    },
+    "vault_recovery_repair_summary": {
+        "message": "تم إصلاح $SUCCEEDED$، وفشل $FAILED$.",
+        "description": "Summary counts after a vault recovery repair"
+    },
+    "vault_recovery_preferred_password_updated": {
+        "message": "Your default vault password was updated to the preferred password.",
+        "description": "Shown after the stored default vault password was migrated to the preferred candidate"
+    },
+    "vault_recovery_back_home": {
+        "message": "العودة إلى النظرة العامة",
+        "description": "Link back to the credential list from the vault recovery tool"
+    },
+    "vault_recovery_open_tool": {
+        "message": "فتح استرداد الخزينة",
+        "description": "Button on the credential list to open the vault recovery tool after a decrypt failure"
+    },
+    "vault_recovery_entry_hint": {
+        "message": "If a vault password change was interrupted, or some shared credentials use the wrong key, the vault recovery tool can diagnose and repair affected credentials.",
+        "description": "Explanation shown next to the vault recovery entry point on the credential list decrypt-failure error"
+    },
+    "vault_recovery_skipped_encryption_hint": {
+        "message": "$COUNT$ credentials with decryption errors have been detected and were left out of this list. Vault recovery can diagnose the vault.",
+        "description": "Notice on the credential list when some credentials were skipped after an encryption error"
+    },
+    "vault_recovery_destination_section": {
+        "message": "الوجهة",
+        "description": "Section title for choosing where recovered credentials are written to in the vault recovery tool"
+    },
+    "vault_recovery_destination_new_vault_label": {
+        "message": "إنشاء خزينة جديدة (موصى به)",
+        "description": "Radio option label: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_new_vault_hint": {
+        "message": "Copies the recoverable and healthy credentials as new, owned credentials into a brand new vault. The original vault is left untouched.",
+        "description": "Radio option hint: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_json_label": {
+        "message": "تنزيل تصدير Passman بصيغة JSON",
+        "description": "Radio option label: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_json_hint": {
+        "message": "Builds a classic Passman JSON export of the recoverable and healthy credentials for download. Nothing is uploaded and the original vault is left untouched.",
+        "description": "Radio option hint: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_in_place_label": {
+        "message": "الإصلاح في المكان",
+        "description": "Radio option label: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_destination_in_place_hint": {
+        "message": "Re-encrypts and overwrites the selected credentials directly on the original vault. This mutates your existing data and cannot be undone.",
+        "description": "Radio option hint: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_in_place_nothing_to_repair": {
+        "message": "None of the scanned credentials can be repaired in place. Choose another destination to copy or export them, or scan again with different passwords.",
+        "description": "Shown when in-place repair is selected but the scan found no repairable credentials, while the destination radios stay available"
+    },
+    "vault_recovery_new_vault_name_label": {
+        "message": "اسم الخزينة الجديدة",
+        "description": "Label for the name field of the vault created by the new-vault recovery destination"
+    },
+    "vault_recovery_new_vault_name_required": {
+        "message": "Enter a name for the new vault.",
+        "description": "Validation error when the new vault name is empty"
+    },
+    "vault_recovery_include_healthy_label": {
+        "message": "تضمين بيانات الاعتماد السليمة أيضًا",
+        "description": "Checkbox label to also copy/export credentials that are already fine, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_include_healthy_hint": {
+        "message": "When enabled, credentials that already decrypt correctly are copied too, so the result is a complete, usable replacement rather than only the broken subset.",
+        "description": "Hint below the include-healthy-credentials checkbox"
+    },
+    "vault_recovery_write_warning_new_vault": {
+        "message": "This creates a new vault on your Passman server and uploads the copied credentials to it. This cannot be undone.",
+        "description": "Pinned safety warning shown before creating a new vault in the vault recovery tool"
+    },
+    "vault_recovery_write_warning_json": {
+        "message": "This only builds a file for download in your browser. Nothing is uploaded and the original vault is not changed.",
+        "description": "Pinned safety warning shown before downloading a Passman JSON export in the vault recovery tool"
+    },
+    "vault_recovery_create_vault_button": {
+        "message": "إنشاء خزينة جديدة",
+        "description": "Button to create a new vault and copy the selected credentials into it"
+    },
+    "vault_recovery_download_json_button": {
+        "message": "تنزيل تصدير JSON",
+        "description": "Button to build and download a Passman JSON export of the selected credentials"
+    },
+    "vault_recovery_repair_confirm_new_vault": {
+        "message": "This will create a new vault named \"$NAME$\" on your Passman server and upload the copied credentials to it. Continue?",
+        "description": "Confirmation dialog before a non-dry-run new-vault copy"
+    },
+    "vault_recovery_created_vault_success": {
+        "message": "Created new vault \"$NAME$\". You can select it as your default vault from the extension settings.",
+        "description": "Shown after a successful new-vault copy in the vault recovery tool"
+    },
+    "vault_recovery_json_downloaded_hint": {
+        "message": "The Passman JSON export was downloaded.",
+        "description": "Shown after a successful Passman JSON export download in the vault recovery tool"
+    },
+    "vault_recovery_shared_with_us_hint": {
+        "message": "Selecting this copies it as a new, owned credential into the destination. The original share is left untouched.",
+        "description": "Hint next to a shared-with-us credential explaining that selecting it copies it as owned, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_file_status_ok": {
+        "message": "تم",
+        "description": "Vault recovery file blob status: already on the preferred key"
+    },
+    "vault_recovery_file_status_needs_rewrap": {
+        "message": "تحتاج إلى إعادة تشفير",
+        "description": "Vault recovery file blob status: decrypts with a non-preferred key"
+    },
+    "vault_recovery_file_status_broken": {
+        "message": "تالفة",
+        "description": "Vault recovery file blob status: no candidate key decrypts this file"
+    },
+    "vault_recovery_skip_deleted": {
+        "message": "تخطي بيانات الاعتماد المحذوفة",
+        "description": "Checkbox label to skip deleted credentials during the vault recovery scan"
+    },
+    "vault_recovery_config_changed_hint": {
+        "message": "The vault passwords or options changed since this scan. Press 'Scan vault' again before repairing or copying anything.",
+        "description": "Shown when the scanned report no longer matches the current password/skip-deleted configuration, in the vault recovery tool"
+    },
+    "vault_recovery_apply_disabled_hint": {
+        "message": "Scan the vault with the current passwords before repairing or copying anything.",
+        "description": "Shown under the destination controls while no dry run matching the current configuration exists yet"
+    },
+    "vault_recovery_dry_run_item_failed": {
+        "message": "فشل الفحص التجريبي: $ERROR$",
+        "description": "Per-credential error note from the dry-run preview in the vault recovery tool"
+    },
+    "vault_recovery_scan_results_collapsed_hint": {
+        "message": "Scan results are hidden to save space. Scan the vault again to see them, or show them manually.",
+        "description": "Shown instead of the scan results card after a repair/copy was applied, in the vault recovery tool"
+    },
+    "vault_recovery_show_scan_results": {
+        "message": "إظهار نتائج الفحص",
+        "description": "Button to manually re-expand the collapsed scan results card in the vault recovery tool"
+    },
+    "vault_recovery_hide_scan_results": {
+        "message": "إخفاء",
+        "description": "Button to manually collapse the scan results card in the vault recovery tool"
+    },
+    "vault_recovery_working_on_vault": {
+        "message": "العمل على الخزينة: $NAME$",
+        "description": "Shown at the top of the vault recovery tool to indicate which vault is being scanned/repaired"
+    },
+    "vault_recovery_progress_working": {
+        "message": "جارٍ العمل…",
+        "description": "Fallback progress label in the vault recovery tool while a scan/repair step has not reported a stage yet"
+    },
+    "vault_recovery_stage_loading": {
+        "message": "جارٍ تحميل الخزينة من الخادم",
+        "description": "Vault recovery progress stage: fetching the full vault, before any decrypt/probe step starts"
+    },
+    "vault_recovery_stage_credentials": {
+        "message": "جارٍ فحص بيانات الاعتماد",
+        "description": "Vault recovery progress stage: scanning credential ciphertext"
+    },
+    "vault_recovery_stage_files": {
+        "message": "جارٍ فحص الملفات",
+        "description": "Vault recovery progress stage: probing file blobs"
+    },
+    "vault_recovery_stage_repair": {
+        "message": "جارٍ الإصلاح",
+        "description": "Vault recovery progress stage: applying in-place repairs"
+    },
+    "vault_recovery_stage_materialize": {
+        "message": "جارٍ تحضير بيانات الاعتماد",
+        "description": "Vault recovery progress stage: decrypting credentials/files for a copy destination"
+    },
+    "vault_recovery_stage_write": {
+        "message": "جارٍ الكتابة",
+        "description": "Vault recovery progress stage: creating the new vault / uploading copied credentials"
     },
     "extName": {
         "message": "تطبيق إدارة كلمات المرور Passman",
