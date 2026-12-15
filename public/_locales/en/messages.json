@@ -376,8 +376,8 @@
     "description": "Default vault"
   },
   "default_vault_desc": {
-    "message": "Select the vault that you want to keep in sync with the webbrowser.",
-    "description": "Select the vault that you want to keep in sync with the webbrowser."
+    "message": "Select the vault that you want to keep in sync with the web browser.",
+    "description": "Select the vault that you want to keep in sync with the web browser."
   },
   "enter_master_password": {
     "message": "Enter master password",
@@ -672,7 +672,7 @@
     "description": "Refresh the credential list"
   },
   "donate_button_title": {
-    "message": "Developent depends on donations, please support us",
+    "message": "Development depends on donations, please support us",
     "description": "Title on the PayPal button"
   },
   "lock_extension": {
@@ -822,8 +822,8 @@
     "description": "Error message when trying to upload a file in the popup"
   },
   "clear_tab_url_filter": {
-    "message": "Clear tab url filter",
-    "description": "Clear tab url filter button label"
+    "message": "Clear tab URL filter",
+    "description": "Clear tab URL filter button label"
   },
   "no_matching_credentials": {
     "message": "No matching credentials",
