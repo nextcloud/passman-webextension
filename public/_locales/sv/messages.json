@@ -32,7 +32,7 @@
         "description": "Save site"
     },
     "generator": {
-        "message": "Generator",
+        "message": "Lösenordsgenerator",
         "description": "Password generator menu entry"
     },
     "password_generator": {
@@ -56,7 +56,7 @@
         "description": "Toggle visibility"
     },
     "toggle_advanced": {
-        "message": "Visa eller dölj avancerade inställningar",
+        "message": "Visa eller dölj avancerade alternativ",
         "description": "Toggle advanced options"
     },
     "use_generated_password": {
@@ -80,7 +80,7 @@
         "description": "Avoid ambiguous characters"
     },
     "require_every_character_type": {
-        "message": "Kräv alla teckentyper",
+        "message": "Kräv att alla teckentyper används",
         "description": "Require every character type"
     },
     "use_uppercase": {
@@ -164,7 +164,7 @@
         "description": "Detected new login"
     },
     "detected_changed_login": {
-        "message": "Ändrat lösenord upptäcktes för användaren",
+        "message": "Ändrat lösenord upptäckt för användaren",
         "description": "Detected changed password for user"
     },
     "browser_action_title_login": {
@@ -208,7 +208,7 @@
         "description": "Password"
     },
     "website_credential_filter_options": {
-        "message": "Filteralternativ för webbplatsinloggningar",
+        "message": "Alternativ för matchning av inloggningsuppgifter på webbplatser",
         "description": "Label for the settings section about modifying default credential matching behavior for all websites"
     },
     "ignore_protocol": {
@@ -224,7 +224,7 @@
         "description": "Checkbox label for ignoring the url port when matching credentials to websites"
     },
     "http_warning": {
-        "message": "Du använder HTTP. Inloggningsuppgifterna skickas i klartext. Dina Passman-data är fortfarande krypterade.",
+        "message": "Du använder HTTP! Inloggningsuppgifterna skickas i klartext. Dina inloggningsuppgifter i Passman är fortfarande krypterade.",
         "description": "Warning for http connections"
     },
     "ignore_path": {
@@ -256,11 +256,11 @@
         "description": "Disable auto fill of forms"
     },
     "enable_password_picker": {
-        "message": "Aktivera lösenordsväljare ovanpå sidan för att välja lösenord/fylla i formulär",
+        "message": "Visa lösenordsväljaren ovanpå webbsidan för att välja lösenord eller fylla i formulär",
         "description": "Setting label for whether to enable the password picker in-page-overlay for selecting passwords / filling forms"
     },
     "password_picker_gotolist": {
-        "message": "Visa listan i stället för den senast aktiva fliken när en inloggningsuppgift hittas",
+        "message": "Gå till listan i stället för den senast aktiva fliken när en inloggningsuppgift hittas",
         "description": "Disable password picker"
     },
     "hide_adv": {
@@ -332,7 +332,7 @@
         "description": "Intro at the setup"
     },
     "server_url": {
-        "message": "Server-URL",
+        "message": "Serveradress",
         "description": "Server URL"
     },
     "begin": {
@@ -352,7 +352,7 @@
         "description": "Default vault"
     },
     "default_vault_desc": {
-        "message": "Välj det valv som ska hållas synkroniserat med webbläsaren.",
+        "message": "Välj det valv som du vill hålla synkroniserat med webbläsaren.",
         "description": "Select the vault that you want to keep in sync with the webbrowser."
     },
     "enter_master_password": {
@@ -368,7 +368,7 @@
         "description": "Remember master password"
     },
     "master_pw_warning": {
-        "message": "Varning! Huvudlösenordet kommer att sparas i klartext",
+        "message": "Varning! Huvudlösenordet kommer att sparas i klartext.",
         "description": "Remember master password"
     },
     "done": {
@@ -488,11 +488,11 @@
         "description": "Ignored sites"
     },
     "disable_page": {
-        "message": "Inaktivera på sidan",
+        "message": "Inaktivera för sidan",
         "description": "Disable page"
     },
     "disable_site": {
-        "message": "Inaktivera på webbplatsen",
+        "message": "Inaktivera för webbplatsen",
         "description": "Disable site"
     },
     "disable_picker_text": {
@@ -512,7 +512,7 @@
         "description": "When comparing passwords"
     },
     "invalid_host": {
-        "message": "Ogiltig server-URL",
+        "message": "Ogiltig serveradress",
         "description": "Invalid server URL"
     },
     "ignore_site_tab": {
@@ -528,7 +528,7 @@
         "description": "Vault password"
     },
     "empty_master_key": {
-        "message": "Tom huvudnyckel!",
+        "message": "Huvudnyckeln är tom!",
         "description": "Empty master key!"
     },
     "one_time_password": {
@@ -560,7 +560,7 @@
         "description": "OTP digits"
     },
     "period": {
-        "message": "Period",
+        "message": "Tidsintervall",
         "description": "OTP period"
     },
     "algorithm": {
@@ -608,7 +608,7 @@
         "description": "Mark credential as deleted button label"
     },
     "select_password_picker_default_tab": {
-        "message": "När lösenordsväljaren inte hittar några inloggningsuppgifter ska den visa:",
+        "message": "När lösenordsväljaren inte hittar några inloggningsuppgifter går den till:",
         "description": "Select password picker default tab"
     },
     "no_vaults": {
@@ -616,7 +616,7 @@
         "description": "Search"
     },
     "msg_reset_extension": {
-        "message": "Du kan återställa lösenordet genom att återställa tillägget till standardläget.",
+        "message": "Du kan återställa lösenordet. Då återställs tillägget till standardläget.",
         "description": "Search"
     },
     "forgot_password": {
@@ -636,7 +636,7 @@
         "description": "Search"
     },
     "edit_insufficient_permissions": {
-        "message": "Du har inte behörighet att redigera den här inloggningsuppgiften",
+        "message": "Du har inte behörighet att redigera den här inloggningsuppgiften.",
         "description": "You don't have permissions to edit this credential."
     },
     "invalid_server_settings": {
@@ -656,7 +656,7 @@
         "description": "Title on the PayPal button"
     },
     "extension_locked": {
-        "message": "Passman är låst. Lås upp tillägget för att använda det.",
+        "message": "Passman-tillägget är låst. Lås upp det för att använda det",
         "description": "When the extension is locked, and requires an unlock to use it"
     },
     "invalid_master_password": {
@@ -672,7 +672,7 @@
         "description": "Unlock without refresh button label"
     },
     "credentials_found_for_site": {
-        "message": "$AMOUNT$ inloggningsuppgifter hittades för den här webbplatsen",
+        "message": "Vi hittade $AMOUNT$ inloggningsuppgifter för den här webbplatsen",
         "description": "Amount of the credentials found for the current site"
     },
     "save_to": {
@@ -752,7 +752,7 @@
         "description": "Error message when trying to upload a file in the popup"
     },
     "clear_tab_url_filter": {
-        "message": "Rensa flikens URL-filter",
+        "message": "Rensa URL-filtret för fliken",
         "description": "Clear tab url filter button label"
     },
     "no_matching_credentials": {
@@ -776,11 +776,11 @@
         "description": "Extended settings card description"
     },
     "nextcloud_server_setup": {
-        "message": "Konfiguration av Nextcloud-server",
+        "message": "Konfiguration av Nextcloud-servern",
         "description": "Nextcloud server setup"
     },
     "nextcloud_server_setup_description": {
-        "message": "Konfigurera Nextcloud-servern och inloggningsuppgifterna för valvet",
+        "message": "Konfigurera Nextcloud-servern och valvets inloggningsuppgifter",
         "description": "Nextcloud server setup card description"
     },
     "setup_server_step_title": {
@@ -796,7 +796,7 @@
         "description": "Page rules"
     },
     "page_rules_description": {
-        "message": "Skapa sidspecifika regler som anpassar tilläggets globala beteende. Reglerna gäller för närvarande endast domäner, inte enskilda sökvägar.",
+        "message": "Skapa sidspecifika regler som anpassar tilläggets globala beteende. Reglerna gäller för närvarande endast domäner, inte enskilda sökvägar (stöd för sökvägar kan komma senare)",
         "description": "Page rules card description"
     },
     "page_rules_existing_rules": {
@@ -812,7 +812,7 @@
         "description": "Label for page rule URL input"
     },
     "page_rules_url_placeholder": {
-        "message": "example.com",
+        "message": "exempel.se",
         "description": "Placeholder for page rule URL input"
     },
     "page_rules_new_rule": {
@@ -892,11 +892,11 @@
         "description": "Select option label for inheriting from global settings"
     },
     "page_rules_force_enable": {
-        "message": "Tvinga aktivering",
+        "message": "Tvinga till aktivering",
         "description": "Select option label for forcing setting to enabled"
     },
     "page_rules_force_disable": {
-        "message": "Tvinga inaktivering",
+        "message": "Tvinga till inaktivering",
         "description": "Select option label for forcing setting to disabled"
     },
     "page_rules_selected_rule": {
@@ -936,7 +936,7 @@
         "description": "Extension version"
     },
     "enable_email_as_username_fallback_filling": {
-        "message": "Använd e-postadress som reserv för användarnamn och tvärtom",
+        "message": "Använd e-postadress som reserv för användarnamn vid autofyll och tvärtom",
         "description": "Enable email as username fallback filling (and vice versa)"
     },
     "form_detection_settings": {
@@ -944,7 +944,7 @@
         "description": "Form detection settings"
     },
     "enable_user_event_based_form_detection": {
-        "message": "Aktivera händelsebaserad formuläridentifiering",
+        "message": "Aktivera formuläridentifiering baserad på användarhändelser",
         "description": "Enable user event based form detection"
     },
     "enable_user_event_based_form_detection_description": {
@@ -956,11 +956,11 @@
         "description": "Enable form detection on URL popstate events"
     },
     "enable_form_detection_on_url_popstate_events_description": {
-        "message": "Främst användbart för ensidesappar (SPA), men inte enbart",
+        "message": "Främst användbart för ensidesapplikationer (SPA), men inte bara sådana",
         "description": "Description for detection on URL popstate events"
     },
     "enable_form_detection_on_url_changes_by_interval": {
-        "message": "Identifiera formulär när URL:en ändras genom kontroll varje sekund",
+        "message": "Aktivera formuläridentifiering vid URL-ändringar genom kontroll varje sekund",
         "description": "Enable form detection on URL changes by interval"
     },
     "enable_form_detection_by_mutation_observer": {
@@ -1028,7 +1028,7 @@
         "description": "Offline cache backend option: native IndexedDB"
     },
     "offline_cache_storage_backend_memory": {
-        "message": "I minnet (sessions- eller tidsbegränsad)",
+        "message": "I minnet (begränsad till sessionen eller en viss tid)",
         "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
     },
     "offline_cache_memory_mode_notice": {
@@ -1068,7 +1068,7 @@
         "description": "Label marker for the currently active server connection"
     },
     "server_connection_switch": {
-        "message": "Växla",
+        "message": "Byt",
         "description": "Button to make another saved server the active connection"
     },
     "server_connection_remove": {
@@ -1088,11 +1088,11 @@
         "description": "Confirm dialog before removing a server connection"
     },
     "server_connection_switched": {
-        "message": "Aktiv server växlades",
+        "message": "Den aktiva servern byttes",
         "description": "Success toast after switching the active Nextcloud connection"
     },
     "server_connection_switch_failed": {
-        "message": "Det gick inte att växla server",
+        "message": "Det gick inte att byta server",
         "description": "Error toast when switching the active connection fails"
     },
     "server_connection_removed": {
@@ -1104,7 +1104,7 @@
         "description": "Error toast when removing a server connection fails"
     },
     "setup_dev_warning": {
-        "message": "Den här omarbetade versionen utvecklas fortfarande aktivt och kan innehålla brister.$BR$Hittat ett fel? Öppna gärna ett ärende på $LINK_START$GitHub$LINK_END$.",
+        "message": "Den här versionen är fortfarande under aktiv utveckling, så allt är inte helt polerat.$BR$Hittat ett fel? Öppna gärna ett ärende på $LINK_START$GitHub$LINK_END$.",
         "description": "Development warning shown on the setup welcome screen"
     },
     "set_extension_unlock_password": {
@@ -1256,7 +1256,7 @@
         "description": "Fallback error when legacy settings import fails for another reason"
     },
     "migrate_legacy_success": {
-        "message": "Importerade serveranslutningar från den tidigare installationen: $COUNT$",
+        "message": "Importerade $COUNT$ serveranslutningar från den tidigare installationen.",
         "description": "Success toast after importing legacy settings"
     },
     "passman_app_required": {
@@ -1284,7 +1284,7 @@
         "description": "Error when loading or decrypting the vault fails"
     },
     "unknown_error_refresh_credential_list": {
-        "message": "Okänt fel i refreshCredentialList",
+        "message": "Okänt fel vid uppdatering av listan över inloggningsuppgifter",
         "description": "Fallback error when refreshing the credential list fails without a message"
     },
     "expected_extension_page_not_found": {
@@ -1360,7 +1360,7 @@
         "description": "Alt text for a credential favicon / icon"
     },
     "otp_qr_code": {
-        "message": "QR-kod för OTP",
+        "message": "QR-kod för engångslösenord",
         "description": "Alt text for the OTP configuration QR code image"
     },
     "context_menu_auto_fill": {
@@ -1384,7 +1384,7 @@
         "description": "Browser context menu item to copy URL"
     },
     "context_menu_copy_otp": {
-        "message": "Kopiera OTP",
+        "message": "Kopiera engångslösenord",
         "description": "Browser context menu item to copy one-time password"
     },
     "context_menu_reload_password_picker": {
@@ -1480,7 +1480,7 @@
         "description": "Error when loading password generator settings fails"
     },
     "enable_doorhanger": {
-        "message": "Aktivera insamling av nya och uppdaterade lösenord med doorhanger-överlägget",
+        "message": "Aktivera frågerutan för att spara nya och uppdaterade lösenord",
         "description": "Setting label for whether to enable the doorhanger overlay for collecting passwords"
     },
     "doorhanger_save_title": {
@@ -1504,7 +1504,7 @@
         "description": "Fallback label when a doorhanger update candidate has no label"
     },
     "doorhanger_settings": {
-        "message": "Inloggningsruta",
+        "message": "Frågeruta",
         "description": "Extended settings section title for doorhanger appearance"
     },
     "doorhanger_settings_description": {
@@ -1516,7 +1516,7 @@
         "description": "Label for doorhanger layout dropdown"
     },
     "doorhanger_layout_description": {
-        "message": "Kortet svävar i ett hörn. Toppfältet är en banderoll över hela sidans bredd.",
+        "message": "Kortet visas i ett av sidans hörn. Toppfältet är en banderoll som sträcker sig över hela sidans bredd.",
         "description": "Help text for doorhanger layout setting"
     },
     "doorhanger_layout_card": {
@@ -1556,7 +1556,7 @@
         "description": "Extended settings section title for console log level"
     },
     "logging_settings_description": {
-        "message": "Lägsta loggnivå i konsolen för tillägget. Lägre nivåer innehåller fler detaljer. Standardvärdet i produktionsmiljö är fel.",
+        "message": "Lägsta loggnivå i konsolen för tillägget. Lägre nivåer innehåller fler detaljer. Standardnivån i produktionsmiljö är ”Fel”.",
         "description": "Description under the logging settings section"
     },
     "log_level": {
@@ -1588,7 +1588,7 @@
         "description": "Title of the vault recovery tool"
     },
     "vault_recovery_description": {
-        "message": "Hitta och reparera inloggningsuppgifter som blev kvar med fel valvnyckel efter ett avbrutet byte av valvlösenord, eller vars nyckel inte matchar en delad uppgift. Verktyget laddar inte upp något förrän du uttryckligen startar en reparation.",
+        "message": "Diagnostisera och reparera inloggningsuppgifter som fortfarande använder fel valvnyckel efter ett avbrutet lösenordsbyte, eller vars nyckel inte stämmer med nyckeln för en delad inloggningsuppgift. Verktyget laddar inte upp något förrän du uttryckligen startar en reparation.",
         "description": "Explanation shown at the top of the vault recovery tool"
     },
     "vault_recovery_keys_section": {
@@ -1632,7 +1632,7 @@
         "description": "Section title for the vault recovery scan results"
     },
     "vault_recovery_scan_summary": {
-        "message": "$OK_COUNT$ utan fel, $ACTIONABLE_COUNT$ kan repareras, $BROKEN_COUNT$ skadade, $SKIPPED_COUNT$ överhoppade.",
+        "message": "$OK_COUNT$ felfria, $ACTIONABLE_COUNT$ kan repareras, $BROKEN_COUNT$ skadade och $SKIPPED_COUNT$ har inte kontrollerats.",
         "description": "Summary counts of a vault recovery scan report"
     },
     "vault_recovery_broken_hint": {
@@ -1692,7 +1692,7 @@
         "description": "Vault recovery credential status: decrypts with a non-preferred candidate key"
     },
     "vault_recovery_status_shared_key_mismatch": {
-        "message": "Delad nyckel matchar inte",
+        "message": "Nyckeln för den delade inloggningsuppgiften stämmer inte",
         "description": "Vault recovery credential status: shared_key is set but the payload decrypts with a vault key instead"
     },
     "vault_recovery_status_partially_broken": {
@@ -1704,7 +1704,7 @@
         "description": "Vault recovery credential status: no candidate key decrypts the credential"
     },
     "vault_recovery_status_skipped": {
-        "message": "Överhoppad",
+        "message": "Ej kontrollerad",
         "description": "Vault recovery credential status: not evaluated (e.g. deleted or without probeable fields)"
     },
     "vault_recovery_kind_owned": {
@@ -1716,7 +1716,7 @@
         "description": "Vault recovery credential kind: shared by the current user with others"
     },
     "vault_recovery_kind_shared_with_us": {
-        "message": "Shared with you",
+        "message": "Delad med dig",
         "description": "Vault recovery credential kind: shared with the current user by someone else"
     },
     "vault_recovery_strategy_rewrap_owned": {
@@ -1740,7 +1740,7 @@
         "description": "Vault recovery repair strategy: rewrap_acl_shared_with_us"
     },
     "vault_recovery_write_warning": {
-        "message": "Vid reparation skrivs de omkrypterade inloggningsuppgifterna till din Passman-server. Det går inte att ångra.",
+        "message": "Vid reparation skrivs de inloggningsuppgifter som har krypterats om till din Passman-server. Det går inte att ångra.",
         "description": "Pinned safety warning shown before repairing in the vault recovery tool"
     },
     "vault_recovery_dry_run_label": {
@@ -1764,7 +1764,7 @@
         "description": "Error toast when the vault recovery repair request fails"
     },
     "vault_recovery_repair_succeeded": {
-        "message": "Alla valda inloggningsuppgifter reparerades.",
+        "message": "Alla valda inloggningsuppgifter har reparerats.",
         "description": "Success toast after a vault recovery repair with no failures"
     },
     "vault_recovery_repair_partial": {
@@ -1772,7 +1772,7 @@
         "description": "Warning toast after a vault recovery repair with partial success"
     },
     "vault_recovery_repair_item_success": {
-        "message": "Reparerad",
+        "message": "Reparationen lyckades",
         "description": "Per-credential success note in the vault recovery repair results"
     },
     "vault_recovery_repair_item_failed": {
@@ -1784,11 +1784,11 @@
         "description": "Section title for the vault recovery repair summary"
     },
     "vault_recovery_repair_summary": {
-        "message": "$SUCCEEDED$ reparerade, $FAILED$ misslyckades.",
+        "message": "$SUCCEEDED$ reparerades, $FAILED$ misslyckades.",
         "description": "Summary counts after a vault recovery repair"
     },
     "vault_recovery_preferred_password_updated": {
-        "message": "Valvets standardlösenord har uppdaterats till det önskade lösenordet.",
+        "message": "Valvets standardlösenord har ändrats till det valda lösenordet.",
         "description": "Shown after the stored default vault password was migrated to the preferred candidate"
     },
     "vault_recovery_back_home": {
@@ -1796,7 +1796,7 @@
         "description": "Link back to the credential list from the vault recovery tool"
     },
     "vault_recovery_open_tool": {
-        "message": "Öppna valvåterställning",
+        "message": "Öppna verktyget för valvåterställning",
         "description": "Button on the credential list to open the vault recovery tool after a decrypt failure"
     },
     "vault_recovery_entry_hint": {
@@ -1852,7 +1852,7 @@
         "description": "Checkbox label to also copy/export credentials that are already fine, for the new-vault / JSON destinations"
     },
     "vault_recovery_include_healthy_hint": {
-        "message": "När detta är aktiverat kopieras även inloggningsuppgifter som redan kan dekrypteras. Resultatet blir då ett komplett, användbart ersättningsvalv i stället för bara de skadade uppgifterna.",
+        "message": "När detta är aktiverat kopieras även inloggningsuppgifter som redan kan dekrypteras. Resultatet blir då en komplett och användbar ersättning i stället för enbart den skadade delen.",
         "description": "Hint below the include-healthy-credentials checkbox"
     },
     "vault_recovery_write_warning_new_vault": {
@@ -1932,7 +1932,7 @@
         "description": "Shown at the top of the vault recovery tool to indicate which vault is being scanned/repaired"
     },
     "vault_recovery_progress_working": {
-        "message": "Arbetar …",
+        "message": "Arbetar…",
         "description": "Fallback progress label in the vault recovery tool while a scan/repair step has not reported a stage yet"
     },
     "vault_recovery_stage_loading": {

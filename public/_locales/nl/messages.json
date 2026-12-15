@@ -1,46 +1,58 @@
 {
     "extDescription": {
-        "message": "Passman - de wachtwoordbeheerder voor NextCloud / ownCloud",
+        "message": "Passman - De wachtwoordbeheerder voor Nextcloud",
         "description": "Extension description"
     },
     "search_for": {
-        "message": "Zoek naar",
+        "message": "Zoeken naar",
         "description": "No credentials found for the current site"
     },
     "no_credentials_found_for_site": {
-        "message": "Geen inloggegevens gevonden voor deze site",
+        "message": "Geen inloggegevens gevonden voor deze site.",
         "description": "No credentials found for the current site"
     },
     "no_credentials_found": {
         "message": "Geen inloggegevens gevonden",
         "description": "No credentials found for the current site"
     },
-    "notes": {
-        "message": "Notities",
-        "description": "No credentials found for the current site"
+    "description": {
+        "message": "Beschrijving",
+        "description": "Credential notes / description"
     },
     "invalid_response_from_server": {
         "message": "Foute reactie van de server: [$STATUS_CODE$] $STATUS_TEXT$",
         "description": "No credentials found for the current site"
     },
     "please_enter_nextcloud_credentials": {
-        "message": "Voer je Nextcloud / ownCloud inloggegevens in",
+        "message": "Voer je Nextcloud- / ownCloud-inloggegevens in",
         "description": "No credentials found for the current site"
     },
     "save_site": {
         "message": "Site opslaan",
         "description": "Save site"
     },
+    "generator": {
+        "message": "Generator",
+        "description": "Password generator menu entry"
+    },
     "password_generator": {
         "message": "Wachtwoordgenerator",
         "description": "Password generator"
     },
+    "password_generation_settings": {
+        "message": "Instellingen voor wachtwoordgeneratie",
+        "description": "Settings for the password generator"
+    },
+    "toggle_extended_password_settings": {
+        "message": "Uitgebreide wachtwoordinstellingen in-/uitschakelen",
+        "description": "Toggle extended password settings"
+    },
     "generate_password": {
-        "message": "Genereer wachtwoord",
+        "message": "Wachtwoord genereren",
         "description": "Generate password"
     },
     "toggle_visibility": {
-        "message": "Omschakelen zichtbaarheid",
+        "message": "Zichtbaarheid in-/uitschakelen",
         "description": "Toggle visibility"
     },
     "toggle_advanced": {
@@ -48,11 +60,11 @@
         "description": "Toggle advanced options"
     },
     "use_generated_password": {
-        "message": "Gebruik wachtwoord",
+        "message": "Wachtwoord gebruiken",
         "description": "Use password"
     },
     "add_hint": {
-        "message": "Na het aanmaken kun je de inloggegevens bewerken in Passman",
+        "message": "Na het maken kun je de inloggegevens bewerken in Passman",
         "description": "After creating it, you can edit the credential in Passman"
     },
     "pw_length": {
@@ -64,12 +76,28 @@
         "description": "Minimum amount of digits"
     },
     "avoid_ambiguous": {
-        "message": "Voorkomen gelijkende tekens",
+        "message": "Gelijkende tekens vermijden",
         "description": "Avoid ambiguous characters"
     },
     "require_every_character_type": {
-        "message": "Vereis elk type teken",
+        "message": "Elk type teken vereisen",
         "description": "Require every character type"
+    },
+    "use_uppercase": {
+        "message": "Hoofdletters gebruiken",
+        "description": "Use uppercase letters"
+    },
+    "use_lowercase": {
+        "message": "Kleine letters gebruiken",
+        "description": "Use lowercase letters"
+    },
+    "use_digits": {
+        "message": "Cijfers gebruiken",
+        "description": "Use digits"
+    },
+    "use_special_chars": {
+        "message": "Speciale tekens gebruiken",
+        "description": "Use special characters"
     },
     "add_account": {
         "message": "Account toevoegen",
@@ -95,13 +123,33 @@
         "message": "Toevoegen",
         "description": "Add"
     },
+    "credential_changed": {
+        "message": "Inloggegevens gewijzigd",
+        "description": "Credential changed"
+    },
     "credential_created": {
-        "message": "Inloggegevens aangemaakt",
+        "message": "Inloggegevens gemaakt",
         "description": "Credential created"
+    },
+    "credentials_expires": {
+        "message": "Inloggegevens verlopen",
+        "description": "Credential expires"
+    },
+    "expire_date": {
+        "message": "Vervaldatum",
+        "description": "Credential password expiration date"
+    },
+    "no_expire_date": {
+        "message": "Geen vervaldatum ingesteld",
+        "description": "No expiration date set for the credential password"
     },
     "url": {
         "message": "URL",
         "description": "URL"
+    },
+    "tags": {
+        "message": "Labels",
+        "description": "Tags"
     },
     "password": {
         "message": "Wachtwoord",
@@ -112,7 +160,7 @@
         "description": "Password"
     },
     "detected_new_login": {
-        "message": "Nieuwe inlog gedetecteerd",
+        "message": "Nieuwe inloggegevens gedetecteerd",
         "description": "Detected new login"
     },
     "detected_changed_login": {
@@ -120,7 +168,7 @@
         "description": "Detected changed password for user"
     },
     "browser_action_title_login": {
-        "message": "Passman -$CREDENTIAL_AMOUNT$ $PLURAL$ gevonden voor deze pagina",
+        "message": "Passman - $CREDENTIAL_AMOUNT$ $PLURAL$ gevonden voor deze pagina",
         "description": "String for the browser action"
     },
     "browser_action_title_locked": {
@@ -131,44 +179,68 @@
         "message": "Aangepaste URL gevonden voor",
         "description": "Detected changed URL for"
     },
+    "edit_credential": {
+        "message": "Inloggegevens bewerken",
+        "description": "Edit credential button label for the edit credential page"
+    },
+    "create_new_credential": {
+        "message": "Nieuwe inloggegevens maken",
+        "description": "Create new credential button label for the new credential page"
+    },
     "credential": {
         "message": "Inloggegevens",
-        "description": "credential"
+        "description": "Credential singular form"
     },
     "credentials": {
         "message": "Inloggegevens",
-        "description": "credentials"
+        "description": "Credentials menu item label"
+    },
+    "compromised_notice": {
+        "message": "Dit wachtwoord is gecompromitteerd. Je kunt deze melding alleen verwijderen door het wachtwoord te wijzigen.",
+        "description": "Credential compromised notice"
+    },
+    "mark_compromised": {
+        "message": "Markeren als gecompromitteerd",
+        "description": "Mark credential password as compromised"
     },
     "refresh_timer": {
-        "message": "Ververs timer [s]",
+        "message": "Vernieuwingstimer [s]",
         "description": "Password"
+    },
+    "website_credential_filter_options": {
+        "message": "Filteropties voor inloggegevens van websites",
+        "description": "Label for the settings section about modifying default credential matching behavior for all websites"
     },
     "ignore_protocol": {
-        "message": "Negeer protocol voor bijpassende site",
-        "description": "Ignore protocol for site matching"
+        "message": "Protocol negeren bij het koppelen aan sites",
+        "description": "Checkbox label for ignoring the url protocol when matching credentials to websites"
     },
     "ignore_subdomain": {
-        "message": "Negeer subdomein voor bijpassende site",
-        "description": "Password"
+        "message": "Subdomein negeren bij het koppelen aan sites",
+        "description": "Checkbox label for ignoring the url subdomain when matching credentials to websites"
     },
     "ignore_port": {
-        "message": "Negeer poort voor bijpassende site",
-        "description": "Ignore port for site matching"
+        "message": "Poort negeren bij het koppelen aan sites",
+        "description": "Checkbox label for ignoring the url port when matching credentials to websites"
     },
     "http_warning": {
-        "message": "Je gebruikt HTTP! Inloggegevens zullen worden verzonden in platte tekst. Je Passman inloggegevens hebben nog encryptie.",
+        "message": "Je gebruikt HTTP! Inloggegevens zullen worden verzonden in platte tekst. Je Passman-inloggegevens zijn nog steeds versleuteld.",
         "description": "Warning for http connections"
     },
     "ignore_path": {
-        "message": "Negeer pad voor bijpassende site",
-        "description": "Ignore path for site matching"
+        "message": "Pad negeren bij het koppelen aan sites",
+        "description": "Checkbox label for ignoring the url path when matching credentials to websites"
+    },
+    "ignore_page": {
+        "message": "Deze pagina negeren bij het voorstellen van inloggegevens",
+        "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
-        "message": "Automatisch aanvullen inschakelen",
-        "description": "Disable auto fill of forms"
+        "message": "Formulieren automatisch invullen (bij één passende set inloggegevens)",
+        "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
     },
     "enable_autosubmit": {
-        "message": "Automatisch aanvullen na het kiezen van een account",
+        "message": "Formulier automatisch verzenden na het kiezen van een account",
         "description": "Enable form auto submit"
     },
     "enable_update_url": {
@@ -180,23 +252,23 @@
         "description": "Disable auto fill of forms"
     },
     "ignore_site_placeholder": {
-        "message": "Geef een te negeren domein of TLD op en druk op  ",
+        "message": "Geef een te negeren domein of TLD op en druk op ↵",
         "description": "Disable auto fill of forms"
     },
     "enable_password_picker": {
-        "message": "Wachtwoord kiezer uitschakelen",
-        "description": "Disable password picker"
+        "message": "Overlay van de wachtwoordkiezer inschakelen om wachtwoorden te kiezen / formulieren in te vullen",
+        "description": "Setting label for whether to enable the password picker in-page-overlay for selecting passwords / filling forms"
     },
     "password_picker_gotolist": {
         "message": "Als een wachtwoord is gevonden, ga naar de lijst in plaats van naar de laatst actieve tab",
         "description": "Disable password picker"
     },
     "hide_adv": {
-        "message": "Verberg geavanceerde opties",
+        "message": "Geavanceerde opties verbergen",
         "description": "Disable password picker"
     },
     "show_adv": {
-        "message": "Toon geavanceerde opties",
+        "message": "Geavanceerde opties tonen",
         "description": "Disable password picker"
     },
     "enable_debug": {
@@ -219,6 +291,18 @@
         "message": "Inloggegevens bijgewerkt",
         "description": "updated, lowercase"
     },
+    "credential_update_error": {
+        "message": "Er is een fout opgetreden bij het bijwerken van de inloggegevens",
+        "description": "An error occurred while updating the credential"
+    },
+    "credential_create_error": {
+        "message": "Er is een fout opgetreden bij het maken van de inloggegevens",
+        "description": "An error occurred while creating the credential"
+    },
+    "open_options_page": {
+        "message": "Optiepagina openen",
+        "description": "Open options page button label for the browser extension options page"
+    },
     "site_ignored": {
         "message": "Site genegeerd",
         "description": "Site ignored"
@@ -240,24 +324,24 @@
         "description": "Save credentials for this site"
     },
     "btn_search": {
-        "message": "Zoek inloggegevens",
+        "message": "Inloggegevens zoeken",
         "description": "Search credentials"
     },
     "welcome_to_passman": {
-        "message": "Welkom bij de Passman webextensie",
+        "message": "Welkom bij de Passman-webextensie",
         "description": "Intro at the setup"
     },
     "server_url": {
-        "message": "Server URL",
+        "message": "Server-URL",
         "description": "Server URL"
     },
     "begin": {
         "message": "Laten we beginnen!",
-        "description": "Let's begin!"
+        "description": "Primary CTA on the setup welcome screen"
     },
     "intro_text": {
-        "message": "Deze assistent begleidt je door de stappen voor het instellen van de extensie en het synchroniseren van je wachtwoorden.",
-        "description": "Cancel"
+        "message": "Je Nextcloud-wachtwoorden, klaar in de browser. Met een korte installatie verbind je deze extensie met je Passman-kluis.",
+        "description": "Supporting sentence under the setup welcome title"
     },
     "cancel": {
         "message": "Annuleren",
@@ -292,12 +376,44 @@
         "description": "Done"
     },
     "custom_fields": {
-        "message": "Maatwerk velden",
+        "message": "Aangepaste velden",
         "description": "Custom fields"
+    },
+    "custom_fields_types_text": {
+        "message": "Tekst",
+        "description": "Custom field type text"
+    },
+    "custom_fields_types_password": {
+        "message": "Wachtwoord",
+        "description": "Custom field type password"
+    },
+    "custom_fields_types_file": {
+        "message": "Bestand",
+        "description": "Custom field type file"
+    },
+    "custom_fields_header_add": {
+        "message": "Veld toevoegen",
+        "description": "Custom field add"
+    },
+    "custom_fields_header_label": {
+        "message": "Veldlabel",
+        "description": "Custom field label"
+    },
+    "custom_fields_header_value": {
+        "message": "Veldwaarde",
+        "description": "Custom field value"
+    },
+    "custom_fields_header_type": {
+        "message": "Veldtype",
+        "description": "Custom field type"
+    },
+    "custom_fields_error_no_file_selected": {
+        "message": "Geen bestand geselecteerd",
+        "description": "Custom field no file selected"
     },
     "general": {
         "message": "Algemeen",
-        "description": "Custom fields"
+        "description": "Credential edit general section"
     },
     "value": {
         "message": "Waarde",
@@ -320,7 +436,7 @@
         "description": "Vault settings"
     },
     "master_password": {
-        "message": "Instellen hoofdwachtwoord",
+        "message": "Hoofdwachtwoord instellen",
         "description": "Set a master password"
     },
     "finish": {
@@ -328,7 +444,7 @@
         "description": "Finish"
     },
     "done_donate": {
-        "message": "Vergeet niet te doneren wanneer je Passman met plezier gebruikt ",
+        "message": "Vergeet niet te doneren wanneer je Passman met plezier gebruikt",
         "description": "If you like, don't forget to donate"
     },
     "close": {
@@ -336,7 +452,7 @@
         "description": "Close"
     },
     "prev": {
-        "message": "Vorig",
+        "message": "Vorige",
         "description": "Previous"
     },
     "back": {
@@ -360,27 +476,27 @@
         "description": "Donate"
     },
     "nextcloud_settings": {
-        "message": "Nextcloud / owncloud server instellingen",
+        "message": "Nextcloud- / ownCloud-serverinstellingen",
         "description": "Nextcloud / ownCloud server settings"
     },
     "select_default_vault": {
-        "message": "Selecteer standaardkluis",
+        "message": "Standaardkluis selecteren",
         "description": "Select default vault"
     },
     "ignored_sites": {
-        "message": "Genegeerde websites/hyperlinks.",
+        "message": "Genegeerde sites / URL's",
         "description": "Ignored sites"
     },
     "disable_page": {
-        "message": "Uitschakelen pagina",
+        "message": "Pagina uitschakelen",
         "description": "Disable page"
     },
     "disable_site": {
-        "message": "Uitschakelen site",
+        "message": "Site uitschakelen",
         "description": "Disable site"
     },
     "disable_picker_text": {
-        "message": "Wil je Passman uitzeten voor de gehele pagina of voor de gehele website?",
+        "message": "Wil je Passman uitschakelen voor de huidige pagina of voor de hele website?",
         "description": "Would you like to disable Passman for the current page, or for the entire website?"
     },
     "no_sites_ignored": {
@@ -396,28 +512,64 @@
         "description": "When comparing passwords"
     },
     "invalid_host": {
-        "message": "Ongeldig server URL",
+        "message": "Ongeldige server-URL",
         "description": "Invalid server URL"
     },
     "ignore_site_tab": {
-        "message": "Negeren site / pagina",
+        "message": "Site / pagina negeren",
         "description": "Invalid server URL"
     },
     "no_password_match": {
-        "message": "Wachtwoorden komen niet overeen.",
+        "message": "Wachtwoorden komen niet overeen",
         "description": "When comparing passwords"
     },
     "invalid_vault_password": {
-        "message": "ongeldige kluissleutel!",
+        "message": "Ongeldige kluissleutel!",
         "description": "Vault password"
     },
     "empty_master_key": {
-        "message": "Hoofdsleutel  leeg maken!",
+        "message": "Hoofdsleutel is leeg!",
         "description": "Empty master key!"
     },
     "one_time_password": {
         "message": "OTP",
         "description": "One time password"
+    },
+    "otp_configuration_invalid": {
+        "message": "Ongeldige OTP-configuratie",
+        "description": "Invalid one time password configuration"
+    },
+    "otp_secret": {
+        "message": "OTP-geheim",
+        "description": "OTP secret"
+    },
+    "otp_clear_all": {
+        "message": "OTP-configuratie wissen",
+        "description": "Clear OTP configuration"
+    },
+    "issuer": {
+        "message": "Uitgever",
+        "description": "OTP issuer"
+    },
+    "type": {
+        "message": "Type",
+        "description": "OTP type"
+    },
+    "digits": {
+        "message": "Cijfers",
+        "description": "OTP digits"
+    },
+    "period": {
+        "message": "Duur",
+        "description": "OTP period"
+    },
+    "algorithm": {
+        "message": "Algoritme",
+        "description": "OTP algorithm"
+    },
+    "files": {
+        "message": "Bestanden",
+        "description": "Credential files"
     },
     "settings": {
         "message": "Instellingen",
@@ -432,7 +584,7 @@
         "description": "Search"
     },
     "select_vault": {
-        "message": "Selecteer kluis",
+        "message": "Kluis selecteren",
         "description": "Search"
     },
     "delete": {
@@ -440,23 +592,31 @@
         "description": "Delete"
     },
     "search": {
-        "message": "Zoek",
+        "message": "Zoeken",
         "description": "Search"
     },
+    "type_to_search": {
+        "message": "Typ om te zoeken",
+        "description": "Type to search placeholder for the search input"
+    },
     "credential_deleted": {
-        "message": "Referentie verwijderd",
+        "message": "Inloggegevens verwijderd",
         "description": "Credential deleted"
+    },
+    "mark_credential_deleted": {
+        "message": "Inloggegevens markeren als verwijderd",
+        "description": "Mark credential as deleted button label"
     },
     "select_password_picker_default_tab": {
         "message": "Als de Wachtwoordkiezer geen inloggegevens kan vinden, gaat die naar:",
         "description": "Select password picker default tab"
     },
     "no_vaults": {
-        "message": "Sorry, geen kluis gevonden. Creëer een kluis via de Nextcloud / ownCloud app en probeer het opnieuw.",
+        "message": "Sorry, geen kluis gevonden. Maak een kluis via de Nextcloud- / ownCloud-app en probeer het opnieuw.",
         "description": "Search"
     },
     "msg_reset_extension": {
-        "message": "Je kunt alleen je wachtwoord resetten. Dit zal de extensie terugzetten naar de standaard waarde.",
+        "message": "Je kunt je wachtwoord opnieuw instellen. Hiermee wordt de extensie teruggezet naar de standaardstatus.",
         "description": "Search"
     },
     "forgot_password": {
@@ -464,8 +624,12 @@
         "description": "Search"
     },
     "reset_extension": {
-        "message": "Herstel extensie",
+        "message": "Extensie opnieuw instellen",
         "description": "Search"
+    },
+    "reset_settings": {
+        "message": "Instellingen herstellen",
+        "description": "Reset settings button label"
     },
     "iam_sure": {
         "message": "Ja, ik weet het zeker!",
@@ -480,7 +644,7 @@
         "description": "Search"
     },
     "refresh_credential_list": {
-        "message": "Verversen lijst inloggegevens",
+        "message": "Lijst met inloggegevens vernieuwen",
         "description": "Refresh the credential list"
     },
     "donate_button_title": {
@@ -488,11 +652,11 @@
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
-        "message": "Uitbreiding vergrendelen",
+        "message": "Extensie vergrendelen",
         "description": "Title on the PayPal button"
     },
     "extension_locked": {
-        "message": "Passman uitbreiding is vergrendeld, ontgrendel om te gebruiken",
+        "message": "Passman-extensie is vergrendeld, ontgrendel om te gebruiken",
         "description": "When the extension is locked, and requires an unlock to use it"
     },
     "invalid_master_password": {
@@ -500,8 +664,12 @@
         "description": "When the master password is invalid"
     },
     "unlock": {
-        "message": "Ontgrendel",
-        "description": "Unlock"
+        "message": "Ontgrendelen",
+        "description": "Unlock button label"
+    },
+    "unlock_without_refresh": {
+        "message": "Ontgrendelen zonder vernieuwen",
+        "description": "Unlock without refresh button label"
     },
     "credentials_found_for_site": {
         "message": "We vonden $AMOUNT$ inloggegevens voor deze site",
@@ -512,7 +680,7 @@
         "description": "Amount of the credentials found for the current site"
     },
     "saving_to": {
-        "message": "Opgeslagen in $VAULT_NAME$",
+        "message": "Opslaan in $VAULT_NAME$",
         "description": "Amount of the credentials found for the current site"
     },
     "credentials_in_db": {
@@ -528,12 +696,1268 @@
         "description": "Vault"
     },
     "add_custom_field": {
-        "message": "Toevoegen maatwerkveld",
+        "message": "Aangepast veld toevoegen",
         "description": "Add a custom field"
     },
     "text": {
         "message": "tekst",
         "description": "To describe a textual input field"
+    },
+    "copy_to_clipboard": {
+        "message": "$FIELDNAME$ naar het klembord kopiëren",
+        "description": "Copy to clipboard"
+    },
+    "files_upload_box_text": {
+        "message": "$START_HTML_TAG$Klik om te uploaden$END_HTML_TAG$ of sleep een bestand hierheen",
+        "description": "Text shown in the drag and drop upload box"
+    },
+    "files_any_type_info": {
+        "message": "Elk bestandstype",
+        "description": "File type info shown in the drag and drop upload box"
+    },
+    "files_upload_succeeded": {
+        "message": "Bestand geüpload",
+        "description": "Shown when a file has been successfully uploaded"
+    },
+    "files_upload_failed": {
+        "message": "Uploaden van bestand mislukt",
+        "description": "Shown when a file upload has failed"
+    },
+    "files_deletion_succeeded": {
+        "message": "Bestand verwijderd",
+        "description": "Shown when a file has been successfully deleted"
+    },
+    "files_deletion_failed": {
+        "message": "Verwijderen van bestand mislukt",
+        "description": "Shown when a file deletion has failed"
+    },
+    "files_header_name": {
+        "message": "Bestandsnaam",
+        "description": "Column header for file name in files table"
+    },
+    "files_header_created": {
+        "message": "Gemaakt op",
+        "description": "Column header for creation date in files table"
+    },
+    "files_header_size": {
+        "message": "Omvang",
+        "description": "Column header for file size in files table"
+    },
+    "error_file_upload_popup": {
+        "message": "Helaas kun je in de pop-up geen bestanden uploaden.",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "error_file_upload_popup_2": {
+        "message": "Gebruik de optiepagina van de webextensie of een andere client om bestanden toe te voegen.",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "clear_tab_url_filter": {
+        "message": "URL-filter van tabblad wissen",
+        "description": "Clear tab url filter button label"
+    },
+    "no_matching_credentials": {
+        "message": "Geen passende inloggegevens",
+        "description": "No matching credentials"
+    },
+    "update_default_settings": {
+        "message": "Standaardinstellingen bijwerken",
+        "description": "Update default settings button label"
+    },
+    "save_settings": {
+        "message": "Instellingen opslaan",
+        "description": "Save settings button label"
+    },
+    "extended_settings": {
+        "message": "Uitgebreide instellingen",
+        "description": "Extended settings"
+    },
+    "extended_settings_description": {
+        "message": "Algemene uitgebreide instellingen instellen",
+        "description": "Extended settings card description"
+    },
+    "nextcloud_server_setup": {
+        "message": "Nextcloud-server instellen",
+        "description": "Nextcloud server setup"
+    },
+    "nextcloud_server_setup_description": {
+        "message": "Stel je Nextcloud-server en kluisgegevens in",
+        "description": "Nextcloud server setup card description"
+    },
+    "setup_server_step_title": {
+        "message": "Je server verbinden",
+        "description": "Hero title on the initial Nextcloud server setup step"
+    },
+    "setup_server_step_intro": {
+        "message": "Log in bij Nextcloud en kies daarna de Passman-kluis die deze browser gesynchroniseerd moet houden.",
+        "description": "Supporting sentence on the initial Nextcloud server setup step"
+    },
+    "page_rules": {
+        "message": "Paginaregels",
+        "description": "Page rules"
+    },
+    "page_rules_description": {
+        "message": "Stel regels per pagina in om het algemene gedrag van de extensie aan te passen. Dit werkt nu alleen voor domeinen, niet voor bepaalde paden (misschien later wel)",
+        "description": "Page rules card description"
+    },
+    "page_rules_existing_rules": {
+        "message": "Opgeslagen paginaregels",
+        "description": "Heading for the list of saved page rules"
+    },
+    "page_rules_no_rules": {
+        "message": "Nog geen paginaregels ingesteld",
+        "description": "Shown when there are no page rules"
+    },
+    "page_rules_url_label": {
+        "message": "Pagina-URL",
+        "description": "Label for page rule URL input"
+    },
+    "page_rules_url_placeholder": {
+        "message": "example.com",
+        "description": "Placeholder for page rule URL input"
+    },
+    "page_rules_new_rule": {
+        "message": "Nieuwe regel",
+        "description": "Label for creating a new page rule"
+    },
+    "page_rules_save_rule": {
+        "message": "Regel opslaan",
+        "description": "Label for saving a new page rule"
+    },
+    "page_rules_update_rule": {
+        "message": "Regel bijwerken",
+        "description": "Label for updating an existing page rule"
+    },
+    "page_rules_delete_rule": {
+        "message": "Regel verwijderen",
+        "description": "Label for deleting a page rule"
+    },
+    "page_rules_rule_saved": {
+        "message": "Paginaregel opgeslagen",
+        "description": "Success notification when saving a page rule"
+    },
+    "page_rules_rule_deleted": {
+        "message": "Paginaregel verwijderd",
+        "description": "Success notification when deleting a page rule"
+    },
+    "page_rules_override_section": {
+        "message": "Algemene instellingen overschrijven",
+        "description": "Heading for page rule override settings"
+    },
+    "page_rules_picker_current_site": {
+        "message": "Huidige site",
+        "description": "Label that shows current origin in picker tab"
+    },
+    "page_rules_picker_intro": {
+        "message": "Pas aan hoe Passman zich op deze pagina gedraagt.",
+        "description": "Intro text for picker page rules tab"
+    },
+    "page_rules_picker_reset": {
+        "message": "Wijzigingen herstellen",
+        "description": "Reset button label in picker page rules tab"
+    },
+    "page_rules_picker_loading": {
+        "message": "Pagina-instellingen laden…",
+        "description": "Loading label for picker page rules tab"
+    },
+    "page_rules_picker_retry": {
+        "message": "Opnieuw proberen",
+        "description": "Retry button label for picker page rules tab"
+    },
+    "page_rules_picker_load_error": {
+        "message": "Kan paginaregels voor deze site niet laden",
+        "description": "Error shown when picker tab cannot fetch page rules"
+    },
+    "page_rules_picker_save_error": {
+        "message": "Opslaan van paginaregels mislukt",
+        "description": "Error shown when picker tab cannot save page rules"
+    },
+    "page_rules_search_label": {
+        "message": "Regels zoeken",
+        "description": "Label for the page rules search input"
+    },
+    "page_rules_search_placeholder": {
+        "message": "Filteren op URL…",
+        "description": "Placeholder for the page rules search input"
+    },
+    "page_rules_no_results": {
+        "message": "Geen paginaregels gevonden voor je zoekopdracht",
+        "description": "Shown when no rules match the applied filter"
+    },
+    "page_rules_cancel_edit": {
+        "message": "Afbreken",
+        "description": "Button label to go back to the page rules list"
+    },
+    "page_rules_use_global": {
+        "message": "Algemene instelling gebruiken",
+        "description": "Select option label for inheriting from global settings"
+    },
+    "page_rules_force_enable": {
+        "message": "Altijd inschakelen",
+        "description": "Select option label for forcing setting to enabled"
+    },
+    "page_rules_force_disable": {
+        "message": "Altijd uitschakelen",
+        "description": "Select option label for forcing setting to disabled"
+    },
+    "page_rules_selected_rule": {
+        "message": "Wordt bewerkt: $PAGE_URL$",
+        "description": "Indicator for the page rule that is being edited"
+    },
+    "page_rules_url_required": {
+        "message": "Pagina-URL is verplicht",
+        "description": "Error message when the page rule URL is missing"
+    },
+    "page_rules_load_failed": {
+        "message": "Laden van paginaregels mislukt",
+        "description": "Error message when page rules fail to load"
+    },
+    "page_rules_save_failed": {
+        "message": "Opslaan van paginaregel mislukt",
+        "description": "Error message when page rule save fails"
+    },
+    "page_rules_delete_failed": {
+        "message": "Verwijderen van paginaregel mislukt",
+        "description": "Error message when page rule delete fails"
+    },
+    "page_rules_overrides_count": {
+        "message": "Overschreven: $COUNT$",
+        "description": "Summary text that shows how many overrides a page rule has"
+    },
+    "save_default_vault_settings": {
+        "message": "Standaardinstellingen van kluis opslaan",
+        "description": "Save default vault settings button label"
+    },
+    "settings_updated_successfully": {
+        "message": "Instellingen bijgewerkt",
+        "description": "Settings updated successfully"
+    },
+    "extension_version": {
+        "message": "Versie van extensie",
+        "description": "Extension version"
+    },
+    "enable_email_as_username_fallback_filling": {
+        "message": "E-mailadres invullen als de gebruikersnaam ontbreekt (en omgekeerd)",
+        "description": "Enable email as username fallback filling (and vice versa)"
+    },
+    "form_detection_settings": {
+        "message": "Instellingen voor formulierdetectie",
+        "description": "Form detection settings"
+    },
+    "enable_user_event_based_form_detection": {
+        "message": "Formulierdetectie op basis van gebruikersacties inschakelen",
+        "description": "Enable user event based form detection"
+    },
+    "enable_user_event_based_form_detection_description": {
+        "message": "Luistert naar bepaalde gebruikersacties, met debouncing en throttling",
+        "description": "Description for user event based form detection"
+    },
+    "enable_form_detection_on_url_popstate_events": {
+        "message": "Formulierdetectie bij popstate-gebeurtenissen van de URL inschakelen",
+        "description": "Enable form detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_popstate_events_description": {
+        "message": "Vooral handig voor SPA's (maar niet alleen)",
+        "description": "Description for detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_changes_by_interval": {
+        "message": "Formulierdetectie bij URL-wijzigingen inschakelen, gecontroleerd met een interval (van 1 s)",
+        "description": "Enable form detection on URL changes by interval"
+    },
+    "enable_form_detection_by_mutation_observer": {
+        "message": "MutationObserver inschakelen om dynamisch toegevoegde formulieren en invoervelden te detecteren bij DOM-wijzigingen",
+        "description": "Enable form detection by mutation observer"
+    },
+    "enable_form_detection_by_mutation_observer_description": {
+        "message": "De meest effectieve, maar ook meest belastende manier om dynamisch toegevoegde formulieren en invoervelden te detecteren bij DOM-wijzigingen",
+        "description": "Description for detection by mutation observer"
+    },
+    "page_rules_global_value_enabled": {
+        "message": "ingeschakeld",
+        "description": "Shown when global setting is enabled"
+    },
+    "page_rules_global_value_disabled": {
+        "message": "uitgeschakeld",
+        "description": "Shown when global setting is disabled"
+    },
+    "offline_cache": {
+        "message": "Offlinecache",
+        "description": "Offline cache section heading in extended settings"
+    },
+    "offline_cache_description": {
+        "message": "Versleutelde kluisgegevens die lokaal worden bewaard voor offline gebruik. Een gewiste cache wordt automatisch weer gevuld als je de kluizen opnieuw van de server laadt.",
+        "description": "Explains what the offline model-store cache is"
+    },
+    "offline_cache_size": {
+        "message": "Geschatte grootte: $1 ($2 inloggegevens in $3 kluizen)",
+        "description": "Shows approximate IndexedDB offline cache size"
+    },
+    "offline_cache_size_loading": {
+        "message": "Offlinecache meten…",
+        "description": "Shown while estimating IndexedDB size"
+    },
+    "offline_cache_size_unavailable": {
+        "message": "Kan de grootte van de offlinecache niet meten",
+        "description": "Error measuring IndexedDB size"
+    },
+    "clear_offline_cache": {
+        "message": "Offlinecache wissen",
+        "description": "Button to delete the passman-model-store IndexedDB"
+    },
+    "clear_offline_cache_confirm": {
+        "message": "De lokale offlinecache van de kluis verwijderen? Je hebt een netwerkverbinding nodig om de kluizen opnieuw te laden.",
+        "description": "Confirm dialog before clearing offline IndexedDB cache"
+    },
+    "offline_cache_cleared_successfully": {
+        "message": "Offlinecache gewist",
+        "description": "Success toast after clearing offline cache"
+    },
+    "offline_cache_clear_failed": {
+        "message": "Wissen van offlinecache mislukt",
+        "description": "Error toast after failing to clear offline cache"
+    },
+    "offline_cache_storage_backend": {
+        "message": "Cacheopslag",
+        "description": "Label for offline cache backend select (IndexedDB vs in-memory)"
+    },
+    "offline_cache_storage_backend_description": {
+        "message": "Waar de versleutelde kluiscache wordt bewaard. IndexedDB blijft bewaard na herstarten; in het geheugen wordt gewist als het achtergrondscript van de extensie herstart.",
+        "description": "Explains the two offline cache storage backends"
+    },
+    "offline_cache_storage_backend_indexeddb": {
+        "message": "IndexedDB (blijvend)",
+        "description": "Offline cache backend option: native IndexedDB"
+    },
+    "offline_cache_storage_backend_memory": {
+        "message": "In het geheugen (sessie / beperkte tijd)",
+        "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
+    },
+    "offline_cache_memory_mode_notice": {
+        "message": "Cache in het geheugen wordt gebruikt. Kluizen in de cache gaan verloren als het achtergrondscript van de extensie herstart; ze worden zo nodig opnieuw van de server geladen.",
+        "description": "Amber notice when effective offline cache backend is memory"
+    },
+    "offline_cache_forced_fallback_notice": {
+        "message": "Native IndexedDB is niet beschikbaar in dit browserprofiel (bijvoorbeeld Firefox met “Nooit geschiedenis onthouden”). In plaats daarvan wordt een cache in het geheugen gebruikt.",
+        "description": "Amber notice when IndexedDB was requested but blocked"
+    },
+    "offline_cache_size_memory_note": {
+        "message": "Grootte geldt alleen voor de huidige sessie.",
+        "description": "Footnote under cache size when using in-memory backend"
+    },
+    "offline_cache_indexeddb_unavailable_warning": {
+        "message": "IndexedDB is hier niet beschikbaar, dus de cache in het geheugen blijft actief.",
+        "description": "Warning toast when user chose IndexedDB but probe forced memory"
+    },
+    "offline_cache_quota_notice": {
+        "message": "Opslag van offlinecache is vol (quotum overschreden). Maak ruimte vrij of wis de offlinecache in Uitgebreide instellingen.",
+        "description": "Pinned toast when IndexedDB quota is exceeded"
+    },
+    "setup_offline_cache_fallback_notice": {
+        "message": "Dit browserprofiel kan IndexedDB niet gebruiken (bijvoorbeeld Firefox met “Nooit geschiedenis onthouden”). Passman gebruikt een cache in het geheugen die wordt gewist als het achtergrondscript van de extensie herstart.",
+        "description": "Amber banner during setup when native IndexedDB is unavailable"
+    },
+    "server_connections": {
+        "message": "Opgeslagen servers",
+        "description": "Heading for the Nextcloud connection directory list"
+    },
+    "server_connections_desc": {
+        "message": "De extensie gebruikt één actieve Nextcloud-server tegelijk. Voeg hier een reserveserver toe, zodat je snel kunt overschakelen als de hoofdserver niet beschikbaar is.",
+        "description": "Description under the connection directory heading"
+    },
+    "server_connection_active": {
+        "message": "actief",
+        "description": "Label marker for the currently active server connection"
+    },
+    "server_connection_switch": {
+        "message": "Overschakelen",
+        "description": "Button to make another saved server the active connection"
+    },
+    "server_connection_remove": {
+        "message": "Verwijderen",
+        "description": "Button to remove a saved server connection"
+    },
+    "server_connection_add": {
+        "message": "Server toevoegen",
+        "description": "Button / heading to add another Nextcloud server connection"
+    },
+    "server_connection_edit_active": {
+        "message": "Inloggegevens van actieve server",
+        "description": "Heading for editing the currently active Nextcloud server login"
+    },
+    "server_connection_remove_confirm": {
+        "message": "Deze opgeslagen server uit de extensie verwijderen? De offlinecache ervan kan blijven bestaan tot die wordt gewist.",
+        "description": "Confirm dialog before removing a server connection"
+    },
+    "server_connection_switched": {
+        "message": "Actieve server gewijzigd",
+        "description": "Success toast after switching the active Nextcloud connection"
+    },
+    "server_connection_switch_failed": {
+        "message": "Kan niet overschakelen naar server",
+        "description": "Error toast when switching the active connection fails"
+    },
+    "server_connection_removed": {
+        "message": "Server verwijderd",
+        "description": "Success toast after removing a server connection"
+    },
+    "server_connection_remove_failed": {
+        "message": "Kan server niet verwijderen",
+        "description": "Error toast when removing a server connection fails"
+    },
+    "setup_dev_warning": {
+        "message": "Deze nieuwe versie is nog volop in ontwikkeling. Verwacht nog wat ruwe randjes.$BR$Een fout gevonden? Meld het op $LINK_START$GitHub$LINK_END$.",
+        "description": "Development warning shown on the setup welcome screen"
+    },
+    "set_extension_unlock_password": {
+        "message": "Ontgrendelwachtwoord kiezen",
+        "description": "Label for the extension unlock password field during setup"
+    },
+    "setup_unlock_password_hint": {
+        "message": "Dit wachtwoord vergrendelt de extensie op dit apparaat en wordt gebruikt om de lokale instellingen te versleutelen. Het is niet je kluiswachtwoord.",
+        "description": "Helper text under the unlock password field on the setup welcome screen"
+    },
+    "save_password_and_unlock": {
+        "message": "Opslaan en doorgaan",
+        "description": "Button to save the extension unlock password and continue setup"
+    },
+    "change_unlock_password": {
+        "message": "Ontgrendelwachtwoord wijzigen",
+        "description": "Section title for changing the extension unlock password in extended settings"
+    },
+    "current_unlock_password": {
+        "message": "Huidig ontgrendelwachtwoord",
+        "description": "Label for the current extension unlock password field"
+    },
+    "new_unlock_password": {
+        "message": "Nieuw ontgrendelwachtwoord",
+        "description": "Label for the new extension unlock password field"
+    },
+    "change_unlock_password_button": {
+        "message": "Wachtwoord wijzigen",
+        "description": "Button to submit a change of the extension unlock password"
+    },
+    "unlock_password_changed_successfully": {
+        "message": "Ontgrendelwachtwoord gewijzigd",
+        "description": "Success toast after changing the extension unlock password"
+    },
+    "unlock_password_change_failed": {
+        "message": "Kan het ontgrendelwachtwoord niet wijzigen. Controleer het huidige wachtwoord en probeer het opnieuw.",
+        "description": "Error when changing the extension unlock password fails"
+    },
+    "enable_auto_unlock": {
+        "message": "Automatisch ontgrendelen bij het starten van de browser",
+        "description": "Checkbox label to enable unlocking the extension without entering the password automatically when the browser starts"
+    },
+    "enable_auto_unlock_description": {
+        "message": "Houdt de extensie ontgrendeld na het herstarten van de browser, zonder je ontgrendelwachtwoord op te slaan. Iedereen die code in deze extensie kan uitvoeren of dit browserprofiel van de schijf kan lezen, heeft dan zonder wachtwoord toegang tot je kluisgegevens. Het werkt zoals de optie “ingelogd blijven” van een besturingssysteem.",
+        "description": "Trade-off hint under the auto-unlock checkbox"
+    },
+    "enable_auto_unlock_lock_note": {
+        "message": "Als je de extensie vergrendelt, wordt automatisch ontgrendelen uitgeschakeld. Schakel het daarna hier weer in.",
+        "description": "Note that an explicit lock permanently disables auto-unlock until the user re-enables it"
+    },
+    "enable_auto_unlock_local_fallback_notice": {
+        "message": "IndexedDB is niet bruikbaar in dit browserprofiel, dus de sleutel voor automatisch ontgrendelen wordt opgeslagen in de lokale opslag van de extensie. Dat is minder veilig: iedereen die de opslag van de extensie kan lezen, kan ontgrendelen zonder je wachtwoord.",
+        "description": "Amber notice when auto-unlock falls back from IndexedDB to browser.storage.local"
+    },
+    "auto_unlock_enable_failed": {
+        "message": "Kan automatisch ontgrendelen niet inschakelen. Ontgrendel of herstart de extensie en probeer het opnieuw.",
+        "description": "Error toast when enabling auto-unlock fails"
+    },
+    "auto_unlock_disable_failed": {
+        "message": "Kan automatisch ontgrendelen niet uitschakelen.",
+        "description": "Error toast when disabling auto-unlock fails"
+    },
+    "migrate_legacy_title": {
+        "message": "Eerdere instellingen importeren",
+        "description": "Title for the legacy MV2 settings import block on the setup screen"
+    },
+    "migrate_legacy_hint": {
+        "message": "Voer het hoofdwachtwoord van je vorige Passman-extensie in. Dit wordt ook je nieuwe ontgrendelwachtwoord nadat je het importeren hebt bevestigd.",
+        "description": "Explanation under the legacy master password field on the migrate page"
+    },
+    "migrate_legacy_setup_teaser": {
+        "message": "Er zijn instellingen van een vorige Passman-extensie gevonden. Controleer en bewerk ze voordat je ze importeert.",
+        "description": "Teaser on the setup welcome screen linking to /setup/migrate"
+    },
+    "migrate_legacy_password": {
+        "message": "Vorig hoofdwachtwoord",
+        "description": "Label for the legacy master password field used during import"
+    },
+    "migrate_legacy_button": {
+        "message": "Eerdere instellingen importeren",
+        "description": "Button/link from setup welcome to the legacy migrate review page"
+    },
+    "migrate_legacy_page_title": {
+        "message": "Vorige installatie importeren",
+        "description": "Title on the /setup/migrate review page"
+    },
+    "migrate_legacy_page_intro_unlock": {
+        "message": "Ontgrendel de eerdere instellingen met je oude hoofdwachtwoord om te zien wat er wordt geïmporteerd.",
+        "description": "Intro on migrate page before decrypt"
+    },
+    "migrate_legacy_page_intro_review": {
+        "message": "Bewerk verbindingen en voorkeuren waar nodig. De status van verbindingen en kluizen wordt gecontroleerd bij je servers.",
+        "description": "Intro on migrate page after decrypt, during review"
+    },
+    "migrate_legacy_continue_review": {
+        "message": "Doorgaan naar controle",
+        "description": "Button to decrypt legacy settings and open the editable review"
+    },
+    "migrate_legacy_confirm": {
+        "message": "Importeren en installatie voltooien",
+        "description": "Confirm button on the migrate review page"
+    },
+    "migrate_legacy_test_connection": {
+        "message": "Verbinding testen",
+        "description": "Button to probe one legacy connection during migrate review"
+    },
+    "migrate_legacy_recheck_all": {
+        "message": "Alles opnieuw controleren",
+        "description": "Button to probe every connection on the migrate review page"
+    },
+    "migrate_legacy_set_active": {
+        "message": "Als actieve verbinding gebruiken",
+        "description": "Radio label to mark which imported connection becomes active"
+    },
+    "migrate_legacy_prefs_title": {
+        "message": "Voorkeuren voor koppelen en automatisch invullen",
+        "description": "Section title for global prefs on the migrate review page"
+    },
+    "migrate_legacy_ignored_sites_hint": {
+        "message": "Eén site per regel. Deze worden paginaregels met “pagina negeren” ingeschakeld.",
+        "description": "Hint under ignored sites textarea on migrate review"
+    },
+    "migrate_legacy_status_idle": {
+        "message": "niet gecontroleerd",
+        "description": "Probe status: idle"
+    },
+    "migrate_legacy_status_checking": {
+        "message": "controleren…",
+        "description": "Probe status: in progress"
+    },
+    "server": {
+        "message": "Server",
+        "description": "Label for a server connection"
+    },
+    "experimental": {
+        "message": "Experimenteel",
+        "description": "Label for an experimental feature"
+    },
+    "migrate_legacy_error_password": {
+        "message": "Kan de eerdere instellingen niet ontsleutelen. Controleer het hoofdwachtwoord en probeer het opnieuw.",
+        "description": "Error when the legacy master password is wrong"
+    },
+    "migrate_legacy_error_no_accounts": {
+        "message": "De eerdere instellingen bevatten geen serveraccounts om te importeren.",
+        "description": "Error when decrypted legacy settings have an empty accounts list"
+    },
+    "migrate_legacy_error_generic": {
+        "message": "Kan eerdere instellingen niet importeren.",
+        "description": "Fallback error when legacy settings import fails for another reason"
+    },
+    "migrate_legacy_success": {
+        "message": "$COUNT$ serververbinding(en) geïmporteerd uit de vorige installatie.",
+        "description": "Success toast after importing legacy settings"
+    },
+    "passman_app_required": {
+        "message": "Voor deze extensie moet de $LINK_START$Passman-app$LINK_END$ op je Nextcloud-server zijn geïnstalleerd.",
+        "description": "Notice that the Passman Nextcloud app must be installed"
+    },
+    "no_data_transferred_elsewhere": {
+        "message": "Er worden geen gegevens verstuurd naar andere bronnen dan de opgegeven Nextcloud-server.",
+        "description": "Privacy notice on the server settings card"
+    },
+    "no_selected_vault_info_found": {
+        "message": "Geen informatie over de geselecteerde kluis gevonden",
+        "description": "Error when selected vault metadata is missing"
+    },
+    "could_not_decrypt_vault": {
+        "message": "Kan kluis niet ontsleutelen",
+        "description": "Error when vault decryption fails"
+    },
+    "no_default_vault_info_found": {
+        "message": "Geen informatie over de standaardkluis gevonden",
+        "description": "Error when metadata about the default vault is missing"
+    },
+    "could_not_get_or_decrypt_vault": {
+        "message": "Kan kluis niet ophalen of ontsleutelen",
+        "description": "Error when loading or decrypting the vault fails"
+    },
+    "unknown_error_refresh_credential_list": {
+        "message": "Onbekende fout in refreshCredentialList",
+        "description": "Fallback error when refreshing the credential list fails without a message"
+    },
+    "expected_extension_page_not_found": {
+        "message": "Verwachte extensiepagina niet gevonden",
+        "description": "Shown when a routed extension page does not exist"
+    },
+    "report_an_issue": {
+        "message": "Een probleem melden",
+        "description": "Title / tooltip for the issues button in the bottom navigation"
+    },
+    "issues": {
+        "message": "Problemen",
+        "description": "Short label for the issues button in the bottom navigation"
+    },
+    "github": {
+        "message": "GitHub",
+        "description": "GitHub product / platform name"
+    },
+    "click_to_auto_fill": {
+        "message": "Klik om automatisch in te vullen",
+        "description": "Tooltip on a password picker credential to auto-fill the form"
+    },
+    "add_a_tag": {
+        "message": "Een label toevoegen",
+        "description": "Placeholder for the credential tags input"
+    },
+    "remove_tag": {
+        "message": "Label $TAG$ verwijderen",
+        "description": "Accessible label for removing a credential tag"
+    },
+    "click_to_add": {
+        "message": "-- Klik om toe te voegen --",
+        "description": "Placeholder shown for empty in-place editable fields"
+    },
+    "no_field_to_copy": {
+        "message": "Geen $FIELDNAME$ om te kopiëren",
+        "description": "Tooltip when a credential field has no value to copy"
+    },
+    "could_not_find_selected_credential": {
+        "message": "Kan de geselecteerde inloggegevens niet vinden",
+        "description": "Error when the selected credential cannot be loaded for editing"
+    },
+    "credential_delete_unknown_error": {
+        "message": "Onbekende fout bij het verwijderen van inloggegevens",
+        "description": "Fallback error when credential deletion fails without details"
+    },
+    "credential_delete_error": {
+        "message": "Er is een fout opgetreden bij het verwijderen van inloggegevens",
+        "description": "Error when credential deletion fails"
+    },
+    "password_strength_poor": {
+        "message": "slecht",
+        "description": "Password strength meter label"
+    },
+    "password_strength_weak": {
+        "message": "zwak",
+        "description": "Password strength meter label"
+    },
+    "password_strength_good": {
+        "message": "goed",
+        "description": "Password strength meter label"
+    },
+    "password_strength_strong": {
+        "message": "sterk",
+        "description": "Password strength meter label"
+    },
+    "dismiss_alert": {
+        "message": "Melding sluiten",
+        "description": "Accessible label for dismissing a toast / alert"
+    },
+    "credential_icon": {
+        "message": "Pictogram van inloggegevens",
+        "description": "Alt text for a credential favicon / icon"
+    },
+    "otp_qr_code": {
+        "message": "OTP-QR-code",
+        "description": "Alt text for the OTP configuration QR code image"
+    },
+    "context_menu_auto_fill": {
+        "message": "Automatisch invullen",
+        "description": "Browser context menu item to auto-fill credentials"
+    },
+    "context_menu_copy_username": {
+        "message": "Gebruikersnaam kopiëren",
+        "description": "Browser context menu item to copy username"
+    },
+    "context_menu_copy_email": {
+        "message": "E-mailadres kopiëren",
+        "description": "Browser context menu item to copy email"
+    },
+    "context_menu_copy_password": {
+        "message": "Wachtwoord kopiëren",
+        "description": "Browser context menu item to copy password"
+    },
+    "context_menu_copy_url": {
+        "message": "URL kopiëren",
+        "description": "Browser context menu item to copy URL"
+    },
+    "context_menu_copy_otp": {
+        "message": "OTP kopiëren",
+        "description": "Browser context menu item to copy one-time password"
+    },
+    "context_menu_reload_password_picker": {
+        "message": "Wachtwoordkiezer opnieuw laden",
+        "description": "Browser context menu item to reload the password picker"
+    },
+    "context_menu_and_copy_to_clipboard": {
+        "message": "En naar klembord kopiëren",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "context_menu_and_fill_fields": {
+        "message": "En velden invullen",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "field_copied_to_clipboard": {
+        "message": "$FIELDNAME$ gekopieerd naar klembord",
+        "description": "Success toast after copying a field to the clipboard"
+    },
+    "failed_to_copy_field": {
+        "message": "Kan $FIELDNAME$ niet kopiëren",
+        "description": "Error toast when copying a field to the clipboard fails"
+    },
+    "unknown_error_checking_lock_state": {
+        "message": "Onbekende fout bij het controleren of de extensie is vergrendeld!",
+        "description": "Alert when extension lock-state check fails unexpectedly"
+    },
+    "login_succeeded": {
+        "message": "Inloggen gelukt",
+        "description": "Success message after Nextcloud login"
+    },
+    "login_failed": {
+        "message": "Inloggen mislukt",
+        "description": "Error message after Nextcloud login failure"
+    },
+    "no_server_info_provided": {
+        "message": "Geen servergegevens opgegeven",
+        "description": "Error when server connection details are missing"
+    },
+    "unknown_error": {
+        "message": "Onbekende fout",
+        "description": "Generic unknown error fallback"
+    },
+    "no_credential_data_provided": {
+        "message": "Geen inloggegevens opgegeven",
+        "description": "Error when creating a credential without payload data"
+    },
+    "no_source_tab_found": {
+        "message": "Geen brontabblad gevonden",
+        "description": "Error when the originating browser tab cannot be resolved"
+    },
+    "failed_to_save_credential": {
+        "message": "Opslaan van inloggegevens mislukt",
+        "description": "Error when saving a new credential fails"
+    },
+    "could_not_get_backend_passman_client": {
+        "message": "Kan Passman-client van de backend niet ophalen",
+        "description": "Error when the backend Passman client is unavailable"
+    },
+    "invalid_request_check_body": {
+        "message": "Ongeldig verzoek (controleer de inhoud van het verzoek)",
+        "description": "Error for an invalid extension message request body"
+    },
+    "could_not_get_default_vault_info": {
+        "message": "Kan informatie over de standaardkluis niet ophalen",
+        "description": "Error when default vault info cannot be loaded"
+    },
+    "no_connection_id_provided": {
+        "message": "Geen verbindings-ID opgegeven",
+        "description": "Error when a server connection id is missing from the request"
+    },
+    "could_not_get_passman_client": {
+        "message": "Kan Passman-client niet ophalen",
+        "description": "Error when the Passman client instance is unavailable"
+    },
+    "no_managed_connection_with_id": {
+        "message": "Geen beheerde verbinding met ID $CONNECTION_ID$",
+        "description": "Error when a saved server connection id cannot be found"
+    },
+    "vault_decrypt_failed_with_password": {
+        "message": "De geselecteerde kluis kan niet worden ontsleuteld met het opgegeven wachtwoord",
+        "description": "Error when the provided vault password is wrong"
+    },
+    "could_not_get_selected_vault_by_guid": {
+        "message": "Kan de geselecteerde kluis niet ophalen op GUID",
+        "description": "Error when the selected vault cannot be resolved by GUID"
+    },
+    "no_vault_info_in_extension_settings": {
+        "message": "Geen kluisinformatie in de instellingen van de extensie",
+        "description": "Error when vault info is missing from extension settings"
+    },
+    "could_not_get_password_generator_configuration": {
+        "message": "Kan de configuratie van de eigen wachtwoordgenerator niet ophalen",
+        "description": "Error when loading password generator settings fails"
+    },
+    "enable_doorhanger": {
+        "message": "Nieuwe en gewijzigde wachtwoorden opslaan via het meldingsvenster",
+        "description": "Setting label for whether to enable the doorhanger overlay for collecting passwords"
+    },
+    "doorhanger_save_title": {
+        "message": "Inloggegevens opslaan in Passman?",
+        "description": "Doorhanger title when offering to add a new credential"
+    },
+    "doorhanger_update_title": {
+        "message": "Inloggegevens bijwerken in Passman?",
+        "description": "Doorhanger title when offering to update a matched credential"
+    },
+    "doorhanger_dismiss": {
+        "message": "Niet nu",
+        "description": "Doorhanger button to dismiss the prompt for this attempt"
+    },
+    "doorhanger_select_credential": {
+        "message": "Bij te werken inloggegevens",
+        "description": "Label for selecting which matched credential to update"
+    },
+    "doorhanger_unnamed_credential": {
+        "message": "Inloggegevens zonder naam",
+        "description": "Fallback label when a doorhanger update candidate has no label"
+    },
+    "doorhanger_settings": {
+        "message": "Meldingsvenster",
+        "description": "Extended settings section title for doorhanger appearance"
+    },
+    "doorhanger_settings_description": {
+        "message": "Kies hoe de vraag om op te slaan of bij te werken na het inloggen op websites wordt getoond.",
+        "description": "Description under the doorhanger settings section"
+    },
+    "doorhanger_layout": {
+        "message": "Indeling",
+        "description": "Label for doorhanger layout dropdown"
+    },
+    "doorhanger_layout_description": {
+        "message": "Kaart zweeft in een hoek. Bovenbalk is een banner over de volle breedte bovenaan de pagina.",
+        "description": "Help text for doorhanger layout setting"
+    },
+    "doorhanger_layout_card": {
+        "message": "Kaart",
+        "description": "Doorhanger layout option: floating card"
+    },
+    "doorhanger_layout_top_row": {
+        "message": "Bovenbalk",
+        "description": "Doorhanger layout option: full-width top banner"
+    },
+    "doorhanger_gravity": {
+        "message": "Positie",
+        "description": "Label for doorhanger gravity/position dropdown"
+    },
+    "doorhanger_gravity_description": {
+        "message": "Hoek voor de indeling Kaart, of uitlijning van de inhoud voor de indeling Bovenbalk.",
+        "description": "Help text for doorhanger gravity setting"
+    },
+    "doorhanger_gravity_top_right": {
+        "message": "Rechtsboven",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_top_left": {
+        "message": "Linksboven",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_right": {
+        "message": "Rechtsonder",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_left": {
+        "message": "Linksonder",
+        "description": "Doorhanger gravity option"
+    },
+    "logging_settings": {
+        "message": "Logboekregistratie",
+        "description": "Extended settings section title for console log level"
+    },
+    "logging_settings_description": {
+        "message": "Minimaal logboekniveau in de console voor deze extensie. Lagere niveaus geven meer details. De standaard voor productie is Fout.",
+        "description": "Description under the logging settings section"
+    },
+    "log_level": {
+        "message": "Logboekniveau",
+        "description": "Label for extension console log level dropdown"
+    },
+    "log_level_debug": {
+        "message": "Foutopsporing",
+        "description": "Log level option: debug"
+    },
+    "log_level_log": {
+        "message": "Log",
+        "description": "Log level option: log"
+    },
+    "log_level_info": {
+        "message": "Info",
+        "description": "Log level option: info"
+    },
+    "log_level_warn": {
+        "message": "Waarschuwing",
+        "description": "Log level option: warn"
+    },
+    "log_level_error": {
+        "message": "Fout",
+        "description": "Log level option: error"
+    },
+    "vault_recovery": {
+        "message": "Kluisherstel",
+        "description": "Title of the vault recovery tool"
+    },
+    "vault_recovery_description": {
+        "message": "Diagnose en herstel van inloggegevens die na een onderbroken wijziging van het kluiswachtwoord met de verkeerde kluissleutel zijn versleuteld, of met een niet-overeenkomende gedeelde sleutel. Dit hulpmiddel uploadt niets tot je zelf een herstel start.",
+        "description": "Explanation shown at the top of the vault recovery tool"
+    },
+    "vault_recovery_keys_section": {
+        "message": "Kluissleutels",
+        "description": "Section title for entering candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_label": {
+        "message": "Voorkeurskluiswachtwoord (huidig)",
+        "description": "Label for the preferred/target vault password field in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_hint": {
+        "message": "Alle herstelde inloggegevens worden opnieuw versleuteld met dit wachtwoord. Vooraf ingevuld met je huidige wachtwoord van de standaardkluis.",
+        "description": "Hint below the preferred vault password field in the vault recovery tool"
+    },
+    "vault_recovery_alternate_passwords_label": {
+        "message": "Andere / oude kluiswachtwoorden",
+        "description": "Label for the list of alternate candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_add_alternate_password": {
+        "message": "Wachtwoord toevoegen",
+        "description": "Button to add another alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_remove_alternate_password": {
+        "message": "Verwijderen",
+        "description": "Button to remove an alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_scan_button": {
+        "message": "Kluis scannen",
+        "description": "Button to start a read-only vault recovery scan"
+    },
+    "vault_recovery_preferred_password_required": {
+        "message": "Voer het voorkeurskluiswachtwoord in voordat je scant.",
+        "description": "Validation error when scanning without a preferred vault password"
+    },
+    "vault_recovery_scan_failed": {
+        "message": "Scannen van de kluis mislukt. Probeer het opnieuw.",
+        "description": "Error toast when the vault recovery scan fails"
+    },
+    "vault_recovery_scan_results_section": {
+        "message": "Scanresultaten",
+        "description": "Section title for the vault recovery scan results"
+    },
+    "vault_recovery_scan_summary": {
+        "message": "$OK_COUNT$ OK, $ACTIONABLE_COUNT$ te herstellen, $BROKEN_COUNT$ beschadigd, $SKIPPED_COUNT$ overgeslagen.",
+        "description": "Summary counts of a vault recovery scan report"
+    },
+    "vault_recovery_broken_hint": {
+        "message": "Beschadigde inloggegevens konden met geen enkel opgegeven wachtwoord worden ontsleuteld en worden niet hersteld door dit hulpmiddel. Ze moeten mogelijk handmatig worden hersteld uit een revisie, of met hulp van de beheerder van de Passman-server.",
+        "description": "Explanation shown next to broken/unrecoverable credentials in the vault recovery tool"
+    },
+    "vault_recovery_broken_fields": {
+        "message": "Niet te ontsleutelen velden: $FIELDS$",
+        "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
+    },
+    "vault_recovery_preview_title": {
+        "message": "Herstelde gegevens",
+        "description": "Heading of the expanded recovered-credential preview in the vault recovery scan results"
+    },
+    "vault_recovery_preview_empty": {
+        "message": "Geen ontsleutelde velden beschikbaar voor een voorbeeld.",
+        "description": "Shown in an expanded vault recovery scan row when no decrypted credential fields are available"
+    },
+    "vault_recovery_readonly_notice": {
+        "message": "Alleen-lezen voorbeeld. De inhoud van bestanden wordt niet gedownload.",
+        "description": "Notice above the recovered credential field preview in the vault recovery tool"
+    },
+    "vault_recovery_ok_detail": {
+        "message": "Deze inloggegevens kunnen al met het voorkeurswachtwoord worden ontsleuteld, dus er is geen herstelvoorbeeld.",
+        "description": "Shown when expanding a healthy credential in the vault recovery scan results"
+    },
+    "vault_recovery_file_hits_title": {
+        "message": "Bijlagen",
+        "description": "Heading for per-file decrypt status inside an expanded vault recovery scan row"
+    },
+    "vault_recovery_original_json_title": {
+        "message": "Oorspronkelijke JSON van inloggegevens",
+        "description": "Heading for the encrypted credential snapshot shown in an expanded vault recovery scan row"
+    },
+    "vault_recovery_show_original_json": {
+        "message": "Oorspronkelijke JSON tonen",
+        "description": "Toggle that reveals the encrypted credential snapshot under a recovered preview"
+    },
+    "vault_recovery_copy_json": {
+        "message": "JSON kopiëren",
+        "description": "Copies the original encrypted credential JSON from an expanded vault recovery scan row"
+    },
+    "vault_recovery_select_all": {
+        "message": "Alle herstelbare inloggegevens selecteren",
+        "description": "Checkbox label to select all actionable hits in the vault recovery tool"
+    },
+    "vault_recovery_selected_count": {
+        "message": "$SELECTED$ van $TOTAL$ geselecteerd",
+        "description": "Shows how many repairable credentials are currently selected in the vault recovery tool"
+    },
+    "vault_recovery_status_ok": {
+        "message": "OK",
+        "description": "Vault recovery credential status: already encrypted with the preferred key"
+    },
+    "vault_recovery_status_needs_rewrap": {
+        "message": "Moet opnieuw worden versleuteld",
+        "description": "Vault recovery credential status: decrypts with a non-preferred candidate key"
+    },
+    "vault_recovery_status_shared_key_mismatch": {
+        "message": "Gedeelde sleutel komt niet overeen",
+        "description": "Vault recovery credential status: shared_key is set but the payload decrypts with a vault key instead"
+    },
+    "vault_recovery_status_partially_broken": {
+        "message": "Gedeeltelijk beschadigd",
+        "description": "Vault recovery credential status: some fields decrypt with a candidate, others decrypt with none"
+    },
+    "vault_recovery_status_broken": {
+        "message": "Beschadigd",
+        "description": "Vault recovery credential status: no candidate key decrypts the credential"
+    },
+    "vault_recovery_status_skipped": {
+        "message": "Overgeslagen",
+        "description": "Vault recovery credential status: not evaluated (e.g. deleted or without probeable fields)"
+    },
+    "vault_recovery_kind_owned": {
+        "message": "Eigen",
+        "description": "Vault recovery credential kind: owned by the current user"
+    },
+    "vault_recovery_kind_shared_by_us": {
+        "message": "Door jou gedeeld",
+        "description": "Vault recovery credential kind: shared by the current user with others"
+    },
+    "vault_recovery_kind_shared_with_us": {
+        "message": "Met je gedeeld",
+        "description": "Vault recovery credential kind: shared with the current user by someone else"
+    },
+    "vault_recovery_strategy_rewrap_owned": {
+        "message": "Opnieuw versleutelen met het voorkeurswachtwoord",
+        "description": "Vault recovery repair strategy: rewrap_owned"
+    },
+    "vault_recovery_strategy_rewrap_shared_by_us_wrapper": {
+        "message": "De gedeelde sleutel opnieuw versleutelen met het voorkeurswachtwoord",
+        "description": "Vault recovery repair strategy: rewrap_shared_by_us_wrapper"
+    },
+    "vault_recovery_strategy_fix_shared_key_mismatch": {
+        "message": "Het versleutelingsmodel met gedeelde sleutel herstellen",
+        "description": "Vault recovery repair strategy: fix_shared_key_mismatch"
+    },
+    "vault_recovery_strategy_clear_undecryptable_shared_key": {
+        "message": "De onleesbare gedeelde sleutel verwijderen en opnieuw versleutelen met het voorkeurswachtwoord",
+        "description": "Vault recovery repair strategy: clear_undecryptable_shared_key"
+    },
+    "vault_recovery_strategy_rewrap_acl_shared_with_us": {
+        "message": "Je toegangssleutel opnieuw versleutelen met het voorkeurswachtwoord",
+        "description": "Vault recovery repair strategy: rewrap_acl_shared_with_us"
+    },
+    "vault_recovery_write_warning": {
+        "message": "Bij herstellen worden de opnieuw versleutelde inloggegevens naar je Passman-server geschreven. Dit kan niet ongedaan worden gemaakt.",
+        "description": "Pinned safety warning shown before repairing in the vault recovery tool"
+    },
+    "vault_recovery_dry_run_label": {
+        "message": "Proefrun (alleen voorbeeld, er wordt niets geüpload)",
+        "description": "Checkbox label to run the vault recovery repair without uploading changes"
+    },
+    "vault_recovery_dry_run_hint": {
+        "message": "Gebruik dit om te controleren of alle geselecteerde wachtwoorden goed ontsleutelen voordat er wijzigingen naar de server worden geschreven.",
+        "description": "Hint below the vault recovery dry run checkbox"
+    },
+    "vault_recovery_repair_button": {
+        "message": "Selectie herstellen",
+        "description": "Button to start repairing the selected credentials in the vault recovery tool"
+    },
+    "vault_recovery_repair_confirm": {
+        "message": "Hiermee worden de geselecteerde inloggegevens opnieuw versleuteld en naar je Passman-server geüpload. Doorgaan?",
+        "description": "Confirmation dialog before a non-dry-run vault recovery repair"
+    },
+    "vault_recovery_repair_failed": {
+        "message": "Herstellen van de kluis mislukt. Probeer het opnieuw.",
+        "description": "Error toast when the vault recovery repair request fails"
+    },
+    "vault_recovery_repair_succeeded": {
+        "message": "Alle geselecteerde inloggegevens zijn hersteld.",
+        "description": "Success toast after a vault recovery repair with no failures"
+    },
+    "vault_recovery_repair_partial": {
+        "message": "Sommige inloggegevens konden niet worden hersteld. Zie de details hieronder.",
+        "description": "Warning toast after a vault recovery repair with partial success"
+    },
+    "vault_recovery_repair_item_success": {
+        "message": "Hersteld",
+        "description": "Per-credential success note in the vault recovery repair results"
+    },
+    "vault_recovery_repair_item_failed": {
+        "message": "Herstel mislukt: $ERROR$",
+        "description": "Per-credential error note in the vault recovery repair results"
+    },
+    "vault_recovery_done_section": {
+        "message": "Samenvatting van herstel",
+        "description": "Section title for the vault recovery repair summary"
+    },
+    "vault_recovery_repair_summary": {
+        "message": "$SUCCEEDED$ hersteld, $FAILED$ mislukt.",
+        "description": "Summary counts after a vault recovery repair"
+    },
+    "vault_recovery_preferred_password_updated": {
+        "message": "Het wachtwoord van je standaardkluis is bijgewerkt naar het voorkeurswachtwoord.",
+        "description": "Shown after the stored default vault password was migrated to the preferred candidate"
+    },
+    "vault_recovery_back_home": {
+        "message": "Terug naar overzicht",
+        "description": "Link back to the credential list from the vault recovery tool"
+    },
+    "vault_recovery_open_tool": {
+        "message": "Kluisherstel openen",
+        "description": "Button on the credential list to open the vault recovery tool after a decrypt failure"
+    },
+    "vault_recovery_entry_hint": {
+        "message": "Als een wijziging van het kluiswachtwoord is onderbroken of sommige gedeelde inloggegevens de verkeerde sleutel gebruiken, kan het hulpmiddel voor kluisherstel de betreffende inloggegevens diagnosticeren en herstellen.",
+        "description": "Explanation shown next to the vault recovery entry point on the credential list decrypt-failure error"
+    },
+    "vault_recovery_skipped_encryption_hint": {
+        "message": "$COUNT$ inloggegevens met ontsleutelfouten zijn gevonden en uit deze lijst weggelaten. Kluisherstel kan de kluis diagnosticeren.",
+        "description": "Notice on the credential list when some credentials were skipped after an encryption error"
+    },
+    "vault_recovery_destination_section": {
+        "message": "Bestemming",
+        "description": "Section title for choosing where recovered credentials are written to in the vault recovery tool"
+    },
+    "vault_recovery_destination_new_vault_label": {
+        "message": "Een nieuwe kluis maken (aanbevolen)",
+        "description": "Radio option label: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_new_vault_hint": {
+        "message": "Kopieert de herstelbare en gezonde inloggegevens als nieuwe, eigen inloggegevens naar een gloednieuwe kluis. De oorspronkelijke kluis blijft ongewijzigd.",
+        "description": "Radio option hint: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_json_label": {
+        "message": "Passman-JSON-export downloaden",
+        "description": "Radio option label: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_json_hint": {
+        "message": "Maakt een klassieke Passman-JSON-export van de herstelbare en gezonde inloggegevens om te downloaden. Er wordt niets geüpload en de oorspronkelijke kluis blijft ongewijzigd.",
+        "description": "Radio option hint: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_in_place_label": {
+        "message": "Ter plekke herstellen",
+        "description": "Radio option label: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_destination_in_place_hint": {
+        "message": "Versleutelt de geselecteerde inloggegevens opnieuw en overschrijft ze direct in de oorspronkelijke kluis. Dit wijzigt je bestaande gegevens en kan niet ongedaan worden gemaakt.",
+        "description": "Radio option hint: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_in_place_nothing_to_repair": {
+        "message": "Geen van de gescande inloggegevens kan ter plekke worden hersteld. Kies een andere bestemming om ze te kopiëren of te exporteren, of scan opnieuw met andere wachtwoorden.",
+        "description": "Shown when in-place repair is selected but the scan found no repairable credentials, while the destination radios stay available"
+    },
+    "vault_recovery_new_vault_name_label": {
+        "message": "Naam van nieuwe kluis",
+        "description": "Label for the name field of the vault created by the new-vault recovery destination"
+    },
+    "vault_recovery_new_vault_name_required": {
+        "message": "Voer een naam in voor de nieuwe kluis.",
+        "description": "Validation error when the new vault name is empty"
+    },
+    "vault_recovery_include_healthy_label": {
+        "message": "Ook gezonde inloggegevens meenemen",
+        "description": "Checkbox label to also copy/export credentials that are already fine, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_include_healthy_hint": {
+        "message": "Als dit is ingeschakeld, worden ook inloggegevens gekopieerd die al goed ontsleutelen, zodat het resultaat een volledige, bruikbare vervanging is en niet alleen het beschadigde deel.",
+        "description": "Hint below the include-healthy-credentials checkbox"
+    },
+    "vault_recovery_write_warning_new_vault": {
+        "message": "Hiermee wordt een nieuwe kluis op je Passman-server gemaakt en worden de gekopieerde inloggegevens ernaar geüpload. Dit kan niet ongedaan worden gemaakt.",
+        "description": "Pinned safety warning shown before creating a new vault in the vault recovery tool"
+    },
+    "vault_recovery_write_warning_json": {
+        "message": "Hiermee wordt alleen een bestand gemaakt om in je browser te downloaden. Er wordt niets geüpload en de oorspronkelijke kluis wordt niet gewijzigd.",
+        "description": "Pinned safety warning shown before downloading a Passman JSON export in the vault recovery tool"
+    },
+    "vault_recovery_create_vault_button": {
+        "message": "Nieuwe kluis maken",
+        "description": "Button to create a new vault and copy the selected credentials into it"
+    },
+    "vault_recovery_download_json_button": {
+        "message": "JSON-export downloaden",
+        "description": "Button to build and download a Passman JSON export of the selected credentials"
+    },
+    "vault_recovery_repair_confirm_new_vault": {
+        "message": "Hiermee wordt een nieuwe kluis met de naam \"$NAME$\" op je Passman-server gemaakt en worden de gekopieerde inloggegevens ernaar geüpload. Doorgaan?",
+        "description": "Confirmation dialog before a non-dry-run new-vault copy"
+    },
+    "vault_recovery_created_vault_success": {
+        "message": "Nieuwe kluis \"$NAME$\" gemaakt. Je kunt deze in de instellingen van de extensie als standaardkluis selecteren.",
+        "description": "Shown after a successful new-vault copy in the vault recovery tool"
+    },
+    "vault_recovery_json_downloaded_hint": {
+        "message": "De Passman-JSON-export is gedownload.",
+        "description": "Shown after a successful Passman JSON export download in the vault recovery tool"
+    },
+    "vault_recovery_shared_with_us_hint": {
+        "message": "Als je dit selecteert, wordt het als nieuwe, eigen inloggegevens naar de bestemming gekopieerd. Het oorspronkelijke gedeelde item blijft ongewijzigd.",
+        "description": "Hint next to a shared-with-us credential explaining that selecting it copies it as owned, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_file_status_ok": {
+        "message": "OK",
+        "description": "Vault recovery file blob status: already on the preferred key"
+    },
+    "vault_recovery_file_status_needs_rewrap": {
+        "message": "Moet opnieuw worden versleuteld",
+        "description": "Vault recovery file blob status: decrypts with a non-preferred key"
+    },
+    "vault_recovery_file_status_broken": {
+        "message": "Beschadigd",
+        "description": "Vault recovery file blob status: no candidate key decrypts this file"
+    },
+    "vault_recovery_skip_deleted": {
+        "message": "Verwijderde inloggegevens overslaan",
+        "description": "Checkbox label to skip deleted credentials during the vault recovery scan"
+    },
+    "vault_recovery_config_changed_hint": {
+        "message": "De kluiswachtwoorden of opties zijn gewijzigd sinds deze scan. Druk opnieuw op 'Kluis scannen' voordat je iets herstelt of kopieert.",
+        "description": "Shown when the scanned report no longer matches the current password/skip-deleted configuration, in the vault recovery tool"
+    },
+    "vault_recovery_apply_disabled_hint": {
+        "message": "Scan de kluis met de huidige wachtwoorden voordat je iets herstelt of kopieert.",
+        "description": "Shown under the destination controls while no dry run matching the current configuration exists yet"
+    },
+    "vault_recovery_dry_run_item_failed": {
+        "message": "Controle in proefrun mislukt: $ERROR$",
+        "description": "Per-credential error note from the dry-run preview in the vault recovery tool"
+    },
+    "vault_recovery_scan_results_collapsed_hint": {
+        "message": "Scanresultaten zijn verborgen om ruimte te besparen. Scan de kluis opnieuw om ze te zien, of toon ze handmatig.",
+        "description": "Shown instead of the scan results card after a repair/copy was applied, in the vault recovery tool"
+    },
+    "vault_recovery_show_scan_results": {
+        "message": "Scanresultaten tonen",
+        "description": "Button to manually re-expand the collapsed scan results card in the vault recovery tool"
+    },
+    "vault_recovery_hide_scan_results": {
+        "message": "Verbergen",
+        "description": "Button to manually collapse the scan results card in the vault recovery tool"
+    },
+    "vault_recovery_working_on_vault": {
+        "message": "Bezig met kluis: $NAME$",
+        "description": "Shown at the top of the vault recovery tool to indicate which vault is being scanned/repaired"
+    },
+    "vault_recovery_progress_working": {
+        "message": "Bezig…",
+        "description": "Fallback progress label in the vault recovery tool while a scan/repair step has not reported a stage yet"
+    },
+    "vault_recovery_stage_loading": {
+        "message": "Kluis laden van de server",
+        "description": "Vault recovery progress stage: fetching the full vault, before any decrypt/probe step starts"
+    },
+    "vault_recovery_stage_credentials": {
+        "message": "Inloggegevens scannen",
+        "description": "Vault recovery progress stage: scanning credential ciphertext"
+    },
+    "vault_recovery_stage_files": {
+        "message": "Bestanden controleren",
+        "description": "Vault recovery progress stage: probing file blobs"
+    },
+    "vault_recovery_stage_repair": {
+        "message": "Herstellen",
+        "description": "Vault recovery progress stage: applying in-place repairs"
+    },
+    "vault_recovery_stage_materialize": {
+        "message": "Inloggegevens voorbereiden",
+        "description": "Vault recovery progress stage: decrypting credentials/files for a copy destination"
+    },
+    "vault_recovery_stage_write": {
+        "message": "Schrijven",
+        "description": "Vault recovery progress stage: creating the new vault / uploading copied credentials"
     },
     "extName": {
         "message": "Passman",
