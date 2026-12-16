@@ -1365,9 +1365,9 @@
     "message": "Could not import previous settings.",
     "description": "Fallback error when legacy settings import fails for another reason"
   },
-  "migrate_legacy_success": {
-    "message": "Imported $COUNT$ server connection(s) from the previous installation.",
-    "description": "Success toast after importing legacy settings",
+  "migrate_legacy_success_count": {
+    "message": "Server connections imported from the previous installation: $COUNT$",
+    "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections",
     "placeholders": {
       "count": {
         "content": "$1",
