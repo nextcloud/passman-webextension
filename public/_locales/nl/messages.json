@@ -268,7 +268,7 @@
         "description": "Disable password picker"
     },
     "show_adv": {
-        "message": "Geavanceerde opties tonen",
+        "message": "Geavanceerde opties weergeven",
         "description": "Disable password picker"
     },
     "enable_debug": {
@@ -1508,7 +1508,7 @@
         "description": "Extended settings section title for doorhanger appearance"
     },
     "doorhanger_settings_description": {
-        "message": "Kies hoe de vraag om op te slaan of bij te werken na het inloggen op websites wordt getoond.",
+        "message": "Kies hoe de vraag om op te slaan of bij te werken na het inloggen op websites wordt weergegeven.",
         "description": "Description under the doorhanger settings section"
     },
     "doorhanger_layout": {
@@ -1668,7 +1668,7 @@
         "description": "Heading for the encrypted credential snapshot shown in an expanded vault recovery scan row"
     },
     "vault_recovery_show_original_json": {
-        "message": "Oorspronkelijke JSON tonen",
+        "message": "Oorspronkelijke JSON weergeven",
         "description": "Toggle that reveals the encrypted credential snapshot under a recovered preview"
     },
     "vault_recovery_copy_json": {
@@ -1916,11 +1916,11 @@
         "description": "Per-credential error note from the dry-run preview in the vault recovery tool"
     },
     "vault_recovery_scan_results_collapsed_hint": {
-        "message": "Scanresultaten zijn verborgen om ruimte te besparen. Scan de kluis opnieuw om ze te zien, of toon ze handmatig.",
+        "message": "Scanresultaten zijn verborgen om ruimte te besparen. Scan de kluis opnieuw om ze te zien, of geef ze handmatig weer.",
         "description": "Shown instead of the scan results card after a repair/copy was applied, in the vault recovery tool"
     },
     "vault_recovery_show_scan_results": {
-        "message": "Scanresultaten tonen",
+        "message": "Scanresultaten weergeven",
         "description": "Button to manually re-expand the collapsed scan results card in the vault recovery tool"
     },
     "vault_recovery_hide_scan_results": {
