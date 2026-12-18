@@ -628,7 +628,7 @@
         "description": "Search"
     },
     "reset_settings": {
-        "message": "Instellingen herstellen",
+        "message": "Instellingen terugzetten",
         "description": "Reset settings button label"
     },
     "iam_sure": {
@@ -852,7 +852,7 @@
         "description": "Intro text for picker page rules tab"
     },
     "page_rules_picker_reset": {
-        "message": "Wijzigingen herstellen",
+        "message": "Wijzigingen terugzetten",
         "description": "Reset button label in picker page rules tab"
     },
     "page_rules_picker_loading": {
