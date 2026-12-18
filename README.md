@@ -138,3 +138,12 @@ bun run zip:firefox # For Firefox
 The built zip files will be in the `.output/` directory. These are ready to be uploaded to the respective web stores or to be installed manually in the browser.
 
 CI builds and tagged releases are handled by GitHub Actions (see `.github/workflows/`). Store submission on tags needs the `ENV_SUBMIT` repository secret (contents of a WXT `.env.submit` file).
+
+### Changing the CI workflow
+
+Every action used in `.github/workflows/` is recorded in `.github/workflows/actions.lock`. After adding or changing a `uses:` line, regenerate the file with the [`gh actions-lock` extension](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies) and commit it with the workflow:
+
+```bash
+gh extension install github/gh-actions-lock  # once
+gh actions-lock
+```

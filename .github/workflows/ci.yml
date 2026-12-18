@@ -28,10 +28,10 @@ jobs:
     runs-on: &runner ubuntu-latest-low
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version: latest
 
@@ -63,7 +63,7 @@ jobs:
         run: bun run zip:firefox
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: extension-builds
           path: |
@@ -82,7 +82,7 @@ jobs:
       contents: write
     steps:
       - name: Download build artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: extension-builds
           path: .output
@@ -98,7 +98,7 @@ jobs:
             ".output/passman-webextension_sources-mv3-prod_${TAG}.zip"
 
       - name: Create release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.6
         with:
           name: Release ${{ github.ref_name }}
           body: Release ${{ github.ref_name }} of the Passman Webextension
@@ -123,10 +123,10 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version: latest
 
@@ -135,7 +135,7 @@ jobs:
 
       - name: Download build artifacts
         if: startsWith(github.ref, 'refs/tags/')
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: extension-builds
           path: .output
