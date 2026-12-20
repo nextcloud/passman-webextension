@@ -866,8 +866,12 @@
     "description": "Page rules"
   },
   "page_rules_description": {
-    "message": "Setup page specific rules to customize the global extension behavior. This is currently build only for domains, not for specific paths. (may coming in future)",
-    "description": "Page rules card description"
+    "message": "Set up rules that override the global extension behavior for a specific page. A rule applies only to the exact host name (and port) it was saved for: a rule for www.example.com does not apply to login.example.com or example.com. Paths are not distinguished.",
+    "description": "Page rules card description. Keep the example host names as they are."
+  },
+  "page_rules_ignore_subdomain_description": {
+    "message": "Also shows credentials saved for other subdomains of the same domain on this page. Has no effect on the other subdomains: set the rule there as well to use it on them.",
+    "description": "Hint below the ignore subdomain override of a page rule"
   },
   "page_rules_existing_rules": {
     "message": "Saved page rules",
