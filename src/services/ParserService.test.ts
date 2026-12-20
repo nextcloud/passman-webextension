@@ -88,6 +88,24 @@ describe("ParserService.processURL", () => {
             expect(process("http://192.168.1.10:8080/admin", { ignoreSubdomain: true, ignorePath: true })).toBe("http://192.168.1.10:8080");
         });
 
+        test("keeps an IPv4 address in another notation as normalized host", () => {
+            expect(process("http://0x7f.1/", { ignoreSubdomain: true, ignorePath: true })).toBe("http://127.0.0.1");
+        });
+
+        test("keeps an IPv6 address as host", () => {
+            expect(process("http://[2001:db8::1]:8080/admin", { ignoreSubdomain: true, ignorePath: true })).toBe("http://[2001:db8::1]:8080");
+        });
+
+        // previously every hostname with 4 labels was taken for an IPv4 address, so its subdomain was never ignored
+        test.each([
+            ["https://www.amazon.co.uk/x", "https://amazon.co.uk"],
+            ["https://www.alice.github.io/x", "https://alice.github.io"],
+            ["https://www.shop.example.com/x", "https://example.com"],
+            ["https://1.2.example.com/x", "https://example.com"],
+        ])("ignoreSubdomain strips the subdomain of a hostname with 4 labels (%p)", (input, expected) => {
+            expect(process(input, { ignoreSubdomain: true, ignorePath: true })).toBe(expected);
+        });
+
         test("lowercases the hostname", () => {
             expect(process("https://Login.Example.COM/", { ignorePath: true })).toBe("https://login.example.com");
         });

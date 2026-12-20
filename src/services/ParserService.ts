@@ -18,20 +18,8 @@ export class ParserService {
             return inputUrl;
         }
 
-        const splitURL = hostname.split(".");
-        let isIP = false;
-        if (splitURL.length === 4) {
-            isIP = true;
-            for (const splitter of splitURL) {
-                if (Number.isNaN(splitter) || parseInt(splitter) < 0 || parseInt(splitter) > 255) {
-                    isIP = false;
-                    break;
-                }
-            }
-        }
-
         let baseHost = null;
-        if (isIP) {
+        if (ParserService.isIpAddress(hostname)) {
             baseHost = hostname;
         } else {
             const tld = ParserService.parseHost(hostname);
@@ -66,6 +54,18 @@ export class ParserService {
             returnURL = returnURL.slice(0, -1);
         }
         return returnURL;
+    }
+
+    /**
+     * Whether the hostname of a parsed URL is an IP address, which has no subdomain to ignore.
+     * The URL parser already normalizes IPv4 hosts (like 0x7f.1 or 3232235786) to 4 decimal parts and wraps IPv6 hosts in brackets.
+     */
+    private static isIpAddress = (hostname: string): boolean => {
+        if (hostname.startsWith("[") && hostname.endsWith("]")) {
+            return true;
+        }
+        const parts = hostname.split(".");
+        return parts.length === 4 && parts.every((part) => /^\d{1,3}$/.test(part) && Number(part) <= 255);
     }
 
     public static parseUrl = (url: string | URL) => {
