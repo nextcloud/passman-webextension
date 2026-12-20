@@ -333,7 +333,7 @@
                 settings
             );
             NotyService.notySuccess(
-                i18n.getMessage("migrate_legacy_success", [String(result.connectionCount)])
+                i18n.getMessage("migrate_legacy_success_count", [String(result.connectionCount)])
             );
             extensionUnlockStateStore.set(ExtensionUnlockState.UNLOCKED);
             ExtensionUnlockService.setSetupDone().then(() => {
