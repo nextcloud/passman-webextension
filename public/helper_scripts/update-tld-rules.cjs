@@ -4,6 +4,19 @@
 
 const fs = require('fs');
 const path = require('path');
+const { domainToASCII } = require('url');
+
+// browsers report internationalized hostnames in their punycode form (like URL.hostname does),
+// so a rule like "ålesund.no" must be stored as "xn--lesund-hua.no" to ever match
+const toAsciiRule = (rule) => {
+    const prefix = rule.match(/^(!|\*\.)?/)[0];
+    const asciiName = domainToASCII(rule.slice(prefix.length));
+    if (asciiName === '') {
+        console.warn(`keeping invalid public suffix rule as it is: ${rule}`);
+        return rule;
+    }
+    return prefix + asciiName;
+}
 
 const parseDatContent = async (datContentString) => {
 
@@ -31,7 +44,7 @@ const parseDatContent = async (datContentString) => {
         }
 
         try {
-            ret[flag].push(line.trim());
+            ret[flag].push(toAsciiRule(line.trim()));
 
         } catch (e) {
             console.error(line.trim());

@@ -106,6 +106,15 @@ describe("ParserService.processURL", () => {
             expect(process(input, { ignoreSubdomain: true, ignorePath: true })).toBe(expected);
         });
 
+        // the URL parser converts internationalized hostnames to punycode, previously no IDN rule matched them,
+        // so the IDN public suffix was taken as the registrable domain ("https://xn--lesund-hua.no")
+        test("ignoreSubdomain strips the subdomain of an internationalized hostname below an IDN public suffix", () => {
+            const options = { ignoreSubdomain: true, ignorePath: true };
+
+            expect(process("https://www.example.ålesund.no/x", options)).toBe("https://example.xn--lesund-hua.no");
+            expect(process("https://www.beispiel.公司.cn/x", options)).toBe("https://beispiel.xn--55qx5d.cn");
+        });
+
         test("lowercases the hostname", () => {
             expect(process("https://Login.Example.COM/", { ignorePath: true })).toBe("https://login.example.com");
         });
@@ -148,5 +157,10 @@ describe("ParserService.nameIsInTlds", () => {
         expect(ParserService.nameIsInTlds("github.io")).toBe(true);
         expect(ParserService.nameIsInTlds("github.io", false)).toBe(false);
         expect(ParserService.nameIsInTlds("example.com")).toBe(false);
+    });
+
+    test("knows internationalized rules in their punycode form, like the URL parser reports hostnames", () => {
+        expect(ParserService.nameIsInTlds("xn--lesund-hua.no")).toBe(true);
+        expect(ParserService.nameIsInTlds("xn--55qx5d.cn", false)).toBe(true);
     });
 });
