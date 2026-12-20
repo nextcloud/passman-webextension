@@ -2040,7 +2040,7 @@
     }
   },
   "vault_recovery_malformed_list_hint": {
-    "message": "$COUNT$ credentials with invalid field values have been detected. Such values can break the search and URL matching. Vault recovery can repair them.",
+    "message": "Detected credentials with invalid field values: $COUNT$. Such values can break the search and URL matching. Vault recovery can repair them.",
     "description": "Notice on the credential list when credentials with malformed (non-text) field values, like \"false\" instead of a username, have been detected.",
     "placeholders": {
       "count": {
