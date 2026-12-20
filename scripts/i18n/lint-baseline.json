@@ -239,11 +239,6 @@
             "key": "vault_recovery_broken_hint"
         },
         {
-            "rule": "unknown-key",
-            "file": "src/spa_components/Settings/NextcloudServerSettings.svelte",
-            "key": "server_connection_add_failed"
-        },
-        {
             "rule": "unused-key",
             "file": "public/_locales/en/messages.json",
             "key": "account_added",
