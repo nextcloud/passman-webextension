@@ -63,6 +63,16 @@ describe("ParserService.processURL", () => {
             expect(process(url, { ignoreSubdomain: true, ignorePath: true })).toBe("https://example.com:8443");
         });
 
+        // previously cut down to the bare public suffix ("https://co.uk", "https://github.io"),
+        // so all sites below it matched each other's credentials
+        test("ignoreSubdomain strips the subdomain, but not the site's own label below a multi-label public suffix", () => {
+            const options = { ignoreSubdomain: true, ignorePath: true };
+
+            expect(process("https://shop.www.amazon.co.uk/x", options)).toBe("https://amazon.co.uk");
+            expect(process("https://login.www.evil.co.uk/x", options)).toBe("https://evil.co.uk");
+            expect(process("https://docs.www.alice.github.io/x", options)).toBe("https://alice.github.io");
+        });
+
         // not done by processURL itself: the URL parser already normalizes the default port of the scheme to "no port"
         test("treats the explicit default port of the scheme like no port, even without ignorePort", () => {
             expect(process("https://example.com:443/")).toBe("https://example.com");
@@ -81,5 +91,44 @@ describe("ParserService.processURL", () => {
         test("lowercases the hostname", () => {
             expect(process("https://Login.Example.COM/", { ignorePath: true })).toBe("https://login.example.com");
         });
+    });
+});
+
+describe("ParserService.parseHost", () => {
+    test.each([
+        // hostname, public suffix (tld), registrable domain, subdomain
+        ["www.example.com", "com", "example.com", "www"],
+        ["shop.www.example.co.uk", "co.uk", "example.co.uk", "shop.www"],
+        ["amazon.co.uk", "co.uk", "amazon.co.uk", ""],
+        // private rule
+        ["alice.github.io", "github.io", "alice.github.io", ""],
+        ["www.alice.github.io", "github.io", "alice.github.io", "www"],
+        // wildcard rule *.kawasaki.jp: every label below kawasaki.jp is a public suffix as well
+        ["www.shop.foo.kawasaki.jp", "foo.kawasaki.jp", "shop.foo.kawasaki.jp", "www"],
+        // exception rule !city.kawasaki.jp overrides the wildcard
+        ["www.city.kawasaki.jp", "kawasaki.jp", "city.kawasaki.jp", "www"],
+        // unknown tld: implicit 1st level public suffix
+        ["www.example.unknowntld", "unknowntld", "example.unknowntld", "www"],
+    ])("splits %p by the public suffix list", (hostname, tld, domain, sub) => {
+        expect(ParserService.parseHost(hostname)).toEqual({ tld, domain, sub });
+    });
+
+    test.each([
+        ["co.uk"],
+        ["github.io"],
+        ["foo.kawasaki.jp"],
+        ["localhost"],
+    ])("returns a hostname that is a public suffix itself as domain, without tld (%p)", (hostname) => {
+        expect(ParserService.parseHost(hostname)).toEqual({ tld: null, domain: hostname });
+    });
+});
+
+describe("ParserService.nameIsInTlds", () => {
+    test("distinguishes icann and private rules", () => {
+        expect(ParserService.nameIsInTlds("co.uk")).toBe(true);
+        expect(ParserService.nameIsInTlds("co.uk", false)).toBe(true);
+        expect(ParserService.nameIsInTlds("github.io")).toBe(true);
+        expect(ParserService.nameIsInTlds("github.io", false)).toBe(false);
+        expect(ParserService.nameIsInTlds("example.com")).toBe(false);
     });
 });

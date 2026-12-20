@@ -89,6 +89,15 @@ describe("CustomCredentialFilterService", () => {
             expect(filter(credential("other-host", "https://example.org"))).toBe(false);
         });
 
+        test("does not match unrelated sites below the same multi-label public suffix with ignoreSubdomain", async () => {
+            mergedPageRules = { ignoreSubdomain: true };
+            const filter = await CustomCredentialFilterService.getCredentialsByUrlFilterCallback("https://evil.co.uk/login");
+
+            expect(filter(credential("same-site", "https://evil.co.uk"))).toBe(true);
+            expect(filter(credential("other-site", "https://amazon.co.uk"))).toBe(false);
+            expect(filter(credential("other-pages-site", "https://alice.github.io"))).toBe(false);
+        });
+
         test.each([
             ["an empty tab url", ""],
             ["an unparseable tab url", "not a url"],
