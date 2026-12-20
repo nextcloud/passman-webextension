@@ -24,7 +24,11 @@ export interface PageRuleOverrideFieldDefinition {
 
 export const PAGE_RULE_OVERRIDE_FIELDS: PageRuleOverrideFieldDefinition[] = [
     { key: 'ignoreProtocol', labelKey: 'ignore_protocol' },
-    { key: 'ignoreSubdomain', labelKey: 'ignore_subdomain' },
+    {
+        key: 'ignoreSubdomain',
+        labelKey: 'ignore_subdomain',
+        descriptionKey: 'page_rules_ignore_subdomain_description'
+    },
     { key: 'ignorePath', labelKey: 'ignore_path' },
     { key: 'ignorePort', labelKey: 'ignore_port' },
     { key: 'autofillEnabled', labelKey: 'enable_autofill' },

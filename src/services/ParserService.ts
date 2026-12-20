@@ -18,20 +18,8 @@ export class ParserService {
             return inputUrl;
         }
 
-        const splitURL = hostname.split(".");
-        let isIP = false;
-        if (splitURL.length === 4) {
-            isIP = true;
-            for (const splitter of splitURL) {
-                if (Number.isNaN(splitter) || parseInt(splitter) < 0 || parseInt(splitter) > 255) {
-                    isIP = false;
-                    break;
-                }
-            }
-        }
-
         let baseHost = null;
-        if (isIP) {
+        if (ParserService.isIpAddress(hostname)) {
             baseHost = hostname;
         } else {
             const tld = ParserService.parseHost(hostname);
@@ -68,6 +56,18 @@ export class ParserService {
         return returnURL;
     }
 
+    /**
+     * Whether the hostname of a parsed URL is an IP address, which has no subdomain to ignore.
+     * The URL parser already normalizes IPv4 hosts (like 0x7f.1 or 3232235786) to 4 decimal parts and wraps IPv6 hosts in brackets.
+     */
+    private static isIpAddress = (hostname: string): boolean => {
+        if (hostname.startsWith("[") && hostname.endsWith("]")) {
+            return true;
+        }
+        const parts = hostname.split(".");
+        return parts.length === 4 && parts.every((part) => /^\d{1,3}$/.test(part) && Number(part) <= 255);
+    }
+
     public static parseUrl = (url: string | URL) => {
         if (typeof url === "string") {
             url = new URL(url);
@@ -82,25 +82,32 @@ export class ParserService {
         };
     };
 
+    /**
+     * Splits the hostname into its public suffix (tld), registrable domain and subdomain (sub),
+     * according to the public suffix list algorithm (https://publicsuffix.org/list/):
+     * the longest matching rule wins, wildcard rules (*.ck) match any single label,
+     * exception rules (!www.ck) take priority, and a hostname without any matching rule has a 1st level public suffix.
+     */
     public static parseHost = (hostname: string) => {
         /** global: tlds */
         if (typeof tlds === "undefined") {
             throw new Error('No TLDs!');
         }
 
-        let parts = hostname.split(".");
-        let stack = "";
-        let tld_level = 1;  // unknown tld is always 1st level
+        const parts = hostname.split(".");
+        let tld_level = 1;  // implicit "*" rule: an unknown tld is always 1st level
 
-        //for (let i = 0; i < parts.length; i++) {
-        for (let i = parts.length - 1; i >= 0; i--) {
-            const part = parts[i];
-            stack = stack ? stack + "." + part : part;
-            if (!ParserService.nameIsInTlds(stack)) {
+        for (let level = 1; level <= parts.length; level++) {
+            const candidate = parts.slice(-level).join(".");
+            if (ParserService.nameIsInTlds("!" + candidate)) {
+                // the public suffix of an exception rule is the rule without its leftmost label
+                tld_level = level - 1;
                 break;
             }
-            //tld_level = i + 1;
-            tld_level = parts.length - i;
+            const matchesWildcard = level > 1 && ParserService.nameIsInTlds("*." + parts.slice(-(level - 1)).join("."));
+            if (matchesWildcard || ParserService.nameIsInTlds(candidate)) {
+                tld_level = level;
+            }
         }
 
         if (parts.length <= tld_level) {
@@ -117,10 +124,16 @@ export class ParserService {
         }
     }
 
+    // lazily built, since the url matching looks up several rules per hostname label of every credential url
+    private static icannRules?: Set<string>;
+    private static privateRules?: Set<string>;
+
     public static nameIsInTlds = (name: string, allowPrivate = true): boolean => {
+        ParserService.icannRules ??= new Set(tlds.icann);
+        ParserService.privateRules ??= new Set(tlds.private);
         if (allowPrivate) {
-            return tlds.icann.includes(name) || tlds.private.includes(name);
+            return ParserService.icannRules.has(name) || ParserService.privateRules.has(name);
         }
-        return tlds.icann.includes(name);
+        return ParserService.icannRules.has(name);
     }
 }

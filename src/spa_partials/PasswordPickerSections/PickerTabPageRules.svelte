@@ -188,6 +188,11 @@
                                 <option value="true">{i18n.getMessage('page_rules_force_enable')}</option>
                                 <option value="false">{i18n.getMessage('page_rules_force_disable')}</option>
                             </select>
+                            {#if field.descriptionKey}
+                                <p class="text-[11px] text-gray-500 dark:text-gray-400">
+                                    {i18n.getMessage(field.descriptionKey)}
+                                </p>
+                            {/if}
                         </div>
                     {/each}
                 </div>
