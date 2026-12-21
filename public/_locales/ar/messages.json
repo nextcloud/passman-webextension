@@ -1,6 +1,6 @@
 {
     "extDescription": {
-        "message": "Passman - The password manager for Nextcloud",
+        "message": "Passman - مدير كلمات المرور لـ Nextcloud",
         "description": "Extension description"
     },
     "search_for": {
@@ -196,7 +196,7 @@
         "description": "Credentials menu item label"
     },
     "compromised_notice": {
-        "message": "This password is compromised. You can only remove this warning by changing the password.",
+        "message": "كلمة المرور هذه مُخترَقة. لا يمكنك إزالة هذا التحذير إلا بتغيير كلمة المرور.",
         "description": "Credential compromised notice"
     },
     "mark_compromised": {
@@ -232,11 +232,11 @@
         "description": "Checkbox label for ignoring the url path when matching credentials to websites"
     },
     "ignore_page": {
-        "message": "Ignore this page when suggesting credentials",
+        "message": "تجاهل هذه الصفحة عند اقتراح بيانات الاعتماد",
         "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
-        "message": "Enable form auto fill (for a single matching credential)",
+        "message": "تفعيل الملء التلقائي للنموذج (لبيانات اعتماد مطابقة واحدة)",
         "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
     },
     "enable_autosubmit": {
@@ -256,7 +256,7 @@
         "description": "Disable auto fill of forms"
     },
     "enable_password_picker": {
-        "message": "Enable password picker overlay for selecting passwords / filling forms",
+        "message": "تفعيل نافذة منتقي كلمات المرور لاختيار كلمات المرور / ملء النماذج",
         "description": "Setting label for whether to enable the password picker in-page-overlay for selecting passwords / filling forms"
     },
     "password_picker_gotolist": {
@@ -292,11 +292,11 @@
         "description": "updated, lowercase"
     },
     "credential_update_error": {
-        "message": "An error occurred while updating the credential",
+        "message": "حدث خطأ أثناء تحديث بيانات الاعتماد",
         "description": "An error occurred while updating the credential"
     },
     "credential_create_error": {
-        "message": "An error occurred while creating the credential",
+        "message": "حدث خطأ أثناء إنشاء بيانات الاعتماد",
         "description": "An error occurred while creating the credential"
     },
     "open_options_page": {
@@ -340,7 +340,7 @@
         "description": "Primary CTA on the setup welcome screen"
     },
     "intro_text": {
-        "message": "Your Nextcloud passwords, ready in the browser. A short setup connects this extension to your Passman vault.",
+        "message": "كلمات مرور Nextcloud الخاصة بك جاهزة في المتصفح. إعداد قصير يربط هذه الإضافة بخزينة Passman الخاصة بك.",
         "description": "Supporting sentence under the setup welcome title"
     },
     "cancel": {
@@ -352,8 +352,8 @@
         "description": "Default vault"
     },
     "default_vault_desc": {
-        "message": "حدد الخزينة التي تريد بقائها متزامنة مع متصفح الويب.",
-        "description": "Select the vault that you want to keep in sync with the webbrowser."
+        "message": "Select the vault that you want to keep in sync with the web browser.",
+        "description": "Select the vault that you want to keep in sync with the web browser."
     },
     "enter_master_password": {
         "message": "أدخل كلمة المرور الرئيسية",
@@ -648,7 +648,7 @@
         "description": "Refresh the credential list"
     },
     "donate_button_title": {
-        "message": "التطوير قائم على التبرعات، يرجى دعمنا",
+        "message": "Development depends on donations, please support us",
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
@@ -708,7 +708,7 @@
         "description": "Copy to clipboard"
     },
     "files_upload_box_text": {
-        "message": "$START_HTML_TAG$Click to upload$END_HTML_TAG$ or drag and drop",
+        "message": "$START_HTML_TAG$انقر للرفع$END_HTML_TAG$ أو اسحب وأفلت",
         "description": "Text shown in the drag and drop upload box"
     },
     "files_any_type_info": {
@@ -744,16 +744,16 @@
         "description": "Column header for file size in files table"
     },
     "error_file_upload_popup": {
-        "message": "Unfortunately, file upload is not supported in the popup.",
+        "message": "للأسف، رفع الملفات غير مدعوم في النافذة المنبثقة.",
         "description": "Error message when trying to upload a file in the popup"
     },
     "error_file_upload_popup_2": {
-        "message": "Please use the webextension options page or another client to add files.",
+        "message": "يُرجى استخدام صفحة خيارات الإضافة أو عميل آخر لإضافة الملفات.",
         "description": "Error message when trying to upload a file in the popup"
     },
     "clear_tab_url_filter": {
-        "message": "مسح عامل تصفية عنوان URL للتبويب",
-        "description": "Clear tab url filter button label"
+        "message": "Clear tab URL filter",
+        "description": "Clear tab URL filter button label"
     },
     "no_matching_credentials": {
         "message": "لا توجد بيانات اعتماد مطابقة",
@@ -780,7 +780,7 @@
         "description": "Nextcloud server setup"
     },
     "nextcloud_server_setup_description": {
-        "message": "Setup your Nextcloud server and vault credentials",
+        "message": "أعدّ خادم Nextcloud وبيانات اعتماد الخزينة",
         "description": "Nextcloud server setup card description"
     },
     "setup_server_step_title": {
@@ -788,7 +788,7 @@
         "description": "Hero title on the initial Nextcloud server setup step"
     },
     "setup_server_step_intro": {
-        "message": "Sign in to Nextcloud, then choose the Passman vault this browser should keep in sync.",
+        "message": "سجّل الدخول إلى Nextcloud، ثم اختر خزينة Passman التي يجب أن يُبقيها هذا المتصفح متزامنة.",
         "description": "Supporting sentence on the initial Nextcloud server setup step"
     },
     "page_rules": {
@@ -796,8 +796,12 @@
         "description": "Page rules"
     },
     "page_rules_description": {
-        "message": "Setup page specific rules to customize the global extension behavior. This is currently build only for domains, not for specific paths. (may coming in future)",
-        "description": "Page rules card description"
+        "message": "Set up rules that override the global extension behavior for a specific page. A rule applies only to the exact host name (and port) it was saved for: a rule for www.example.com does not apply to login.example.com or example.com. Paths are not distinguished.",
+        "description": "Page rules card description. Keep the example host names as they are."
+    },
+    "page_rules_ignore_subdomain_description": {
+        "message": "Also shows credentials saved for other subdomains of the same domain on this page. Has no effect on the other subdomains: set the rule there as well to use it on them.",
+        "description": "Hint below the ignore subdomain override of a page rule"
     },
     "page_rules_existing_rules": {
         "message": "قواعد الصفحات المحفوظة",
@@ -848,7 +852,7 @@
         "description": "Label that shows current origin in picker tab"
     },
     "page_rules_picker_intro": {
-        "message": "Adjust how Passman behaves on this page.",
+        "message": "اضبط سلوك Passman في هذه الصفحة.",
         "description": "Intro text for picker page rules tab"
     },
     "page_rules_picker_reset": {
@@ -864,7 +868,7 @@
         "description": "Retry button label for picker page rules tab"
     },
     "page_rules_picker_load_error": {
-        "message": "Unable to load page rules for this site",
+        "message": "تعذّر تحميل قواعد الصفحة لهذا الموقع",
         "description": "Error shown when picker tab cannot fetch page rules"
     },
     "page_rules_picker_save_error": {
@@ -880,7 +884,7 @@
         "description": "Placeholder for the page rules search input"
     },
     "page_rules_no_results": {
-        "message": "No page rules match your search",
+        "message": "لا توجد قواعد صفحات تطابق بحثك",
         "description": "Shown when no rules match the applied filter"
     },
     "page_rules_cancel_edit": {
@@ -936,7 +940,7 @@
         "description": "Extension version"
     },
     "enable_email_as_username_fallback_filling": {
-        "message": "Enable email as username fallback filling (and vice versa)",
+        "message": "تفعيل ملء البريد الإلكتروني بديلًا لاسم المستخدم (والعكس)",
         "description": "Enable email as username fallback filling (and vice versa)"
     },
     "form_detection_settings": {
@@ -944,31 +948,31 @@
         "description": "Form detection settings"
     },
     "enable_user_event_based_form_detection": {
-        "message": "Enable user event based form detection",
+        "message": "تفعيل اكتشاف النماذج بناءً على أحداث المستخدم",
         "description": "Enable user event based form detection"
     },
     "enable_user_event_based_form_detection_description": {
-        "message": "Listen to some special user events with debouncing and throttling logic",
+        "message": "الاستماع إلى بعض أحداث المستخدم الخاصة مع منطق التأخير والتقييد",
         "description": "Description for user event based form detection"
     },
     "enable_form_detection_on_url_popstate_events": {
-        "message": "Enable form detection on URL popstate events",
+        "message": "تفعيل اكتشاف النماذج عند أحداث popstate لعنوان URL",
         "description": "Enable form detection on URL popstate events"
     },
     "enable_form_detection_on_url_popstate_events_description": {
-        "message": "Basically useful for SPAs (but not necessarily)",
+        "message": "مفيد أساسًا لتطبيقات الصفحة الواحدة (SPA) (لكن ليس بالضرورة)",
         "description": "Description for detection on URL popstate events"
     },
     "enable_form_detection_on_url_changes_by_interval": {
-        "message": "Enable form detection on URL changes, checked by interval (of 1s)",
+        "message": "تفعيل اكتشاف النماذج عند تغيّر عنوان URL، مع الفحص على فترات (كل ثانية واحدة)",
         "description": "Enable form detection on URL changes by interval"
     },
     "enable_form_detection_by_mutation_observer": {
-        "message": "Enable MutationObserver to detect dynamically added forms and input fields on DOM changes",
+        "message": "تفعيل MutationObserver لاكتشاف النماذج وحقول الإدخال المضافة ديناميكيًا عند تغيّر DOM",
         "description": "Enable form detection by mutation observer"
     },
     "enable_form_detection_by_mutation_observer_description": {
-        "message": "The most effective, but also most resource intensive way to detect dynamically added forms and input fields on DOM changes",
+        "message": "الطريقة الأكثر فعالية، ولكنها أيضًا الأكثر استهلاكًا للموارد، لاكتشاف النماذج وحقول الإدخال المضافة ديناميكيًا عند تغيّر DOM",
         "description": "Description for detection by mutation observer"
     },
     "page_rules_global_value_enabled": {
@@ -984,11 +988,11 @@
         "description": "Offline cache section heading in extended settings"
     },
     "offline_cache_description": {
-        "message": "Encrypted vault data kept locally for offline use. Cleared cache is refilled automatically when you next load vaults from the server.",
+        "message": "بيانات خزينة مشفّرة محفوظة محليًا للاستخدام دون اتصال. تُعاد تعبئة ذاكرة التخزين المؤقت الممسوحة تلقائيًا عند تحميل الخزائن من الخادم في المرة التالية.",
         "description": "Explains what the offline model-store cache is"
     },
     "offline_cache_size": {
-        "message": "Estimated size: $1 ($2 credentials in $3 vaults)",
+        "message": "الحجم التقديري: $1 ($2 من بيانات الاعتماد في $3 من الخزائن)",
         "description": "Shows approximate IndexedDB offline cache size"
     },
     "offline_cache_size_loading": {
@@ -996,7 +1000,7 @@
         "description": "Shown while estimating IndexedDB size"
     },
     "offline_cache_size_unavailable": {
-        "message": "Could not measure offline cache size",
+        "message": "تعذّر قياس حجم ذاكرة التخزين المؤقت دون اتصال",
         "description": "Error measuring IndexedDB size"
     },
     "clear_offline_cache": {
@@ -1004,7 +1008,7 @@
         "description": "Button to delete the passman-model-store IndexedDB"
     },
     "clear_offline_cache_confirm": {
-        "message": "Delete the local offline vault cache? You will need a network connection to reload vaults.",
+        "message": "هل تريد حذف ذاكرة التخزين المؤقت المحلية للخزينة دون اتصال؟ ستحتاج إلى اتصال بالشبكة لإعادة تحميل الخزائن.",
         "description": "Confirm dialog before clearing offline IndexedDB cache"
     },
     "offline_cache_cleared_successfully": {
@@ -1020,7 +1024,7 @@
         "description": "Label for offline cache backend select (IndexedDB vs in-memory)"
     },
     "offline_cache_storage_backend_description": {
-        "message": "Where encrypted vault cache is kept. IndexedDB persists across restarts; in-memory is cleared when the extension background script restarts.",
+        "message": "مكان حفظ ذاكرة التخزين المؤقت المشفّرة للخزينة. يحتفظ IndexedDB بالبيانات عبر عمليات إعادة التشغيل؛ أما التخزين في الذاكرة فيُمسح عند إعادة تشغيل البرنامج النصي الخلفي للإضافة.",
         "description": "Explains the two offline cache storage backends"
     },
     "offline_cache_storage_backend_indexeddb": {
@@ -1032,27 +1036,27 @@
         "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
     },
     "offline_cache_memory_mode_notice": {
-        "message": "Using in-memory cache. Cached vaults are lost when the extension background script restarts; they reload from the server when needed.",
+        "message": "يتم استخدام ذاكرة تخزين مؤقت في الذاكرة. تُفقد الخزائن المخزنة مؤقتًا عند إعادة تشغيل البرنامج النصي الخلفي للإضافة، وتُعاد تحميلها من الخادم عند الحاجة.",
         "description": "Amber notice when effective offline cache backend is memory"
     },
     "offline_cache_forced_fallback_notice": {
-        "message": "Native IndexedDB is not available in this browser profile (for example Firefox with “Never remember history”). In-memory cache is used instead.",
+        "message": "IndexedDB الأصلي غير متاح في ملف تعريف المتصفح هذا (مثل Firefox مع خيار “عدم تذكّر السجل أبدًا”). يُستخدم بدلًا منه ذاكرة تخزين مؤقت في الذاكرة.",
         "description": "Amber notice when IndexedDB was requested but blocked"
     },
     "offline_cache_size_memory_note": {
-        "message": "Size reflects the current session only.",
+        "message": "يعكس الحجم الجلسة الحالية فقط.",
         "description": "Footnote under cache size when using in-memory backend"
     },
     "offline_cache_indexeddb_unavailable_warning": {
-        "message": "IndexedDB is not available here, so in-memory cache stays active.",
+        "message": "IndexedDB غير متاح هنا، لذا تبقى ذاكرة التخزين المؤقت في الذاكرة نشطة.",
         "description": "Warning toast when user chose IndexedDB but probe forced memory"
     },
     "offline_cache_quota_notice": {
-        "message": "Offline cache storage is full (quota exceeded). Free space or clear the offline cache in Extended settings.",
+        "message": "مساحة ذاكرة التخزين المؤقت دون اتصال ممتلئة (تم تجاوز الحصة). حرّر مساحة أو امسح ذاكرة التخزين المؤقت دون اتصال من الإعدادات الموسّعة.",
         "description": "Pinned toast when IndexedDB quota is exceeded"
     },
     "setup_offline_cache_fallback_notice": {
-        "message": "This browser profile cannot use IndexedDB (for example Firefox with “Never remember history”). Passman will use an in-memory cache that is cleared when the extension background script restarts.",
+        "message": "لا يمكن لملف تعريف المتصفح هذا استخدام IndexedDB (مثل Firefox مع خيار “عدم تذكّر السجل أبدًا”). سيستخدم Passman ذاكرة تخزين مؤقت في الذاكرة تُمسح عند إعادة تشغيل البرنامج النصي الخلفي للإضافة.",
         "description": "Amber banner during setup when native IndexedDB is unavailable"
     },
     "server_connections": {
@@ -1060,7 +1064,7 @@
         "description": "Heading for the Nextcloud connection directory list"
     },
     "server_connections_desc": {
-        "message": "The extension uses one active Nextcloud server at a time. Add a backup instance here so you can switch quickly if the primary server is unavailable.",
+        "message": "تستخدم الإضافة خادم Nextcloud نشطًا واحدًا في كل مرة. أضف نسخة احتياطية هنا لتتمكن من التبديل بسرعة إذا كان الخادم الرئيسي غير متاح.",
         "description": "Description under the connection directory heading"
     },
     "server_connection_active": {
@@ -1084,7 +1088,7 @@
         "description": "Heading for editing the currently active Nextcloud server login"
     },
     "server_connection_remove_confirm": {
-        "message": "Remove this saved server from the extension? Offline cache for it may remain until cleared.",
+        "message": "هل تريد إزالة هذا الخادم المحفوظ من الإضافة؟ قد تبقى ذاكرة التخزين المؤقت دون اتصال الخاصة به حتى يتم مسحها.",
         "description": "Confirm dialog before removing a server connection"
     },
     "server_connection_switched": {
@@ -1104,7 +1108,7 @@
         "description": "Error toast when removing a server connection fails"
     },
     "setup_dev_warning": {
-        "message": "This rewrite is still under active development. Expect rough edges.$BR$Found a bug? Please open an issue on $LINK_START$GitHub$LINK_END$.",
+        "message": "لا تزال إعادة الكتابة هذه قيد التطوير النشط، لذا توقّع بعض المشكلات.$BR$هل وجدت خطأ؟ يُرجى فتح بلاغ على $LINK_START$GitHub$LINK_END$.",
         "description": "Development warning shown on the setup welcome screen"
     },
     "set_extension_unlock_password": {
@@ -1112,7 +1116,7 @@
         "description": "Label for the extension unlock password field during setup"
     },
     "setup_unlock_password_hint": {
-        "message": "This password locks the extension on this device and is used for the local settings encryption. It is not your vault password.",
+        "message": "تقفل كلمة المرور هذه الإضافة على هذا الجهاز وتُستخدم لتشفير الإعدادات المحلية. وهي ليست كلمة مرور خزينتك.",
         "description": "Helper text under the unlock password field on the setup welcome screen"
     },
     "save_password_and_unlock": {
@@ -1140,7 +1144,7 @@
         "description": "Success toast after changing the extension unlock password"
     },
     "unlock_password_change_failed": {
-        "message": "Could not change the unlock password. Check the current password and try again.",
+        "message": "تعذّر تغيير كلمة مرور فتح القفل. تحقق من كلمة المرور الحالية وحاول مرة أخرى.",
         "description": "Error when changing the extension unlock password fails"
     },
     "enable_auto_unlock": {
@@ -1148,19 +1152,19 @@
         "description": "Checkbox label to enable unlocking the extension without entering the password automatically when the browser starts"
     },
     "enable_auto_unlock_description": {
-        "message": "Keeps the extension unlocked across browser restarts without storing your unlock password. Anyone who can run code in this extension, or read this browser profile from disk, can then access your vault data without the password. It is like an OS “stay signed in” option.",
+        "message": "يُبقي الإضافة مفتوحة القفل عبر عمليات إعادة تشغيل المتصفح دون تخزين كلمة مرور فتح القفل. وبذلك يمكن لأي شخص قادر على تشغيل تعليمات برمجية في هذه الإضافة، أو قراءة ملف تعريف هذا المتصفح من القرص، الوصول إلى بيانات خزينتك دون كلمة المرور. يشبه ذلك خيار “البقاء مسجّل الدخول” في نظام التشغيل.",
         "description": "Trade-off hint under the auto-unlock checkbox"
     },
     "enable_auto_unlock_lock_note": {
-        "message": "Locking the extension turns auto-unlock off. Re-enable it here afterwards.",
+        "message": "يؤدي قفل الإضافة إلى إيقاف فتح القفل التلقائي. أعد تفعيله هنا بعد ذلك.",
         "description": "Note that an explicit lock permanently disables auto-unlock until the user re-enables it"
     },
     "enable_auto_unlock_local_fallback_notice": {
-        "message": "IndexedDB is not usable in this browser profile, so the auto-unlock key is stored in extension local storage. That is weaker: anyone who can read the extension storage can unlock without your password.",
+        "message": "لا يمكن استخدام IndexedDB في ملف تعريف المتصفح هذا، لذا يُخزَّن مفتاح فتح القفل التلقائي في التخزين المحلي للإضافة. وهذا أقل أمانًا: إذ يمكن لأي شخص قادر على قراءة تخزين الإضافة فتح القفل دون كلمة مرورك.",
         "description": "Amber notice when auto-unlock falls back from IndexedDB to browser.storage.local"
     },
     "auto_unlock_enable_failed": {
-        "message": "Could not enable auto-unlock. Unlock or restart the extension and try again.",
+        "message": "تعذّر تفعيل فتح القفل التلقائي. افتح قفل الإضافة أو أعد تشغيلها وحاول مرة أخرى.",
         "description": "Error toast when enabling auto-unlock fails"
     },
     "auto_unlock_disable_failed": {
@@ -1172,11 +1176,11 @@
         "description": "Title for the legacy MV2 settings import block on the setup screen"
     },
     "migrate_legacy_hint": {
-        "message": "Enter the master password from your previous Passman extension. It will also become your new unlock password after you confirm the import.",
+        "message": "أدخل كلمة المرور الرئيسية من إضافة Passman السابقة. وستصبح أيضًا كلمة مرور فتح القفل الجديدة بعد تأكيد الاستيراد.",
         "description": "Explanation under the legacy master password field on the migrate page"
     },
     "migrate_legacy_setup_teaser": {
-        "message": "Settings from a previous Passman extension were found. Review and edit them before importing.",
+        "message": "تم العثور على إعدادات من إضافة Passman سابقة. راجعها وعدّلها قبل الاستيراد.",
         "description": "Teaser on the setup welcome screen linking to /setup/migrate"
     },
     "migrate_legacy_password": {
@@ -1192,11 +1196,11 @@
         "description": "Title on the /setup/migrate review page"
     },
     "migrate_legacy_page_intro_unlock": {
-        "message": "Unlock the previous settings with your old master password to review what will be imported.",
+        "message": "افتح قفل الإعدادات السابقة باستخدام كلمة المرور الرئيسية القديمة لمراجعة ما سيتم استيراده.",
         "description": "Intro on migrate page before decrypt"
     },
     "migrate_legacy_page_intro_review": {
-        "message": "Edit connections and preferences as needed. Connection and vault status are checked against your servers.",
+        "message": "عدّل الاتصالات والتفضيلات حسب الحاجة. يتم التحقق من حالة الاتصال والخزينة مقابل خوادمك.",
         "description": "Intro on migrate page after decrypt, during review"
     },
     "migrate_legacy_continue_review": {
@@ -1224,7 +1228,7 @@
         "description": "Section title for global prefs on the migrate review page"
     },
     "migrate_legacy_ignored_sites_hint": {
-        "message": "One site per line. These become page rules with “ignore page” enabled.",
+        "message": "موقع واحد في كل سطر. ستصبح هذه المواقع قواعد صفحات مع تفعيل “تجاهل الصفحة”.",
         "description": "Hint under ignored sites textarea on migrate review"
     },
     "migrate_legacy_status_idle": {
@@ -1244,27 +1248,27 @@
         "description": "Label for an experimental feature"
     },
     "migrate_legacy_error_password": {
-        "message": "Could not decrypt the previous settings. Check the master password and try again.",
+        "message": "تعذّر فك تشفير الإعدادات السابقة. تحقق من كلمة المرور الرئيسية وحاول مرة أخرى.",
         "description": "Error when the legacy master password is wrong"
     },
     "migrate_legacy_error_no_accounts": {
-        "message": "The previous settings do not contain any server accounts to import.",
+        "message": "لا تحتوي الإعدادات السابقة على أي حسابات خوادم لاستيرادها.",
         "description": "Error when decrypted legacy settings have an empty accounts list"
     },
     "migrate_legacy_error_generic": {
         "message": "تعذّر استيراد الإعدادات السابقة.",
         "description": "Fallback error when legacy settings import fails for another reason"
     },
-    "migrate_legacy_success": {
-        "message": "Imported $COUNT$ server connection(s) from the previous installation.",
-        "description": "Success toast after importing legacy settings"
+    "migrate_legacy_success_count": {
+        "message": "Server connections imported from the previous installation: $COUNT$",
+        "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections"
     },
     "passman_app_required": {
-        "message": "This extension requires the $LINK_START$Passman App$LINK_END$ to be installed on your Nextcloud server.",
+        "message": "تتطلب هذه الإضافة تثبيت $LINK_START$تطبيق Passman$LINK_END$ على خادم Nextcloud الخاص بك.",
         "description": "Notice that the Passman Nextcloud app must be installed"
     },
     "no_data_transferred_elsewhere": {
-        "message": "No data is transferred to sources other than the specified Nextcloud server.",
+        "message": "لا يتم نقل أي بيانات إلى مصادر غير خادم Nextcloud المحدد.",
         "description": "Privacy notice on the server settings card"
     },
     "no_selected_vault_info_found": {
@@ -1280,7 +1284,7 @@
         "description": "Error when metadata about the default vault is missing"
     },
     "could_not_get_or_decrypt_vault": {
-        "message": "Could not get or decrypt vault",
+        "message": "تعذّر جلب الخزينة أو فك تشفيرها",
         "description": "Error when loading or decrypting the vault fails"
     },
     "unknown_error_refresh_credential_list": {
@@ -1328,11 +1332,11 @@
         "description": "Error when the selected credential cannot be loaded for editing"
     },
     "credential_delete_unknown_error": {
-        "message": "Unknown error occurred while deleting a credential",
+        "message": "حدث خطأ غير معروف أثناء حذف بيانات الاعتماد",
         "description": "Fallback error when credential deletion fails without details"
     },
     "credential_delete_error": {
-        "message": "An error occurred while deleting a credential",
+        "message": "حدث خطأ أثناء حذف بيانات الاعتماد",
         "description": "Error when credential deletion fails"
     },
     "password_strength_poor": {
@@ -1408,7 +1412,7 @@
         "description": "Error toast when copying a field to the clipboard fails"
     },
     "unknown_error_checking_lock_state": {
-        "message": "Unknown error while checking extension lock state!",
+        "message": "خطأ غير معروف أثناء التحقق من حالة قفل الإضافة!",
         "description": "Alert when extension lock-state check fails unexpectedly"
     },
     "login_succeeded": {
@@ -1440,7 +1444,7 @@
         "description": "Error when saving a new credential fails"
     },
     "could_not_get_backend_passman_client": {
-        "message": "Could not get backend passman client",
+        "message": "تعذّر الحصول على عميل Passman في الواجهة الخلفية",
         "description": "Error when the backend Passman client is unavailable"
     },
     "invalid_request_check_body": {
@@ -1448,7 +1452,7 @@
         "description": "Error for an invalid extension message request body"
     },
     "could_not_get_default_vault_info": {
-        "message": "Could not get default vault info",
+        "message": "تعذّر الحصول على معلومات الخزينة الافتراضية",
         "description": "Error when default vault info cannot be loaded"
     },
     "no_connection_id_provided": {
@@ -1460,27 +1464,27 @@
         "description": "Error when the Passman client instance is unavailable"
     },
     "no_managed_connection_with_id": {
-        "message": "No managed connection with ID $CONNECTION_ID$",
+        "message": "لا يوجد اتصال مُدار بالمعرّف $CONNECTION_ID$",
         "description": "Error when a saved server connection id cannot be found"
     },
     "vault_decrypt_failed_with_password": {
-        "message": "Selected vault could not be decrypted with the given password",
+        "message": "تعذّر فك تشفير الخزينة المحددة بكلمة المرور المُدخلة",
         "description": "Error when the provided vault password is wrong"
     },
     "could_not_get_selected_vault_by_guid": {
-        "message": "Could not get selected vault by guid",
+        "message": "تعذّر الحصول على الخزينة المحددة حسب المعرّف GUID",
         "description": "Error when the selected vault cannot be resolved by GUID"
     },
     "no_vault_info_in_extension_settings": {
-        "message": "No vault info provided by extension settings",
+        "message": "لم توفّر إعدادات الإضافة أي معلومات عن الخزينة",
         "description": "Error when vault info is missing from extension settings"
     },
     "could_not_get_password_generator_configuration": {
-        "message": "Could not get custom password generator configuration",
+        "message": "تعذّر الحصول على التكوين المخصص لمولّد كلمات المرور",
         "description": "Error when loading password generator settings fails"
     },
     "enable_doorhanger": {
-        "message": "Enable collecting new and updated passwords with the doorhanger overlay",
+        "message": "تفعيل جمع كلمات المرور الجديدة والمحدّثة عبر النافذة المنبثقة",
         "description": "Setting label for whether to enable the doorhanger overlay for collecting passwords"
     },
     "doorhanger_save_title": {
@@ -1508,7 +1512,7 @@
         "description": "Extended settings section title for doorhanger appearance"
     },
     "doorhanger_settings_description": {
-        "message": "Choose how the post-login save/update prompt is shown on websites.",
+        "message": "اختر طريقة عرض مطالبة الحفظ/التحديث بعد تسجيل الدخول على المواقع.",
         "description": "Description under the doorhanger settings section"
     },
     "doorhanger_layout": {
@@ -1516,7 +1520,7 @@
         "description": "Label for doorhanger layout dropdown"
     },
     "doorhanger_layout_description": {
-        "message": "Card floats in a corner. Top row is a full-width banner along the top of the page.",
+        "message": "تطفو البطاقة في إحدى الزوايا. الصف العلوي شريط بعرض الصفحة كاملًا على طول أعلى الصفحة.",
         "description": "Help text for doorhanger layout setting"
     },
     "doorhanger_layout_card": {
@@ -1532,7 +1536,7 @@
         "description": "Label for doorhanger gravity/position dropdown"
     },
     "doorhanger_gravity_description": {
-        "message": "Corner for the card layout, or content alignment for the top row layout.",
+        "message": "زاوية تخطيط البطاقة، أو محاذاة المحتوى في تخطيط الصف العلوي.",
         "description": "Help text for doorhanger gravity setting"
     },
     "doorhanger_gravity_top_right": {
@@ -1556,7 +1560,7 @@
         "description": "Extended settings section title for console log level"
     },
     "logging_settings_description": {
-        "message": "Minimum console log level for this extension. Lower levels include more detail. The default for production is error.",
+        "message": "الحد الأدنى لمستوى سجل وحدة التحكم لهذه الإضافة. تتضمن المستويات الأدنى تفاصيل أكثر. القيمة الافتراضية في بيئة الإنتاج هي error.",
         "description": "Description under the logging settings section"
     },
     "log_level": {
@@ -1588,7 +1592,7 @@
         "description": "Title of the vault recovery tool"
     },
     "vault_recovery_description": {
-        "message": "Diagnose and repair credentials left on the wrong vault key after an interrupted vault password change, or with a shared-credential key mismatch. This tool never uploads anything until you explicitly start a repair.",
+        "message": "تشخيص وإصلاح بيانات الاعتماد المتبقية على مفتاح خزينة خاطئ بعد انقطاع تغيير كلمة مرور الخزينة، أو التي بها عدم تطابق في مفتاح بيانات الاعتماد المشتركة. لا ترفع هذه الأداة أي شيء حتى تبدأ الإصلاح صراحةً.",
         "description": "Explanation shown at the top of the vault recovery tool"
     },
     "vault_recovery_keys_section": {
@@ -1600,7 +1604,7 @@
         "description": "Label for the preferred/target vault password field in the vault recovery tool"
     },
     "vault_recovery_preferred_password_hint": {
-        "message": "All repaired credentials will be re-encrypted with this password. Prefilled with your current default vault password.",
+        "message": "ستُعاد تشفير جميع بيانات الاعتماد التي تم إصلاحها بكلمة المرور هذه. مُعبّأة مسبقًا بكلمة مرور خزينتك الافتراضية الحالية.",
         "description": "Hint below the preferred vault password field in the vault recovery tool"
     },
     "vault_recovery_alternate_passwords_label": {
@@ -1620,11 +1624,11 @@
         "description": "Button to start a read-only vault recovery scan"
     },
     "vault_recovery_preferred_password_required": {
-        "message": "Enter the preferred vault password before scanning.",
+        "message": "أدخل كلمة مرور الخزينة المفضلة قبل الفحص.",
         "description": "Validation error when scanning without a preferred vault password"
     },
     "vault_recovery_scan_failed": {
-        "message": "Scanning the vault failed. Please try again.",
+        "message": "فشل فحص الخزينة. يرجى المحاولة مرة أخرى.",
         "description": "Error toast when the vault recovery scan fails"
     },
     "vault_recovery_scan_results_section": {
@@ -1632,31 +1636,39 @@
         "description": "Section title for the vault recovery scan results"
     },
     "vault_recovery_scan_summary": {
-        "message": "$OK_COUNT$ OK, $ACTIONABLE_COUNT$ can be repaired, $BROKEN_COUNT$ broken, $SKIPPED_COUNT$ skipped.",
+        "message": "$OK_COUNT$ سليمة، $ACTIONABLE_COUNT$ قابلة للإصلاح، $BROKEN_COUNT$ تالفة، $SKIPPED_COUNT$ تم تخطيها.",
         "description": "Summary counts of a vault recovery scan report"
     },
     "vault_recovery_broken_hint": {
-        "message": "Broken credentials could not be decrypted with any provided password and are not repaired by this tool. They may need manual recovery from a revision, or help from the Passman server administrator.",
+        "message": "تعذّر فك تشفير بيانات الاعتماد التالفة بأي من كلمات المرور المُقدّمة، ولا تصلحها هذه الأداة. قد تحتاج إلى استعادة يدوية من إحدى المراجعات، أو إلى مساعدة من مسؤول خادم Passman.",
         "description": "Explanation shown next to broken/unrecoverable credentials in the vault recovery tool"
     },
     "vault_recovery_broken_fields": {
         "message": "حقول يتعذّر فك تشفيرها: $FIELDS$",
         "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
     },
+    "vault_recovery_malformed_hint": {
+        "message": "Credentials with invalid field values, like \"false\" instead of a text: $COUNT$. Such values can break the search and URL matching. A repair stores them as text or as empty field. Credentials shared with you can only be repaired by their owner.",
+        "description": "Explanation shown in the vault recovery scan results, if credentials with malformed (non-text) field values were found. The count is placed as a value after a label on purpose, since browser i18n does not support plural forms."
+    },
+    "vault_recovery_malformed_fields": {
+        "message": "Fields with invalid values: $FIELDS$",
+        "description": "Lists payload field names that decrypt fine, but contain an invalid (non-text) value, in the vault recovery scan details"
+    },
     "vault_recovery_preview_title": {
         "message": "التفاصيل المستردة",
         "description": "Heading of the expanded recovered-credential preview in the vault recovery scan results"
     },
     "vault_recovery_preview_empty": {
-        "message": "No decrypted fields available for preview.",
+        "message": "لا توجد حقول مفكوكة التشفير متاحة للمعاينة.",
         "description": "Shown in an expanded vault recovery scan row when no decrypted credential fields are available"
     },
     "vault_recovery_readonly_notice": {
-        "message": "Read-only preview. File contents are not downloaded.",
+        "message": "معاينة للقراءة فقط. لا يتم تنزيل محتويات الملفات.",
         "description": "Notice above the recovered credential field preview in the vault recovery tool"
     },
     "vault_recovery_ok_detail": {
-        "message": "This credential already decrypts with the preferred password, so there is no recovery preview.",
+        "message": "يُفك تشفير بيانات الاعتماد هذه بكلمة المرور المفضلة بالفعل، لذا لا توجد معاينة للاستعادة.",
         "description": "Shown when expanding a healthy credential in the vault recovery scan results"
     },
     "vault_recovery_file_hits_title": {
@@ -1724,7 +1736,7 @@
         "description": "Vault recovery repair strategy: rewrap_owned"
     },
     "vault_recovery_strategy_rewrap_shared_by_us_wrapper": {
-        "message": "Re-encrypt the shared key with the preferred password",
+        "message": "إعادة تشفير المفتاح المشترك بكلمة المرور المفضلة",
         "description": "Vault recovery repair strategy: rewrap_shared_by_us_wrapper"
     },
     "vault_recovery_strategy_fix_shared_key_mismatch": {
@@ -1732,23 +1744,23 @@
         "description": "Vault recovery repair strategy: fix_shared_key_mismatch"
     },
     "vault_recovery_strategy_clear_undecryptable_shared_key": {
-        "message": "Remove the unreadable shared key and re-encrypt with the preferred password",
+        "message": "إزالة المفتاح المشترك غير المقروء وإعادة التشفير بكلمة المرور المفضلة",
         "description": "Vault recovery repair strategy: clear_undecryptable_shared_key"
     },
     "vault_recovery_strategy_rewrap_acl_shared_with_us": {
-        "message": "Re-encrypt your access key with the preferred password",
+        "message": "إعادة تشفير مفتاح الوصول الخاص بك بكلمة المرور المفضلة",
         "description": "Vault recovery repair strategy: rewrap_acl_shared_with_us"
     },
     "vault_recovery_write_warning": {
-        "message": "Repairing writes the re-encrypted credentials to your Passman server. This cannot be undone.",
+        "message": "يكتب الإصلاح بيانات الاعتماد المُعاد تشفيرها إلى خادم Passman الخاص بك. لا يمكن التراجع عن ذلك.",
         "description": "Pinned safety warning shown before repairing in the vault recovery tool"
     },
     "vault_recovery_dry_run_label": {
-        "message": "Dry run (preview only, nothing is uploaded)",
+        "message": "تشغيل تجريبي (معاينة فقط، لا يُرفع أي شيء)",
         "description": "Checkbox label to run the vault recovery repair without uploading changes"
     },
     "vault_recovery_dry_run_hint": {
-        "message": "Use this to check that all selected passwords decrypt correctly before writing any changes to the server.",
+        "message": "استخدم هذا للتحقق من أن جميع كلمات المرور المحددة تفك التشفير بشكل صحيح قبل كتابة أي تغييرات على الخادم.",
         "description": "Hint below the vault recovery dry run checkbox"
     },
     "vault_recovery_repair_button": {
@@ -1756,19 +1768,19 @@
         "description": "Button to start repairing the selected credentials in the vault recovery tool"
     },
     "vault_recovery_repair_confirm": {
-        "message": "This will re-encrypt and upload the selected credentials to your Passman server. Continue?",
+        "message": "سيؤدي هذا إلى إعادة تشفير بيانات الاعتماد المحددة ورفعها إلى خادم Passman الخاص بك. هل تريد المتابعة؟",
         "description": "Confirmation dialog before a non-dry-run vault recovery repair"
     },
     "vault_recovery_repair_failed": {
-        "message": "Repairing the vault failed. Please try again.",
+        "message": "فشل إصلاح الخزينة. يرجى المحاولة مرة أخرى.",
         "description": "Error toast when the vault recovery repair request fails"
     },
     "vault_recovery_repair_succeeded": {
-        "message": "All selected credentials were repaired successfully.",
+        "message": "تم إصلاح جميع بيانات الاعتماد المحددة بنجاح.",
         "description": "Success toast after a vault recovery repair with no failures"
     },
     "vault_recovery_repair_partial": {
-        "message": "Some credentials could not be repaired. See the details below.",
+        "message": "تعذّر إصلاح بعض بيانات الاعتماد. راجع التفاصيل أدناه.",
         "description": "Warning toast after a vault recovery repair with partial success"
     },
     "vault_recovery_repair_item_success": {
@@ -1788,7 +1800,7 @@
         "description": "Summary counts after a vault recovery repair"
     },
     "vault_recovery_preferred_password_updated": {
-        "message": "Your default vault password was updated to the preferred password.",
+        "message": "تم تحديث كلمة مرور خزينتك الافتراضية إلى كلمة المرور المفضلة.",
         "description": "Shown after the stored default vault password was migrated to the preferred candidate"
     },
     "vault_recovery_back_home": {
@@ -1800,12 +1812,16 @@
         "description": "Button on the credential list to open the vault recovery tool after a decrypt failure"
     },
     "vault_recovery_entry_hint": {
-        "message": "If a vault password change was interrupted, or some shared credentials use the wrong key, the vault recovery tool can diagnose and repair affected credentials.",
+        "message": "إذا انقطع تغيير كلمة مرور الخزينة، أو كانت بعض بيانات الاعتماد المشتركة تستخدم مفتاحًا خاطئًا، فيمكن لأداة استعادة الخزينة تشخيص بيانات الاعتماد المتأثرة وإصلاحها.",
         "description": "Explanation shown next to the vault recovery entry point on the credential list decrypt-failure error"
     },
     "vault_recovery_skipped_encryption_hint": {
-        "message": "$COUNT$ credentials with decryption errors have been detected and were left out of this list. Vault recovery can diagnose the vault.",
+        "message": "تم اكتشاف $COUNT$ من بيانات الاعتماد بها أخطاء في فك التشفير واستُبعدت من هذه القائمة. يمكن لاستعادة الخزينة تشخيص الخزينة.",
         "description": "Notice on the credential list when some credentials were skipped after an encryption error"
+    },
+    "vault_recovery_malformed_list_hint": {
+        "message": "Detected credentials with invalid field values: $COUNT$. Such values can break the search and URL matching. Vault recovery can repair them.",
+        "description": "Notice on the credential list when credentials with malformed (non-text) field values, like \"false\" instead of a username, have been detected."
     },
     "vault_recovery_destination_section": {
         "message": "الوجهة",
@@ -1816,7 +1832,7 @@
         "description": "Radio option label: copy recovered credentials into a freshly created vault"
     },
     "vault_recovery_destination_new_vault_hint": {
-        "message": "Copies the recoverable and healthy credentials as new, owned credentials into a brand new vault. The original vault is left untouched.",
+        "message": "ينسخ بيانات الاعتماد القابلة للاستعادة والسليمة كبيانات اعتماد جديدة مملوكة لك إلى خزينة جديدة تمامًا. تبقى الخزينة الأصلية دون تغيير.",
         "description": "Radio option hint: copy recovered credentials into a freshly created vault"
     },
     "vault_recovery_destination_json_label": {
@@ -1824,7 +1840,7 @@
         "description": "Radio option label: export recovered credentials as a Passman JSON file"
     },
     "vault_recovery_destination_json_hint": {
-        "message": "Builds a classic Passman JSON export of the recoverable and healthy credentials for download. Nothing is uploaded and the original vault is left untouched.",
+        "message": "يُنشئ تصديرًا تقليديًا بصيغة Passman JSON لبيانات الاعتماد القابلة للاستعادة والسليمة لتنزيله. لا يُرفع أي شيء وتبقى الخزينة الأصلية دون تغيير.",
         "description": "Radio option hint: export recovered credentials as a Passman JSON file"
     },
     "vault_recovery_destination_in_place_label": {
@@ -1832,11 +1848,11 @@
         "description": "Radio option label: rewrite the selected credentials on the original vault"
     },
     "vault_recovery_destination_in_place_hint": {
-        "message": "Re-encrypts and overwrites the selected credentials directly on the original vault. This mutates your existing data and cannot be undone.",
+        "message": "يعيد تشفير بيانات الاعتماد المحددة ويستبدلها مباشرةً في الخزينة الأصلية. يؤدي ذلك إلى تعديل بياناتك الحالية ولا يمكن التراجع عنه.",
         "description": "Radio option hint: rewrite the selected credentials on the original vault"
     },
     "vault_recovery_in_place_nothing_to_repair": {
-        "message": "None of the scanned credentials can be repaired in place. Choose another destination to copy or export them, or scan again with different passwords.",
+        "message": "لا يمكن إصلاح أي من بيانات الاعتماد التي تم فحصها في مكانها. اختر وجهة أخرى لنسخها أو تصديرها، أو أعد الفحص بكلمات مرور مختلفة.",
         "description": "Shown when in-place repair is selected but the scan found no repairable credentials, while the destination radios stay available"
     },
     "vault_recovery_new_vault_name_label": {
@@ -1844,7 +1860,7 @@
         "description": "Label for the name field of the vault created by the new-vault recovery destination"
     },
     "vault_recovery_new_vault_name_required": {
-        "message": "Enter a name for the new vault.",
+        "message": "أدخل اسمًا للخزينة الجديدة.",
         "description": "Validation error when the new vault name is empty"
     },
     "vault_recovery_include_healthy_label": {
@@ -1852,15 +1868,15 @@
         "description": "Checkbox label to also copy/export credentials that are already fine, for the new-vault / JSON destinations"
     },
     "vault_recovery_include_healthy_hint": {
-        "message": "When enabled, credentials that already decrypt correctly are copied too, so the result is a complete, usable replacement rather than only the broken subset.",
+        "message": "عند التفعيل، تُنسخ أيضًا بيانات الاعتماد التي يُفك تشفيرها بشكل صحيح، لتكون النتيجة بديلًا كاملًا قابلًا للاستخدام بدلًا من الجزء التالف فقط.",
         "description": "Hint below the include-healthy-credentials checkbox"
     },
     "vault_recovery_write_warning_new_vault": {
-        "message": "This creates a new vault on your Passman server and uploads the copied credentials to it. This cannot be undone.",
+        "message": "يُنشئ هذا خزينة جديدة على خادم Passman الخاص بك ويرفع إليها بيانات الاعتماد المنسوخة. لا يمكن التراجع عن ذلك.",
         "description": "Pinned safety warning shown before creating a new vault in the vault recovery tool"
     },
     "vault_recovery_write_warning_json": {
-        "message": "This only builds a file for download in your browser. Nothing is uploaded and the original vault is not changed.",
+        "message": "يُنشئ هذا ملفًا للتنزيل في متصفحك فقط. لا يُرفع أي شيء ولا تتغير الخزينة الأصلية.",
         "description": "Pinned safety warning shown before downloading a Passman JSON export in the vault recovery tool"
     },
     "vault_recovery_create_vault_button": {
@@ -1872,19 +1888,19 @@
         "description": "Button to build and download a Passman JSON export of the selected credentials"
     },
     "vault_recovery_repair_confirm_new_vault": {
-        "message": "This will create a new vault named \"$NAME$\" on your Passman server and upload the copied credentials to it. Continue?",
+        "message": "سيؤدي هذا إلى إنشاء خزينة جديدة باسم \"$NAME$\" على خادم Passman الخاص بك ورفع بيانات الاعتماد المنسوخة إليها. هل تريد المتابعة؟",
         "description": "Confirmation dialog before a non-dry-run new-vault copy"
     },
     "vault_recovery_created_vault_success": {
-        "message": "Created new vault \"$NAME$\". You can select it as your default vault from the extension settings.",
+        "message": "تم إنشاء الخزينة الجديدة \"$NAME$\". يمكنك تحديدها كخزينتك الافتراضية من إعدادات الإضافة.",
         "description": "Shown after a successful new-vault copy in the vault recovery tool"
     },
     "vault_recovery_json_downloaded_hint": {
-        "message": "The Passman JSON export was downloaded.",
+        "message": "تم تنزيل تصدير Passman JSON.",
         "description": "Shown after a successful Passman JSON export download in the vault recovery tool"
     },
     "vault_recovery_shared_with_us_hint": {
-        "message": "Selecting this copies it as a new, owned credential into the destination. The original share is left untouched.",
+        "message": "يؤدي تحديد هذا إلى نسخه كبيانات اعتماد جديدة مملوكة لك إلى الوجهة. تبقى المشاركة الأصلية دون تغيير.",
         "description": "Hint next to a shared-with-us credential explaining that selecting it copies it as owned, for the new-vault / JSON destinations"
     },
     "vault_recovery_file_status_ok": {
@@ -1904,11 +1920,11 @@
         "description": "Checkbox label to skip deleted credentials during the vault recovery scan"
     },
     "vault_recovery_config_changed_hint": {
-        "message": "The vault passwords or options changed since this scan. Press 'Scan vault' again before repairing or copying anything.",
+        "message": "تغيّرت كلمات مرور الخزينة أو الخيارات منذ هذا الفحص. اضغط على 'فحص الخزينة' مرة أخرى قبل إصلاح أي شيء أو نسخه.",
         "description": "Shown when the scanned report no longer matches the current password/skip-deleted configuration, in the vault recovery tool"
     },
     "vault_recovery_apply_disabled_hint": {
-        "message": "Scan the vault with the current passwords before repairing or copying anything.",
+        "message": "افحص الخزينة بكلمات المرور الحالية قبل إصلاح أي شيء أو نسخه.",
         "description": "Shown under the destination controls while no dry run matching the current configuration exists yet"
     },
     "vault_recovery_dry_run_item_failed": {
@@ -1916,7 +1932,7 @@
         "description": "Per-credential error note from the dry-run preview in the vault recovery tool"
     },
     "vault_recovery_scan_results_collapsed_hint": {
-        "message": "Scan results are hidden to save space. Scan the vault again to see them, or show them manually.",
+        "message": "نتائج الفحص مخفية لتوفير المساحة. افحص الخزينة مرة أخرى لرؤيتها، أو اعرضها يدويًا.",
         "description": "Shown instead of the scan results card after a repair/copy was applied, in the vault recovery tool"
     },
     "vault_recovery_show_scan_results": {

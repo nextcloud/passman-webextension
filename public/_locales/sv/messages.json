@@ -168,7 +168,7 @@
         "description": "Detected changed password for user"
     },
     "browser_action_title_login": {
-        "message": "Passman – $CREDENTIAL_AMOUNT$ $PLURAL$ hittades för den här sidan",
+        "message": "Ändrat lösenord identifierades för användaren",
         "description": "String for the browser action"
     },
     "browser_action_title_locked": {
@@ -180,7 +180,7 @@
         "description": "Detected changed URL for"
     },
     "edit_credential": {
-        "message": "Redigera inloggningsuppgift",
+        "message": "Ändrad URL identifierades för",
         "description": "Edit credential button label for the edit credential page"
     },
     "create_new_credential": {
@@ -240,7 +240,7 @@
         "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
     },
     "enable_autosubmit": {
-        "message": "Skicka formuläret automatiskt när ett konto har valts",
+        "message": "Aktivera automatisk formulärifyllning (vid en enda matchande inloggningsuppgift)",
         "description": "Enable form auto submit"
     },
     "enable_update_url": {
@@ -260,7 +260,7 @@
         "description": "Setting label for whether to enable the password picker in-page-overlay for selecting passwords / filling forms"
     },
     "password_picker_gotolist": {
-        "message": "Gå till listan i stället för den senast aktiva fliken när en inloggningsuppgift hittas",
+        "message": "Visa lösenordsväljaren ovanpå webbsidan för att välja lösenord eller fylla i formulär",
         "description": "Disable password picker"
     },
     "hide_adv": {
@@ -332,7 +332,7 @@
         "description": "Intro at the setup"
     },
     "server_url": {
-        "message": "Serveradress",
+        "message": "Välkommen till Passmans webbläsartillägg",
         "description": "Server URL"
     },
     "begin": {
@@ -352,8 +352,8 @@
         "description": "Default vault"
     },
     "default_vault_desc": {
-        "message": "Välj det valv som du vill hålla synkroniserat med webbläsaren.",
-        "description": "Select the vault that you want to keep in sync with the webbrowser."
+        "message": "Select the vault that you want to keep in sync with the web browser.",
+        "description": "Select the vault that you want to keep in sync with the web browser."
     },
     "enter_master_password": {
         "message": "Ange huvudlösenord",
@@ -528,7 +528,7 @@
         "description": "Vault password"
     },
     "empty_master_key": {
-        "message": "Huvudnyckeln är tom!",
+        "message": "Ogiltig valvnyckel!",
         "description": "Empty master key!"
     },
     "one_time_password": {
@@ -648,11 +648,11 @@
         "description": "Refresh the credential list"
     },
     "donate_button_title": {
-        "message": "Utvecklingen är beroende av donationer – stöd oss gärna",
+        "message": "Development depends on donations, please support us",
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
-        "message": "Lås tillägget",
+        "message": "Utvecklingen är beroende av donationer – stöd oss gärna",
         "description": "Title on the PayPal button"
     },
     "extension_locked": {
@@ -692,7 +692,7 @@
         "description": "Amount of the credentials in the database"
     },
     "vault": {
-        "message": "Valv",
+        "message": "Passman loggar in dig som $USERNAME$",
         "description": "Vault"
     },
     "add_custom_field": {
@@ -712,7 +712,7 @@
         "description": "Text shown in the drag and drop upload box"
     },
     "files_any_type_info": {
-        "message": "Alla filtyper",
+        "message": "$START_HTML_TAG$Klicka för att ladda upp$END_HTML_TAG$ eller dra och släpp",
         "description": "File type info shown in the drag and drop upload box"
     },
     "files_upload_succeeded": {
@@ -752,8 +752,8 @@
         "description": "Error message when trying to upload a file in the popup"
     },
     "clear_tab_url_filter": {
-        "message": "Rensa URL-filtret för fliken",
-        "description": "Clear tab url filter button label"
+        "message": "Clear tab URL filter",
+        "description": "Clear tab URL filter button label"
     },
     "no_matching_credentials": {
         "message": "Inga matchande inloggningsuppgifter",
@@ -796,11 +796,15 @@
         "description": "Page rules"
     },
     "page_rules_description": {
-        "message": "Skapa sidspecifika regler som anpassar tilläggets globala beteende. Reglerna gäller för närvarande endast domäner, inte enskilda sökvägar (stöd för sökvägar kan komma senare)",
-        "description": "Page rules card description"
+        "message": "Set up rules that override the global extension behavior for a specific page. A rule applies only to the exact host name (and port) it was saved for: a rule for www.example.com does not apply to login.example.com or example.com. Paths are not distinguished.",
+        "description": "Page rules card description. Keep the example host names as they are."
+    },
+    "page_rules_ignore_subdomain_description": {
+        "message": "Also shows credentials saved for other subdomains of the same domain on this page. Has no effect on the other subdomains: set the rule there as well to use it on them.",
+        "description": "Hint below the ignore subdomain override of a page rule"
     },
     "page_rules_existing_rules": {
-        "message": "Sparade sidregler",
+        "message": "Skapa sidspecifika regler som anpassar tilläggets globala beteende.",
         "description": "Heading for the list of saved page rules"
     },
     "page_rules_no_rules": {
@@ -1108,7 +1112,7 @@
         "description": "Development warning shown on the setup welcome screen"
     },
     "set_extension_unlock_password": {
-        "message": "Välj ett upplåsningslösenord",
+        "message": "Den här omskrivningen är fortfarande under aktiv utveckling. Räkna med vissa problem.",
         "description": "Label for the extension unlock password field during setup"
     },
     "setup_unlock_password_hint": {
@@ -1255,9 +1259,9 @@
         "message": "Det gick inte att importera de tidigare inställningarna.",
         "description": "Fallback error when legacy settings import fails for another reason"
     },
-    "migrate_legacy_success": {
-        "message": "Importerade $COUNT$ serveranslutningar från den tidigare installationen.",
-        "description": "Success toast after importing legacy settings"
+    "migrate_legacy_success_count": {
+        "message": "Server connections imported from the previous installation: $COUNT$",
+        "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections"
     },
     "passman_app_required": {
         "message": "Det här tillägget kräver att $LINK_START$Passman-appen$LINK_END$ är installerad på Nextcloud-servern.",
@@ -1308,7 +1312,7 @@
         "description": "Tooltip on a password picker credential to auto-fill the form"
     },
     "add_a_tag": {
-        "message": "Lägg till en tagg",
+        "message": "Klicka för att fylla i automatiskt",
         "description": "Placeholder for the credential tags input"
     },
     "remove_tag": {
@@ -1392,7 +1396,7 @@
         "description": "Browser context menu item to reload the password picker"
     },
     "context_menu_and_copy_to_clipboard": {
-        "message": "Och kopiera till urklipp",
+        "message": "Läs in lösenordsväljaren igen",
         "description": "Browser context menu submenu item under Generate password"
     },
     "context_menu_and_fill_fields": {
@@ -1444,7 +1448,7 @@
         "description": "Error when the backend Passman client is unavailable"
     },
     "invalid_request_check_body": {
-        "message": "Ogiltig begäran (kontrollera begärans innehåll)",
+        "message": "Det gick inte att hämta Passman-klienten i bakänden",
         "description": "Error for an invalid extension message request body"
     },
     "could_not_get_default_vault_info": {
@@ -1516,7 +1520,7 @@
         "description": "Label for doorhanger layout dropdown"
     },
     "doorhanger_layout_description": {
-        "message": "Kortet visas i ett av sidans hörn. Toppfältet är en banderoll som sträcker sig över hela sidans bredd.",
+        "message": "Kortet visas i ett hörn. Översta raden är en banderoll som täcker hela sidans bredd.",
         "description": "Help text for doorhanger layout setting"
     },
     "doorhanger_layout_card": {
@@ -1608,7 +1612,7 @@
         "description": "Label for the list of alternate candidate vault passwords in the vault recovery tool"
     },
     "vault_recovery_add_alternate_password": {
-        "message": "Lägg till lösenord",
+        "message": "Önskat (nuvarande) valvlösenord",
         "description": "Button to add another alternate vault password candidate in the vault recovery tool"
     },
     "vault_recovery_remove_alternate_password": {
@@ -1642,6 +1646,14 @@
     "vault_recovery_broken_fields": {
         "message": "Fält som inte kan dekrypteras: $FIELDS$",
         "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
+    },
+    "vault_recovery_malformed_hint": {
+        "message": "Credentials with invalid field values, like \"false\" instead of a text: $COUNT$. Such values can break the search and URL matching. A repair stores them as text or as empty field. Credentials shared with you can only be repaired by their owner.",
+        "description": "Explanation shown in the vault recovery scan results, if credentials with malformed (non-text) field values were found. The count is placed as a value after a label on purpose, since browser i18n does not support plural forms."
+    },
+    "vault_recovery_malformed_fields": {
+        "message": "Fields with invalid values: $FIELDS$",
+        "description": "Lists payload field names that decrypt fine, but contain an invalid (non-text) value, in the vault recovery scan details"
     },
     "vault_recovery_preview_title": {
         "message": "Återställda uppgifter",
@@ -1806,6 +1818,10 @@
     "vault_recovery_skipped_encryption_hint": {
         "message": "$COUNT$ inloggningsuppgifter med dekrypteringsfel har hittats och utelämnats från listan. Valvåterställningen kan undersöka valvet.",
         "description": "Notice on the credential list when some credentials were skipped after an encryption error"
+    },
+    "vault_recovery_malformed_list_hint": {
+        "message": "Detected credentials with invalid field values: $COUNT$. Such values can break the search and URL matching. Vault recovery can repair them.",
+        "description": "Notice on the credential list when credentials with malformed (non-text) field values, like \"false\" instead of a username, have been detected."
     },
     "vault_recovery_destination_section": {
         "message": "Destination",

@@ -352,8 +352,8 @@
         "description": "Default vault"
     },
     "default_vault_desc": {
-        "message": "Hautatu web-arakatzailearekin sinkronizatuta mantendu nahi duzun gordailua",
-        "description": "Select the vault that you want to keep in sync with the webbrowser."
+        "message": "Select the vault that you want to keep in sync with the web browser.",
+        "description": "Select the vault that you want to keep in sync with the web browser."
     },
     "enter_master_password": {
         "message": "Sartu pasahitz nagusia",
@@ -648,7 +648,7 @@
         "description": "Refresh the credential list"
     },
     "donate_button_title": {
-        "message": "Garapenak dohaintzak behar ditu, mesedez babestu gaitzazu",
+        "message": "Development depends on donations, please support us",
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
@@ -752,8 +752,8 @@
         "description": "Error message when trying to upload a file in the popup"
     },
     "clear_tab_url_filter": {
-        "message": "Garbitu fitxaren URL iragazkia",
-        "description": "Clear tab url filter button label"
+        "message": "Clear tab URL filter",
+        "description": "Clear tab URL filter button label"
     },
     "no_matching_credentials": {
         "message": "Ez dago bat datorren kredentzialik",
@@ -796,8 +796,12 @@
         "description": "Page rules"
     },
     "page_rules_description": {
-        "message": "Konfiguratu orri jakin batzuetarako arauak hedapenaren portaera globala pertsonalizatzeko. Oraingoz domeinuetarako soilik dago eginda, ez bide-izen zehatzetarako (etorkizunean etor daiteke).",
-        "description": "Page rules card description"
+        "message": "Set up rules that override the global extension behavior for a specific page. A rule applies only to the exact host name (and port) it was saved for: a rule for www.example.com does not apply to login.example.com or example.com. Paths are not distinguished.",
+        "description": "Page rules card description. Keep the example host names as they are."
+    },
+    "page_rules_ignore_subdomain_description": {
+        "message": "Also shows credentials saved for other subdomains of the same domain on this page. Has no effect on the other subdomains: set the rule there as well to use it on them.",
+        "description": "Hint below the ignore subdomain override of a page rule"
     },
     "page_rules_existing_rules": {
         "message": "Gordetako orri-arauak",
@@ -1255,9 +1259,9 @@
         "message": "Ezin izan dira aurreko ezarpenak inportatu.",
         "description": "Fallback error when legacy settings import fails for another reason"
     },
-    "migrate_legacy_success": {
-        "message": "Zerbitzari-konexio $COUNT$ inportatu dira aurreko instalaziotik.",
-        "description": "Success toast after importing legacy settings"
+    "migrate_legacy_success_count": {
+        "message": "Server connections imported from the previous installation: $COUNT$",
+        "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections"
     },
     "passman_app_required": {
         "message": "Hedapen honek $LINK_START$Passman aplikazioa$LINK_END$ instalatuta egotea behar du zure Nextcloud zerbitzarian.",
@@ -1643,6 +1647,14 @@
         "message": "Desenkriptatu ezin diren eremuak: $FIELDS$",
         "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
     },
+    "vault_recovery_malformed_hint": {
+        "message": "Credentials with invalid field values, like \"false\" instead of a text: $COUNT$. Such values can break the search and URL matching. A repair stores them as text or as empty field. Credentials shared with you can only be repaired by their owner.",
+        "description": "Explanation shown in the vault recovery scan results, if credentials with malformed (non-text) field values were found. The count is placed as a value after a label on purpose, since browser i18n does not support plural forms."
+    },
+    "vault_recovery_malformed_fields": {
+        "message": "Fields with invalid values: $FIELDS$",
+        "description": "Lists payload field names that decrypt fine, but contain an invalid (non-text) value, in the vault recovery scan details"
+    },
     "vault_recovery_preview_title": {
         "message": "Berreskuratutako xehetasunak",
         "description": "Heading of the expanded recovered-credential preview in the vault recovery scan results"
@@ -1806,6 +1818,10 @@
     "vault_recovery_skipped_encryption_hint": {
         "message": "Desenkriptatze-erroreak dituzten $COUNT$ kredentzial detektatu dira eta zerrenda honetatik kanpo utzi dira. Gordailuaren berreskurapenak gordailua diagnostika dezake.",
         "description": "Notice on the credential list when some credentials were skipped after an encryption error"
+    },
+    "vault_recovery_malformed_list_hint": {
+        "message": "Detected credentials with invalid field values: $COUNT$. Such values can break the search and URL matching. Vault recovery can repair them.",
+        "description": "Notice on the credential list when credentials with malformed (non-text) field values, like \"false\" instead of a username, have been detected."
     },
     "vault_recovery_destination_section": {
         "message": "Helburua",
