@@ -648,7 +648,7 @@
         "description": "Refresh the credential list"
     },
     "donate_button_title": {
-        "message": "Development depends on donations, please support us",
+        "message": "Le développement repose sur les dons, merci de nous soutenir",
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
@@ -752,7 +752,7 @@
         "description": "Error message when trying to upload a file in the popup"
     },
     "clear_tab_url_filter": {
-        "message": "Clear tab URL filter",
+        "message": "Effacer le filtre d'URL de l'onglet",
         "description": "Clear tab URL filter button label"
     },
     "no_matching_credentials": {
@@ -1456,7 +1456,7 @@
         "description": "Error when default vault info cannot be loaded"
     },
     "no_connection_id_provided": {
-        "message": "No connection ID provided",
+        "message": "Aucun ID de connexion fourni",
         "description": "Error when a server connection id is missing from the request"
     },
     "could_not_get_passman_client": {
@@ -1464,7 +1464,7 @@
         "description": "Error when the Passman client instance is unavailable"
     },
     "no_managed_connection_with_id": {
-        "message": "No managed connection with ID $CONNECTION_ID$",
+        "message": "Aucune connexion gérée avec l'ID $CONNECTION_ID$",
         "description": "Error when a saved server connection id cannot be found"
     },
     "vault_decrypt_failed_with_password": {
@@ -1652,7 +1652,7 @@
         "description": "Explanation shown in the vault recovery scan results, if credentials with malformed (non-text) field values were found. The count is placed as a value after a label on purpose, since browser i18n does not support plural forms."
     },
     "vault_recovery_malformed_fields": {
-        "message": "Fields with invalid values: $FIELDS$",
+        "message": "Champs avec des valeurs invalides : $FIELDS$",
         "description": "Lists payload field names that decrypt fine, but contain an invalid (non-text) value, in the vault recovery scan details"
     },
     "vault_recovery_preview_title": {
