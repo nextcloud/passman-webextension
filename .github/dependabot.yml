@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Bumps the actions in .github/workflows/ and regenerates the matching
+  # entries in .github/workflows/actions.lock in the same pull request.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait before proposing a fresh release, so a hijacked or broken
+    # action release is likely noticed and pulled before it reaches us.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci
