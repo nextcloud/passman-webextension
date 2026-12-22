@@ -35,11 +35,6 @@
         {
             "rule": "contraction",
             "file": "public/_locales/en/messages.json",
-            "key": "credentials_found_for_site"
-        },
-        {
-            "rule": "contraction",
-            "file": "public/_locales/en/messages.json",
             "key": "done_donate"
         },
         {
@@ -91,21 +86,6 @@
         {
             "rule": "plural-count",
             "file": "public/_locales/en/messages.json",
-            "key": "browser_action_title_login"
-        },
-        {
-            "rule": "plural-count",
-            "file": "public/_locales/en/messages.json",
-            "key": "credentials_found_for_site"
-        },
-        {
-            "rule": "plural-count",
-            "file": "public/_locales/en/messages.json",
-            "key": "credentials_in_db"
-        },
-        {
-            "rule": "plural-count",
-            "file": "public/_locales/en/messages.json",
             "key": "vault_recovery_repair_summary"
         },
         {
@@ -117,21 +97,6 @@
             "rule": "plural-count",
             "file": "public/_locales/en/messages.json",
             "key": "vault_recovery_selected_count"
-        },
-        {
-            "rule": "plural-count",
-            "file": "public/_locales/en/messages.json",
-            "key": "vault_recovery_skipped_encryption_hint"
-        },
-        {
-            "rule": "product-name",
-            "file": "public/_locales/en/messages.json",
-            "key": "could_not_get_backend_passman_client"
-        },
-        {
-            "rule": "product-name",
-            "file": "public/_locales/en/messages.json",
-            "key": "could_not_get_passman_client"
         },
         {
             "rule": "punctuation-outside",
@@ -279,6 +244,11 @@
             "file": "public/_locales/en/messages.json",
             "key": "copy",
             "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "credential"
         },
         {
             "rule": "unused-key",
