@@ -139,6 +139,18 @@ The built zip files will be in the `.output/` directory. These are ready to be u
 
 CI builds and tagged releases are handled by GitHub Actions (see `.github/workflows/`). Store submission on tags needs the `ENV_SUBMIT` repository secret (contents of a WXT `.env.submit` file).
 
+### Translations
+
+Translations are managed on [Transifex](https://app.transifex.com/nextcloud/nextcloud/passman-webextension/) and synced by the Nextcloud bot. Only edit the English source strings in `public/_locales/en/messages.json`, never the other languages.
+
+CI checks the English strings against the [Nextcloud translation guidelines](https://docs.nextcloud.com/server/latest/developer_manual/basics/translations.html) and their use in the code (unknown, unused or concatenated keys, wrong placeholder counts). Run the check locally with:
+
+```bash
+bun run lint:i18n
+```
+
+Known violations that need a larger change are listed in `scripts/i18n/lint-baseline.json`. Fix new strings instead of adding them there. Remove an entry when you fix it, the check fails on entries that no longer match.
+
 ### Changing the CI workflow
 
 Every action used in `.github/workflows/` is recorded in `.github/workflows/actions.lock`. After adding or changing a `uses:` line, regenerate the file with the [`gh actions-lock` extension](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies) and commit it with the workflow:

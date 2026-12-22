@@ -19,6 +19,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Checks the English source strings (the Transifex source) against the
+  # Nextcloud translation guidelines and their usage in the code.
+  # Needs no dependencies, so it reports quickly and independent of the build.
+  l10n-source-strings:
+    name: Lint English source strings
+    if: |
+      (github.event_name != 'push' || github.actor != 'nextcloud-bot')
+      && (github.event_name != 'workflow_dispatch' || github.event.inputs.submit_existing_tag == '')
+    runs-on: ubuntu-latest-low
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: latest
+
+      - name: Lint English source strings
+        run: bun run lint:i18n
+
   build:
     # Skip direct pushes from Nextcloud bot (e.g. Transifex l10n commits)
     # Also skip when manually resubmitting an existing release tag.

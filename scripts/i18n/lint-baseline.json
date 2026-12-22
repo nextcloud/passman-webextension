@@ -1,0 +1,638 @@
+{
+    "$comment": "Known i18n lint violations that need a code change to fix. Do not add new entries for new code, fix the string instead. See scripts/i18n/lint-source-strings.ts.",
+    "entries": [
+        {
+            "rule": "ascii-quotes",
+            "file": "public/_locales/en/messages.json",
+            "key": "enable_auto_unlock_description"
+        },
+        {
+            "rule": "ascii-quotes",
+            "file": "public/_locales/en/messages.json",
+            "key": "migrate_legacy_ignored_sites_hint"
+        },
+        {
+            "rule": "ascii-quotes",
+            "file": "public/_locales/en/messages.json",
+            "key": "offline_cache_forced_fallback_notice"
+        },
+        {
+            "rule": "ascii-quotes",
+            "file": "public/_locales/en/messages.json",
+            "key": "setup_offline_cache_fallback_notice"
+        },
+        {
+            "rule": "concatenation",
+            "file": "src/entrypoints/background/messages/addNewServerConnection.ts",
+            "key": "login_failed",
+            "reason": "Needs its own key for the HTTP 401 case."
+        },
+        {
+            "rule": "contraction",
+            "file": "public/_locales/en/messages.json",
+            "key": "begin"
+        },
+        {
+            "rule": "contraction",
+            "file": "public/_locales/en/messages.json",
+            "key": "credentials_found_for_site"
+        },
+        {
+            "rule": "contraction",
+            "file": "public/_locales/en/messages.json",
+            "key": "done_donate"
+        },
+        {
+            "rule": "contraction",
+            "file": "public/_locales/en/messages.json",
+            "key": "edit_insufficient_permissions"
+        },
+        {
+            "rule": "contraction",
+            "file": "public/_locales/en/messages.json",
+            "key": "enable_update_url"
+        },
+        {
+            "rule": "contraction",
+            "file": "public/_locales/en/messages.json",
+            "key": "iam_sure"
+        },
+        {
+            "rule": "contraction",
+            "file": "public/_locales/en/messages.json",
+            "key": "no_password_match"
+        },
+        {
+            "rule": "ellipsis",
+            "file": "public/_locales/en/messages.json",
+            "key": "page_rules_picker_loading"
+        },
+        {
+            "rule": "ellipsis",
+            "file": "public/_locales/en/messages.json",
+            "key": "page_rules_search_placeholder"
+        },
+        {
+            "rule": "nested-translation",
+            "file": "src/spa_partials/FormElements/ExtendedPasswordInputField.svelte",
+            "key": "copy_to_clipboard",
+            "reason": "Needs one key per copied field instead of inserting the field name."
+        },
+        {
+            "rule": "placeholder-positional",
+            "file": "public/_locales/en/messages.json",
+            "key": "offline_cache_size"
+        },
+        {
+            "rule": "placeholder-unused",
+            "file": "public/_locales/en/messages.json",
+            "key": "offline_cache_size"
+        },
+        {
+            "rule": "plural-count",
+            "file": "public/_locales/en/messages.json",
+            "key": "browser_action_title_login"
+        },
+        {
+            "rule": "plural-count",
+            "file": "public/_locales/en/messages.json",
+            "key": "credentials_found_for_site"
+        },
+        {
+            "rule": "plural-count",
+            "file": "public/_locales/en/messages.json",
+            "key": "credentials_in_db"
+        },
+        {
+            "rule": "plural-count",
+            "file": "public/_locales/en/messages.json",
+            "key": "vault_recovery_repair_summary"
+        },
+        {
+            "rule": "plural-count",
+            "file": "public/_locales/en/messages.json",
+            "key": "vault_recovery_scan_summary"
+        },
+        {
+            "rule": "plural-count",
+            "file": "public/_locales/en/messages.json",
+            "key": "vault_recovery_selected_count"
+        },
+        {
+            "rule": "plural-count",
+            "file": "public/_locales/en/messages.json",
+            "key": "vault_recovery_skipped_encryption_hint"
+        },
+        {
+            "rule": "product-name",
+            "file": "public/_locales/en/messages.json",
+            "key": "could_not_get_backend_passman_client"
+        },
+        {
+            "rule": "product-name",
+            "file": "public/_locales/en/messages.json",
+            "key": "could_not_get_passman_client"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_components/PasswordGenerator.svelte",
+            "key": "pw_length",
+            "reason": "Needs a separate key whose message contains the colon, the plain label is used elsewhere too."
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_components/Settings/ExtendedSettings.svelte",
+            "key": "extension_version"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_components/Settings/InitialSettingsSelectionCards.svelte",
+            "key": "extension_version"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_components/Settings/LegacySettingsMigrate.svelte",
+            "key": "server",
+            "reason": "Needs a separate key whose message contains the colon, the plain label is used elsewhere too."
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_components/Settings/LegacySettingsMigrate.svelte",
+            "key": "vault"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/CredentialEditSections/EditOTP.svelte",
+            "key": "algorithm"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/CredentialEditSections/EditOTP.svelte",
+            "key": "digits"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/CredentialEditSections/EditOTP.svelte",
+            "key": "issuer"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/CredentialEditSections/EditOTP.svelte",
+            "key": "label",
+            "reason": "Needs a separate key whose message contains the colon, the plain label is used elsewhere too."
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/CredentialEditSections/EditOTP.svelte",
+            "key": "one_time_password",
+            "reason": "Needs a separate key whose message contains the colon, the plain label is used elsewhere too."
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/CredentialEditSections/EditOTP.svelte",
+            "key": "period"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/CredentialEditSections/EditOTP.svelte",
+            "key": "type"
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/CredentialEditSections/EditPasswordIntegrationForGeneral.svelte",
+            "key": "pw_length",
+            "reason": "Needs a separate key whose message contains the colon, the plain label is used elsewhere too."
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/PasswordPickerSections/PickerTabGenerate.svelte",
+            "key": "pw_length",
+            "reason": "Needs a separate key whose message contains the colon, the plain label is used elsewhere too."
+        },
+        {
+            "rule": "punctuation-outside",
+            "file": "src/spa_partials/PasswordPickerSections/PickerTabSearch.svelte",
+            "key": "search_for",
+            "reason": "Needs a separate key whose message contains the colon, the plain label is used elsewhere too."
+        },
+        {
+            "rule": "terminology",
+            "file": "public/_locales/en/messages.json",
+            "key": "detected_changed_login",
+            "reason": "Unused, see unused-key."
+        },
+        {
+            "rule": "terminology",
+            "file": "public/_locales/en/messages.json",
+            "key": "enable_user_event_based_form_detection",
+            "reason": "Technical term for DOM user events, not a person or account."
+        },
+        {
+            "rule": "terminology",
+            "file": "public/_locales/en/messages.json",
+            "key": "enable_user_event_based_form_detection_description",
+            "reason": "Technical term for DOM user events, not a person or account."
+        },
+        {
+            "rule": "terminology",
+            "file": "public/_locales/en/messages.json",
+            "key": "vault_recovery_broken_hint"
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "account_added",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "auto_login",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "back",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "btn_save_site",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "btn_search",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "continue",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "copy",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "credential_saved",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "credentials_found_for_site",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "credentials_in_db",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "custom_fields_header_type",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "detected_changed_login",
+            "reason": "Unused, see unused-key."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "detected_changed_url",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "detected_new_login",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "disable_browser_autofill",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "disable_page",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "disable_picker_text",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "disable_site",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "donate",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "donate_button_title",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "done",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "done_donate",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "empty_master_key",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "enable_debug",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "enable_update_url",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "enter_master_password",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "enter_master_password_desc",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "finish",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "forgot_password",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "github",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "hide_adv",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "http_warning",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "iam_sure",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "ignore_site",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "ignore_site_placeholder",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "ignore_site_tab",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "invalid_host",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "invalid_server_settings",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "master_pw_warning",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "min_digits",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "msg_reset_extension",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "next",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "nextcloud_settings",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "no_credentials_found",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "no_credentials_found_for_site",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "no_sites_ignored",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "no_vaults",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "password_picker_gotolist",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "please_enter_nextcloud_credentials",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "prev",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "refresh_timer",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "remember_master_password",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "reset_extension",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "save_to",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "saving_to",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "select_password_picker_default_tab",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "select_vault",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "server_settings",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "show_adv",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "site_ignored",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "toggle_advanced",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "url_ignored",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "use_generated_password",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "vault_recovery_dry_run_hint",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "vault_recovery_dry_run_label",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        },
+        {
+            "rule": "unused-key",
+            "file": "public/_locales/en/messages.json",
+            "key": "vault_settings",
+            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
+        }
+    ]
+}
