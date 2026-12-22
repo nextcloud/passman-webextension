@@ -205,6 +205,7 @@ export default class ExtensionSettingsService {
                 break;
             case ExtensionSettingsOptions.offlineCacheStorageBackend:
                 returnValue = "indexeddb" as ExtensionSettings[K];
+                break;
             case ExtensionSettingsOptions.enableDoorhanger:
                 returnValue = true as ExtensionSettings[K];
                 break;
