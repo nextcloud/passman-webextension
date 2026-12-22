@@ -181,17 +181,13 @@
     "message": "Detected changed password for user",
     "description": "Detected changed password for user"
   },
-  "browser_action_title_login": {
-    "message": "Passman - $CREDENTIAL_AMOUNT$ $PLURAL$ found for this page",
-    "description": "String for the browser action",
+  "browser_action_title_credentials_found": {
+    "message": "Passman - Credentials found for this page: $CREDENTIAL_AMOUNT$",
+    "description": "Tooltip of the browser toolbar button, shows how many credentials match the current page",
     "placeholders": {
       "credential_amount": {
         "content": "$1",
         "example": "4"
-      },
-      "plural": {
-        "content": "$2",
-        "example": "credentials"
       }
     }
   },
@@ -696,7 +692,7 @@
     "description": "Unlock without refresh button label"
   },
   "credentials_found_for_site": {
-    "message": "We've found $AMOUNT$ credentials for this site",
+    "message": "Credentials found for this site: $AMOUNT$",
     "description": "Amount of the credentials found for the current site",
     "placeholders": {
       "amount": {
@@ -726,7 +722,7 @@
     }
   },
   "credentials_in_db": {
-    "message": "$AMOUNT$ credentials in the database",
+    "message": "Credentials in the database: $AMOUNT$",
     "description": "Amount of the credentials in the database",
     "placeholders": {
       "amount": {
@@ -2038,7 +2034,7 @@
     "description": "Explanation shown next to the vault recovery entry point on the credential list decrypt-failure error"
   },
   "vault_recovery_skipped_encryption_hint": {
-    "message": "$COUNT$ credentials with decryption errors have been detected and were left out of this list. Vault recovery can diagnose the vault.",
+    "message": "Credentials with decryption errors were left out of this list: $COUNT$. Vault recovery can diagnose the vault.",
     "description": "Notice on the credential list when some credentials were skipped after an encryption error",
     "placeholders": {
       "count": {
