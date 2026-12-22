@@ -22,6 +22,7 @@ const fs = require('fs');
 const path = require('path');
 
 const MESSAGES_RELATIVE_RE = /^_locales[/\\]([^/\\]+)[/\\]messages\.json$/;
+const PLACEHOLDER_TOKEN_RE = /\$([a-z0-9_@]+)\$/gi;
 
 /**
  * Copy missing `placeholders` from English entries into a locale messages object.
@@ -53,13 +54,48 @@ function applyPlaceholdersFromEnglish(en, localeData) {
 }
 
 /**
+ * Remove entries whose message uses a $PLACEHOLDER$ that is not defined in its
+ * `placeholders` map. A single such entry makes the browser reject the whole
+ * extension, while a missing entry just falls back to the default locale (en).
+ *
+ * Run this after applyPlaceholdersFromEnglish, otherwise valid translations are
+ * dropped only because Transifex omitted their placeholders.
+ *
+ * @param {Record<string, any>} localeData Mutated in place
+ * @returns {string[]} Dropped keys
+ */
+function dropEntriesWithUndefinedPlaceholders(localeData) {
+    const droppedKeys = [];
+
+    for (const [key, entry] of Object.entries(localeData)) {
+        if (typeof entry?.message !== 'string') {
+            continue;
+        }
+        // Placeholder names are case-insensitive.
+        const defined = new Set(
+            Object.keys(entry.placeholders ?? {}).map((name) => name.toLowerCase())
+        );
+        const usedTokens = [...entry.message.matchAll(PLACEHOLDER_TOKEN_RE)];
+        if (usedTokens.some(([, name]) => !defined.has(name.toLowerCase()))) {
+            delete localeData[key];
+            droppedKeys.push(key);
+        }
+    }
+
+    return droppedKeys;
+}
+
+/**
  * Patch non-English locale messages.json entries in a WXT public-assets list
  * in place, replacing them with fixed relativeDest/contents objects so the copy
  * step writes corrected output without touching source files.
  *
+ * Translations that still use undefined placeholders afterwards are left out of
+ * the output with a warning (also in quiet mode, they need a fix in Transifex).
+ *
  * @param {Array<object>} files WXT ResolvedPublicFile list (mutated in place)
  * @param {{ quiet?: boolean }} [options]
- * @returns {{ filesFixed: number, keysFixed: number }}
+ * @returns {{ filesFixed: number, keysFixed: number, keysDropped: number }}
  */
 function patchPublicLocaleAssets(files, options = {}) {
     const quiet = options.quiet === true;
@@ -80,6 +116,7 @@ function patchPublicLocaleAssets(files, options = {}) {
 
     let filesFixed = 0;
     let keysFixed = 0;
+    let keysDropped = 0;
 
     for (let i = 0; i < files.length; i++) {
         const file = files[i];
@@ -93,8 +130,16 @@ function patchPublicLocaleAssets(files, options = {}) {
             : fs.readFileSync(file.absoluteSrc, 'utf8');
         const localeData = JSON.parse(source);
         const fixedKeys = applyPlaceholdersFromEnglish(en, localeData);
+        const droppedKeys = dropEntriesWithUndefinedPlaceholders(localeData);
 
-        if (fixedKeys === 0) {
+        if (droppedKeys.length > 0) {
+            keysDropped += droppedKeys.length;
+            console.warn(
+                `Dropped ${droppedKeys.length} "${match[1]}" translation(s) with undefined placeholders, falling back to English (fix them in Transifex): ${droppedKeys.join(', ')}`
+            );
+        }
+
+        if (fixedKeys === 0 && droppedKeys.length === 0) {
             continue;
         }
 
@@ -116,7 +161,7 @@ function patchPublicLocaleAssets(files, options = {}) {
         );
     }
 
-    return { filesFixed, keysFixed };
+    return { filesFixed, keysFixed, keysDropped };
 }
 
 /**
@@ -175,6 +220,7 @@ function fixLocalePlaceholders(localesDir, options = {}) {
 
 module.exports = {
     applyPlaceholdersFromEnglish,
+    dropEntriesWithUndefinedPlaceholders,
     fixLocalePlaceholders,
     patchPublicLocaleAssets,
 };
