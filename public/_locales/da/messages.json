@@ -1420,7 +1420,7 @@
         "description": "Success message after Nextcloud login"
     },
     "server_connection_add_failed": {
-        "message": "Could not add the server connection.",
+        "message": "Serverforbindelsen kunne ikke tilføjes.",
         "description": "Error message when adding a Nextcloud server connection failed without a more specific reason"
     },
     "login_failed": {
