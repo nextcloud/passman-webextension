@@ -1260,7 +1260,7 @@
         "description": "Fallback error when legacy settings import fails for another reason"
     },
     "migrate_legacy_success_count": {
-        "message": "Server connections imported from the previous installation: $COUNT$",
+        "message": "Connexions serveurs importées à partir de l'installation précédente : $COUNT$",
         "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections"
     },
     "passman_app_required": {
@@ -1420,7 +1420,7 @@
         "description": "Success message after Nextcloud login"
     },
     "server_connection_add_failed": {
-        "message": "Could not add the server connection.",
+        "message": "Impossible d'ajouter la connexion au serveur.",
         "description": "Error message when adding a Nextcloud server connection failed without a more specific reason"
     },
     "login_failed": {
@@ -1668,7 +1668,7 @@
         "description": "Shown in an expanded vault recovery scan row when no decrypted credential fields are available"
     },
     "vault_recovery_readonly_notice": {
-        "message": "Read-only preview. File contents are not downloaded.",
+        "message": "Prévisualisation en lecture seule. Les contenus des fichiers ne sont pas téléchargés.",
         "description": "Notice above the recovered credential field preview in the vault recovery tool"
     },
     "vault_recovery_ok_detail": {

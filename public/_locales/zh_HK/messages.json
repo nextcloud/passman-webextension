@@ -352,7 +352,7 @@
         "description": "Default vault"
     },
     "default_vault_desc": {
-        "message": "Select the vault that you want to keep in sync with the web browser.",
+        "message": "選擇您要與網頁瀏覽器保持同步的密碼庫。",
         "description": "Select the vault that you want to keep in sync with the web browser."
     },
     "enter_master_password": {
@@ -648,7 +648,7 @@
         "description": "Refresh the credential list"
     },
     "donate_button_title": {
-        "message": "Development depends on donations, please support us",
+        "message": "開發工作有賴捐款支持，請支持我們。",
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
@@ -752,7 +752,7 @@
         "description": "Error message when trying to upload a file in the popup"
     },
     "clear_tab_url_filter": {
-        "message": "Clear tab URL filter",
+        "message": "清除分頁網址篩選條件",
         "description": "Clear tab URL filter button label"
     },
     "no_matching_credentials": {
@@ -796,11 +796,11 @@
         "description": "Page rules"
     },
     "page_rules_description": {
-        "message": "Set up rules that override the global extension behavior for a specific page. A rule applies only to the exact host name (and port) it was saved for: a rule for www.example.com does not apply to login.example.com or example.com. Paths are not distinguished.",
+        "message": "設定規則，以覆寫擴充功能在特定網頁上的全域行為。規則僅適用於儲存該規則時指定的確切主機名稱（及連接埠）：適用於 www.example.com 的規則並不適用於 login.example.com 或 example.com。不區分路徑。",
         "description": "Page rules card description. Keep the example host names as they are."
     },
     "page_rules_ignore_subdomain_description": {
-        "message": "Also shows credentials saved for other subdomains of the same domain on this page. Has no effect on the other subdomains: set the rule there as well to use it on them.",
+        "message": "在此網頁上亦顯示為同一網域下其他子網域儲存的登入憑證。此規則不會影響其他子網域：若要在其他子網域使用此規則，亦須在該處設定規則。",
         "description": "Hint below the ignore subdomain override of a page rule"
     },
     "page_rules_existing_rules": {
@@ -1260,7 +1260,7 @@
         "description": "Fallback error when legacy settings import fails for another reason"
     },
     "migrate_legacy_success_count": {
-        "message": "Server connections imported from the previous installation: $COUNT$",
+        "message": "從先前的安裝匯入的伺服器連線：$COUNT$",
         "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections"
     },
     "passman_app_required": {
@@ -1420,7 +1420,7 @@
         "description": "Success message after Nextcloud login"
     },
     "server_connection_add_failed": {
-        "message": "Could not add the server connection.",
+        "message": "無法新增伺服器連線。",
         "description": "Error message when adding a Nextcloud server connection failed without a more specific reason"
     },
     "login_failed": {
@@ -1652,11 +1652,11 @@
         "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
     },
     "vault_recovery_malformed_hint": {
-        "message": "Credentials with invalid field values, like \"false\" instead of a text: $COUNT$. Such values can break the search and URL matching. A repair stores them as text or as empty field. Credentials shared with you can only be repaired by their owner.",
+        "message": "包含無效欄位值的登入憑證（例如以「false」代替文字）：$COUNT$。這些值可能導致搜尋及網址配對功能失效。修復時會將這些值儲存為文字或清空欄位。與您共享的登入憑證只能由其擁有者修復。",
         "description": "Explanation shown in the vault recovery scan results, if credentials with malformed (non-text) field values were found. The count is placed as a value after a label on purpose, since browser i18n does not support plural forms."
     },
     "vault_recovery_malformed_fields": {
-        "message": "Fields with invalid values: $FIELDS$",
+        "message": "包含無效值的欄位：$FIELDS$",
         "description": "Lists payload field names that decrypt fine, but contain an invalid (non-text) value, in the vault recovery scan details"
     },
     "vault_recovery_preview_title": {
@@ -1824,7 +1824,7 @@
         "description": "Notice on the credential list when some credentials were skipped after an encryption error"
     },
     "vault_recovery_malformed_list_hint": {
-        "message": "Detected credentials with invalid field values: $COUNT$. Such values can break the search and URL matching. Vault recovery can repair them.",
+        "message": "偵測到包含無效欄位值的登入憑證：$COUNT$。這些值可能導致搜尋及網址配對功能失效。密碼庫復原功能可修復這些憑證。",
         "description": "Notice on the credential list when credentials with malformed (non-text) field values, like \"false\" instead of a username, have been detected."
     },
     "vault_recovery_destination_section": {
