@@ -10,12 +10,15 @@ import {
 } from "./getPartiallyDecryptedFilteredCredentialsList";
 import { ExtensionBadgeService } from "~/services/backend/ExtensionBadgeService";
 import browser from "webextension-polyfill";
+import type { VaultRef } from "~/lib/credentialRef";
 import { onMessage } from "@/entrypoints/background/messaging";
 import { i18n } from "~/lib/i18n";
 import { logger } from "~/services/ConsoleLoggingService";
 
 export interface CreateCredentialForPickerMessagingRequest {
     credentialData: Partial<DecryptedCredentialInterface>;
+    /** Vault to save the credential in. Defaults to the default vault. */
+    vaultRef?: VaultRef;
 }
 
 export interface CreateCredentialForPickerMessagingResponse {
@@ -57,10 +60,10 @@ onMessage('createCredentialForPicker', async (message) => {
 
     await PassmanClientService.getBackendPassmanClient().then(async (backendPassmanClient) => {
         if (backendPassmanClient) {
-            return await SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
+            return await SyncedVaultService.getVaultInfoByRefOrDefault(message.data?.vaultRef).then(async (vaultInfo) => {
                 try {
-                    if (defaultVaultInfo) {
-                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, defaultVaultInfo, { cached: true });
+                    if (vaultInfo) {
+                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, vaultInfo, { cached: true });
                         if (loadResult.status === 'unlocked') {
                             const myVault = loadResult.vault;
 
@@ -84,10 +87,10 @@ onMessage('createCredentialForPicker', async (message) => {
                             if (await credential.save()) {
                                 myVault.credentials.push(credential);
                                 status = true;
-                                decryptedPartialCredentialData = toDecryptedPartialCredentialData(credential, true);
+                                decryptedPartialCredentialData = toDecryptedPartialCredentialData(credential, vaultInfo, true);
 
                                 // Refresh all tab badges to show updated credential counts
-                                ExtensionBadgeService.createIconForTab(senderTab, false, myVault);
+                                ExtensionBadgeService.createIconForTab(senderTab);
                                 // credential.save() already upserted into the shared IndexedDB model store;
                                 // popup opens via getFullVaultByGuid(..., true) / restore — no forced network refresh.
                                 // keep it here as a reference for the future if required. maybe use it for a new feature.
@@ -101,7 +104,9 @@ onMessage('createCredentialForPicker', async (message) => {
                             errorMessage = i18n.getMessage('could_not_decrypt_vault');
                         }
                     } else {
-                        errorMessage = i18n.getMessage('no_default_vault_info_found');
+                        errorMessage = message.data?.vaultRef
+                            ? i18n.getMessage('could_not_get_selected_vault_by_guid')
+                            : i18n.getMessage('no_default_vault_info_found');
                     }
                 } catch (exception) {
                     logger.error(exception);

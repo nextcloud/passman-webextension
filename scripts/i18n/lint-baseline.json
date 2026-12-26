@@ -577,12 +577,6 @@
         {
             "rule": "unused-key",
             "file": "public/_locales/en/messages.json",
-            "key": "select_vault",
-            "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
-        },
-        {
-            "rule": "unused-key",
-            "file": "public/_locales/en/messages.json",
             "key": "server_settings",
             "reason": "Unused since the v3 rewrite. Remove the key, or use it again."
         },

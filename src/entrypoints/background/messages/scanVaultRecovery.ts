@@ -1,5 +1,6 @@
 import PassmanClientService from "~/services/PassmanClientService";
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+import SyncedVaultService from "~/services/SyncedVaultService";
+import type { VaultRef } from "~/lib/credentialRef";
 import { VaultRecoveryService } from "@binsky/passman-client-ts/lib/Service/VaultRecovery/VaultRecoveryService";
 import type {
     VaultKeyCandidateInterface
@@ -13,6 +14,8 @@ import { logger } from "~/services/ConsoleLoggingService";
 
 export interface ScanVaultRecoveryRequest {
     candidates: VaultKeyCandidateInterface[];
+    /** Vault to scan. Defaults to the default vault. */
+    vaultRef?: VaultRef;
 }
 
 export interface ScanVaultRecoveryResponse {
@@ -22,7 +25,7 @@ export interface ScanVaultRecoveryResponse {
 }
 
 /**
- * Read-only vault recovery diagnosis. Loads the default vault fresh (no cache) so a wrong / partially
+ * Read-only vault recovery diagnosis. Loads the vault fresh (no cache) so a wrong / partially
  * broken vaultKey never short-circuits the credential list, then delegates candidate probing to
  * {@link VaultRecoveryService.scan}. Never mutates the vault or uploads anything.
  */
@@ -35,12 +38,12 @@ onMessage('scanVaultRecovery', async (message) => {
             return { status: false, errorMessage: i18n.getMessage('could_not_get_passman_client'), report };
         }
 
-        const defaultVaultInfo = await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo);
-        if (!defaultVaultInfo) {
+        const vaultInfo = await SyncedVaultService.getVaultInfoByRefOrDefault(message.data.vaultRef);
+        if (!vaultInfo) {
             return { status: false, errorMessage: i18n.getMessage('no_vault_info_in_extension_settings'), report };
         }
 
-        const vault = await backendPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, false);
+        const vault = await backendPassmanClient.getFullVaultByGuid(vaultInfo.guid, false);
         if (!vault) {
             return { status: false, errorMessage: i18n.getMessage('could_not_get_selected_vault_by_guid'), report };
         }

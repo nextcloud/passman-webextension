@@ -3,18 +3,17 @@ import PassmanClientService from "~/services/PassmanClientService";
 import type {
     SerializableTransferCredentialInterface
 } from "@binsky/passman-client-ts/lib/Interfaces/Credential/SerializableTransferCredentialInterface";
+import type { VaultRef } from "~/lib/credentialRef";
 import { onMessage } from '../messaging';
 import { i18n } from "~/lib/i18n";
 import { logger } from "~/services/ConsoleLoggingService";
-
-export type GetCredentialsForVaultMessagingConfiguration = {
-    vaultGuid: string
-}
 
 export type GetCredentialsForVaultMessagingRequest = {
     getCachedIfPossible?: boolean
     /** Returns a single credential by guid in the serializedCredentials array, if provided. */
     guid?: string
+    /** Vault to read from. Defaults to the default vault. */
+    vaultRef?: VaultRef
 }
 
 export type GetCredentialsForVaultMessagingResponse = {
@@ -32,12 +31,12 @@ onMessage('getCredentialsForVault', async (message) => {
     await PassmanClientService.getBackendPassmanClient().then(async (backendPassmanClient) => {
         logger.log("backendPassmanClient", backendPassmanClient);
         if (backendPassmanClient) {
-            return await SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
+            return await SyncedVaultService.getVaultInfoByRefOrDefault(message.data?.vaultRef).then(async (vaultInfo) => {
                 try {
-                    if (defaultVaultInfo) {
+                    if (vaultInfo) {
                         // get from cache by default except no-cache is explicitly requested
                         logger.log("getCachedIfPossible", message.data?.getCachedIfPossible);
-                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, defaultVaultInfo, {
+                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, vaultInfo, {
                             cached: message.data?.getCachedIfPossible === true,
                             refreshIfEmpty: 'network'
                         });

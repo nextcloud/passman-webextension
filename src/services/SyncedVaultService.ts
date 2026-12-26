@@ -10,6 +10,12 @@ import ExtensionSettingsService, {
 } from "~/services/ExtensionSettingsService";
 import ServerConnectionDirectoryService from "~/services/ServerConnectionDirectoryService";
 
+/** Stored info of a configured vault, including the connection it belongs to. */
+export type SyncedVaultInfo = DefaultVaultInfo & { connectionId: string };
+
+/** Either all vaults of a scope, or a single vault. */
+export type VaultSelection = VaultScope | VaultRef;
+
 export type LoadVaultOptions = {
     /** Prefer the in-memory vault or the model store. False always fetches from the server. */
     cached: boolean;
@@ -20,9 +26,11 @@ export type LoadVaultOptions = {
     refreshIfEmpty?: "cached" | "network";
 };
 
-export type LoadVaultResult =
-    | { status: "unlocked"; vaultInfo: DefaultVaultInfo; vault: Vault }
-    | { status: "wrong_password" | "not_found" | "failed"; vaultInfo: DefaultVaultInfo };
+export type UnlockedVault = { status: "unlocked"; vaultInfo: SyncedVaultInfo; vault: Vault };
+
+export type LoadVaultFailure = { status: "wrong_password" | "not_found" | "failed"; vaultInfo: SyncedVaultInfo };
+
+export type LoadVaultResult = UnlockedVault | LoadVaultFailure;
 
 /**
  * Single place to resolve, load and unlock the vaults configured for the active connection.
@@ -35,32 +43,58 @@ export default class SyncedVaultService {
         Map<string, Promise<Vault | void>>
     >();
 
-    public static getDefaultVaultInfo(): Promise<DefaultVaultInfo | null> {
-        return ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo);
+    public static async getDefaultVaultInfo(): Promise<SyncedVaultInfo | null> {
+        return (await SyncedVaultService.getVaultInfos("default"))[0] ?? null;
     }
 
     /**
      * Vaults of the active connection for the given scope, default vault first.
      */
-    public static async getVaultInfos(scope: VaultScope): Promise<DefaultVaultInfo[]> {
-        const { defaultVault, additionalVaults } = await ServerConnectionDirectoryService.getActiveVaultConfiguration();
+    public static async getVaultInfos(scope: VaultScope): Promise<SyncedVaultInfo[]> {
+        const { connectionId, defaultVault, additionalVaults } =
+            await ServerConnectionDirectoryService.getActiveVaultConfiguration();
+        if (!connectionId) {
+            return [];
+        }
         return [
             ...(defaultVault ? [defaultVault] : []),
             ...(scope === "all" ? additionalVaults : []),
-        ];
+        ].map((vault) => ({ ...vault, connectionId }));
     }
 
     /**
      * Returns the stored vault info for a reference, or null if it does not point to a configured vault of the active connection.
      * References from the UI or content scripts have to be resolved with this method before they are used.
      */
-    public static async getVaultInfoByRef(ref: VaultRef): Promise<DefaultVaultInfo | null> {
-        const { connectionId, defaultVault, additionalVaults } =
-            await ServerConnectionDirectoryService.getActiveVaultConfiguration();
-        if (!connectionId || ref.connectionId !== connectionId) {
-            return null;
+    public static async getVaultInfoByRef(ref: VaultRef): Promise<SyncedVaultInfo | null> {
+        const vaultInfos = await SyncedVaultService.getVaultInfos("all");
+        return (
+            vaultInfos.find((info) => info.connectionId === ref.connectionId && info.guid === ref.vaultGuid) ?? null
+        );
+    }
+
+    /**
+     * Vaults for the given selection. Without a selection, the vault scope of the extension settings is used.
+     * Empty if no vault is configured, or if the selected vault is not a configured one.
+     */
+    public static async resolveVaultInfos(selection?: VaultSelection): Promise<SyncedVaultInfo[]> {
+        if (typeof selection === "object") {
+            const vaultInfo = await SyncedVaultService.getVaultInfoByRef(selection);
+            return vaultInfo ? [vaultInfo] : [];
         }
-        return [defaultVault, ...additionalVaults].find((vault) => vault?.guid === ref.vaultGuid) ?? null;
+        return SyncedVaultService.getVaultInfos(
+            selection ??
+                (await ExtensionSettingsService.getPartialExtensionSettings(
+                    ExtensionSettingsOptions.vaultScope,
+                    true,
+                )) ??
+                "all",
+        );
+    }
+
+    /** The referenced vault, or the default vault without a reference. */
+    public static getVaultInfoByRefOrDefault(ref?: VaultRef): Promise<SyncedVaultInfo | null> {
+        return ref ? SyncedVaultService.getVaultInfoByRef(ref) : SyncedVaultService.getDefaultVaultInfo();
     }
 
     /**
@@ -68,7 +102,7 @@ export default class SyncedVaultService {
      */
     public static async loadVault(
         client: PassmanClient,
-        vaultInfo: DefaultVaultInfo,
+        vaultInfo: SyncedVaultInfo,
         options: LoadVaultOptions,
     ): Promise<LoadVaultResult> {
         try {
@@ -101,7 +135,7 @@ export default class SyncedVaultService {
      */
     public static loadVaults(
         client: PassmanClient,
-        vaultInfos: DefaultVaultInfo[],
+        vaultInfos: SyncedVaultInfo[],
         options: LoadVaultOptions,
     ): Promise<LoadVaultResult[]> {
         return Promise.all(vaultInfos.map((vaultInfo) => SyncedVaultService.loadVault(client, vaultInfo, options)));

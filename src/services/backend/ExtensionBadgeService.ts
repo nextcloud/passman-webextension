@@ -1,7 +1,7 @@
 import ExtensionUnlockService from "@/services/ExtensionUnlockService";
 import { CustomCredentialFilterService } from "@/services/CustomCredentialFilterService";
-import type Vault from "@binsky/passman-client-ts/lib/Model/Vault";
-import ContextMenuService from "@/services/backend/ContextMenuService";
+import type { UnlockedVault } from "@/services/SyncedVaultService";
+import ContextMenuService, { type ContextMenuCredential } from "@/services/backend/ContextMenuService";
 import { i18n } from "@/lib/i18n";
 import browser from "webextension-polyfill";
 import type Credential from "@binsky/passman-client-ts/lib/Model/Credential";
@@ -20,15 +20,11 @@ export class ExtensionBadgeService {
     public static readonly updateAllTabsIcon = (isFrontendCall = false) => {
         ExtensionUnlockService.isUnlocked().then((isUnlocked) => {
             if (isUnlocked) {
-                ExtensionUnlockService.getUnlockedDefaultVault(isFrontendCall).then(async (vault) => {
-                    if (vault) {
-                        if (vault.credentials.length <= 1) {
-                            await vault.refresh(true);
-                        }
-
+                ExtensionUnlockService.getUnlockedVaults(undefined, isFrontendCall).then(async (vaults) => {
+                    if (vaults.length > 0) {
                         browser.tabs.query({}).then(async (tabs) => {
                             for (const tab of tabs) {
-                                await ExtensionBadgeService.createIconForTab(tab, true, vault, isFrontendCall);
+                                await ExtensionBadgeService.createIconForTab(tab, true, vaults, isFrontendCall);
                             }
                         });
                     }
@@ -43,43 +39,42 @@ export class ExtensionBadgeService {
      * Creates / updates the tab icon with the credential count. Updates the tab specific context menu as well (if it is active).
      * @param tab
      * @param ignoreUnlockedCheck could cause errors if this is true, but the extension is not unlocked! use carefully!
-     * @param vault
+     * @param vaults Unlocked vaults to count the credentials of. Defaults to the vaults of the vault scope from the extension settings.
      * @param isFrontendCall
      */
-    public static readonly createIconForTab = async (tab: browser.Tabs.Tab, ignoreUnlockedCheck = false, vault?: Vault, isFrontendCall = false) => {
-        if (!vault) {
-            vault = await ExtensionUnlockService.getUnlockedDefaultVault(isFrontendCall);
-            if (vault) {
-                if (vault.credentials.length <= 1) {
-                    await vault.refresh(true);
-                }
-            }
-        }
+    public static readonly createIconForTab = async (tab: browser.Tabs.Tab, ignoreUnlockedCheck = false, vaults?: UnlockedVault[], isFrontendCall = false) => {
+        vaults ??= await ExtensionUnlockService.getUnlockedVaults(undefined, isFrontendCall);
         const url = tab.url ?? tab.pendingUrl;
 
-        if (!vault || !ignoreUnlockedCheck && !await ExtensionUnlockService.isUnlocked() || !url) {
+        if (vaults.length === 0 || !ignoreUnlockedCheck && !await ExtensionUnlockService.isUnlocked() || !url) {
             return;
         }
 
-        const skippedEncryptionErrors: Credential[] = [];
-        const credentialsForUrl = await CustomCredentialFilterService.getCredentialsByUrl(
-            url,
-            vault.credentials,
-            (credential) => {
-                skippedEncryptionErrors.push(credential);
+        const credentialsForUrl: ContextMenuCredential[] = [];
+        for (const { vault, vaultInfo } of vaults) {
+            const skippedEncryptionErrors: Credential[] = [];
+            const vaultCredentialsForUrl = await CustomCredentialFilterService.getCredentialsByUrl(
+                url,
+                vault.credentials,
+                (credential) => {
+                    skippedEncryptionErrors.push(credential);
+                }
+            );
+            for (const credential of vaultCredentialsForUrl ?? []) {
+                credentialsForUrl.push({ credential, vaultInfo });
             }
-        );
-        if (skippedEncryptionErrors.length > 0) {
-            try {
-                await EncryptionErrorSkippedCredentialStore.merge(vault.guid, skippedEncryptionErrors);
-            } catch (exception) {
-                logger.error('[ExtensionBadgeService] failed to store skipped encryption errors', exception);
+            if (skippedEncryptionErrors.length > 0) {
+                try {
+                    await EncryptionErrorSkippedCredentialStore.merge(vault.guid, skippedEncryptionErrors);
+                } catch (exception) {
+                    logger.error('[ExtensionBadgeService] failed to store skipped encryption errors', exception);
+                }
             }
         }
-        const credentialAmount = credentialsForUrl?.length ?? 0;
+        const credentialAmount = credentialsForUrl.length;
 
         if (tab.active) {
-            ContextMenuService.updateActiveTabSpecificContextMenuItems(credentialsForUrl ?? []);
+            ContextMenuService.updateActiveTabSpecificContextMenuItems(credentialsForUrl);
         }
 
         await browserAction.setBadgeText({

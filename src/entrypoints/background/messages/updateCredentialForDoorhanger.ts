@@ -6,12 +6,15 @@ import {
 } from "./getPartiallyDecryptedFilteredCredentialsList";
 import { ExtensionBadgeService } from "~/services/backend/ExtensionBadgeService";
 import browser from "webextension-polyfill";
+import type { VaultRef } from "~/lib/credentialRef";
 import { onMessage } from "@/entrypoints/background/messaging";
 import { i18n } from "~/lib/i18n";
 import { logger } from "~/services/ConsoleLoggingService";
 
 export interface UpdateCredentialForDoorhangerMessagingRequest {
     guid: string;
+    /** Vault that contains the credential. Defaults to the default vault. */
+    vaultRef?: VaultRef;
     username?: string;
     email?: string;
     password: string;
@@ -49,10 +52,10 @@ onMessage('updateCredentialForDoorhanger', async (message) => {
 
     await PassmanClientService.getBackendPassmanClient().then(async (backendPassmanClient) => {
         if (backendPassmanClient) {
-            return await SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
+            return await SyncedVaultService.getVaultInfoByRefOrDefault(data.vaultRef).then(async (vaultInfo) => {
                 try {
-                    if (defaultVaultInfo) {
-                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, defaultVaultInfo, { cached: true });
+                    if (vaultInfo) {
+                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, vaultInfo, { cached: true });
                         if (loadResult.status === 'unlocked') {
                             const myVault = loadResult.vault;
 
@@ -72,9 +75,9 @@ onMessage('updateCredentialForDoorhanger', async (message) => {
 
                             if (await credential.update()) {
                                 status = true;
-                                decryptedPartialCredentialData = toDecryptedPartialCredentialData(credential, true);
+                                decryptedPartialCredentialData = toDecryptedPartialCredentialData(credential, vaultInfo, true);
 
-                                ExtensionBadgeService.createIconForTab(senderTab, false, myVault);
+                                ExtensionBadgeService.createIconForTab(senderTab);
                             } else {
                                 errorMessage = i18n.getMessage('credential_update_error');
                             }
@@ -84,7 +87,9 @@ onMessage('updateCredentialForDoorhanger', async (message) => {
                             errorMessage = i18n.getMessage('could_not_decrypt_vault');
                         }
                     } else {
-                        errorMessage = i18n.getMessage('no_default_vault_info_found');
+                        errorMessage = data.vaultRef
+                            ? i18n.getMessage('could_not_get_selected_vault_by_guid')
+                            : i18n.getMessage('no_default_vault_info_found');
                     }
                 } catch (exception) {
                     logger.error(exception);

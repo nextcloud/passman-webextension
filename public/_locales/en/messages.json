@@ -2025,6 +2025,10 @@
     "message": "Your default vault password was updated to the preferred password.",
     "description": "Shown after the stored default vault password was migrated to the preferred candidate"
   },
+  "vault_recovery_additional_vault_password_updated": {
+    "message": "The stored password of this vault was updated to the preferred password.",
+    "description": "Shown after the stored password of an additional (not the default) vault was migrated to the preferred candidate"
+  },
   "vault_recovery_back_home": {
     "message": "Back to overview",
     "description": "Link back to the credential list from the vault recovery tool"

@@ -31,13 +31,7 @@ mock.module("~/services/ConsoleLoggingService", () => ({
     },
 }));
 
-// bun module mocks leak into other test files, so restore the real settings service in case another test has stubbed it
-const realSettingsModule: typeof import("./ExtensionSettingsService") = await import(
-    `${import.meta.dir}/ExtensionSettingsService.ts?real`
-);
-mock.module("./ExtensionSettingsService", () => ({ ...realSettingsModule }));
-
-const { default: ExtensionSettingsService, ExtensionSettingsOptions } = realSettingsModule;
+const { default: ExtensionSettingsService, ExtensionSettingsOptions } = await import("./ExtensionSettingsService");
 const { default: ServerConnectionDirectoryService } = await import("./ServerConnectionDirectoryService");
 const { default: SyncedVaultService } = await import("./SyncedVaultService");
 
@@ -53,6 +47,7 @@ const idA = PassmanServerConnection.buildConnectionId(serverA);
 const idB = PassmanServerConnection.buildConnectionId(serverB);
 
 const vaultInfo = (guid: string, password = `${guid}-password`): DefaultVaultInfo => ({ guid, name: guid, password });
+const syncedVaultInfo = (guid: string, password?: string) => ({ ...vaultInfo(guid, password), connectionId: idA });
 const guids = (infos: DefaultVaultInfo[]) => infos.map((info) => info.guid);
 
 beforeEach(async () => {
@@ -89,8 +84,8 @@ describe("additional vault settings", () => {
         await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
         await ServerConnectionDirectoryService.promoteAdditionalVaultForActiveConnection("work");
 
-        expect(await SyncedVaultService.getDefaultVaultInfo()).toEqual(vaultInfo("work"));
-        expect(await SyncedVaultService.getVaultInfos("all")).toEqual([vaultInfo("work"), vaultInfo("main")]);
+        expect(await SyncedVaultService.getDefaultVaultInfo()).toEqual(syncedVaultInfo("work"));
+        expect(await SyncedVaultService.getVaultInfos("all")).toEqual([syncedVaultInfo("work"), syncedVaultInfo("main")]);
 
         // the per-connection entry has to match the mirror, otherwise switching servers would revert it
         await ServerConnectionDirectoryService.syncActiveConnectionMirrors(idA);
@@ -132,10 +127,49 @@ describe("additional vault settings", () => {
 
     test("resolves references to configured vaults of the active connection only", async () => {
         await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
-        expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idA, vaultGuid: "work" })).toEqual(vaultInfo("work"));
-        expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idA, vaultGuid: "main" })).toEqual(vaultInfo("main"));
+        expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idA, vaultGuid: "work" })).toEqual(syncedVaultInfo("work"));
+        expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idA, vaultGuid: "main" })).toEqual(syncedVaultInfo("main"));
         expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idA, vaultGuid: "unknown" })).toBeNull();
         expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idB, vaultGuid: "work" })).toBeNull();
+    });
+
+    test("resolves a selection, using the vault scope setting by default", async () => {
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
+        expect(guids(await SyncedVaultService.resolveVaultInfos())).toEqual(["main", "work"]);
+
+        await ExtensionSettingsService.updatePartialExtensionSettings(ExtensionSettingsOptions.vaultScope, "default");
+        expect(guids(await SyncedVaultService.resolveVaultInfos())).toEqual(["main"]);
+        expect(guids(await SyncedVaultService.resolveVaultInfos("all"))).toEqual(["main", "work"]);
+        expect(guids(await SyncedVaultService.resolveVaultInfos({ connectionId: idA, vaultGuid: "work" }))).toEqual(["work"]);
+        expect(await SyncedVaultService.resolveVaultInfos({ connectionId: idA, vaultGuid: "unknown" })).toEqual([]);
+    });
+
+    test("ignores the empty default vault entry of a legacy migration", async () => {
+        await ServerConnectionDirectoryService.setDefaultVaultForActiveConnection({ guid: "", name: "", password: "" });
+        expect(await SyncedVaultService.getDefaultVaultInfo()).toBeNull();
+    });
+
+    test("updates the stored password of exactly the given vault", async () => {
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
+
+        expect(await ServerConnectionDirectoryService.updateConfiguredVault(idA, vaultInfo("work", "new-work"))).toBe(true);
+        expect(await SyncedVaultService.getVaultInfos("all")).toEqual([syncedVaultInfo("main"), syncedVaultInfo("work", "new-work")]);
+
+        expect(await ServerConnectionDirectoryService.updateConfiguredVault(idA, vaultInfo("main", "new-main"))).toBe(true);
+        expect(await SyncedVaultService.getVaultInfos("all")).toEqual([syncedVaultInfo("main", "new-main"), syncedVaultInfo("work", "new-work")]);
+
+        expect(await ServerConnectionDirectoryService.updateConfiguredVault(idA, vaultInfo("unknown"))).toBe(false);
+    });
+
+    test("updates a vault of a connection that is no longer active without touching the active one", async () => {
+        await ServerConnectionDirectoryService.upsertServerConnection(serverB, true);
+        await ServerConnectionDirectoryService.syncActiveConnectionMirrors(idB);
+        await ServerConnectionDirectoryService.setDefaultVaultForActiveConnection(vaultInfo("other"));
+
+        expect(await ServerConnectionDirectoryService.updateConfiguredVault(idA, vaultInfo("main", "new-main"))).toBe(true);
+        expect((await SyncedVaultService.getDefaultVaultInfo())?.guid).toBe("other");
+        await ServerConnectionDirectoryService.syncActiveConnectionMirrors(idA);
+        expect(await SyncedVaultService.getDefaultVaultInfo()).toEqual(syncedVaultInfo("main", "new-main"));
     });
 });
 
@@ -157,7 +191,7 @@ describe("loading vaults", () => {
     test("unlocks with the stored password", async () => {
         const vault = fakeVault("main-password");
         const { client, get } = fakeClient(async () => vault);
-        const result = await SyncedVaultService.loadVault(client, vaultInfo("main"), { cached: false });
+        const result = await SyncedVaultService.loadVault(client, syncedVaultInfo("main"), { cached: false });
         expect(result.status).toBe("unlocked");
         expect(vault.vaultKey).toBe("main-password");
         expect(vault.refresh).not.toHaveBeenCalled();
@@ -178,7 +212,7 @@ describe("loading vaults", () => {
         });
         const results = await SyncedVaultService.loadVaults(
             client,
-            ["broken", "locked", "missing", "good"].map((guid) => vaultInfo(guid)),
+            ["broken", "locked", "missing", "good"].map((guid) => syncedVaultInfo(guid)),
             { cached: true },
         );
         expect(results.map((result) => result.status)).toEqual(["failed", "wrong_password", "not_found", "unlocked"]);
@@ -188,16 +222,16 @@ describe("loading vaults", () => {
     test("refreshes only empty vaults, with the requested cache mode", async () => {
         const empty = fakeVault("main-password", 1);
         const filled = fakeVault("main-password", 2);
-        await SyncedVaultService.loadVault(fakeClient(async () => empty).client, vaultInfo("main"), { cached: true, refreshIfEmpty: "cached" });
-        await SyncedVaultService.loadVault(fakeClient(async () => empty).client, vaultInfo("main"), { cached: true, refreshIfEmpty: "network" });
-        await SyncedVaultService.loadVault(fakeClient(async () => filled).client, vaultInfo("main"), { cached: true, refreshIfEmpty: "network" });
+        await SyncedVaultService.loadVault(fakeClient(async () => empty).client, syncedVaultInfo("main"), { cached: true, refreshIfEmpty: "cached" });
+        await SyncedVaultService.loadVault(fakeClient(async () => empty).client, syncedVaultInfo("main"), { cached: true, refreshIfEmpty: "network" });
+        await SyncedVaultService.loadVault(fakeClient(async () => filled).client, syncedVaultInfo("main"), { cached: true, refreshIfEmpty: "network" });
         expect(empty.refresh.mock.calls).toEqual([[true], [false]]);
         expect(filled.refresh).not.toHaveBeenCalled();
     });
 
     test("shares parallel cached loads, but never an explicit refresh or a finished load", async () => {
         const { client, get } = fakeClient(async () => fakeVault("main-password"));
-        const load = (cached: boolean) => SyncedVaultService.loadVault(client, vaultInfo("main"), { cached });
+        const load = (cached: boolean) => SyncedVaultService.loadVault(client, syncedVaultInfo("main"), { cached });
 
         await Promise.all([load(true), load(true)]);
         expect(get).toHaveBeenCalledTimes(1);
@@ -215,7 +249,7 @@ describe("loading vaults", () => {
             }
             return fakeVault("main-password");
         });
-        const load = () => SyncedVaultService.loadVault(client, vaultInfo("main"), { cached: true });
+        const load = () => SyncedVaultService.loadVault(client, syncedVaultInfo("main"), { cached: true });
         expect((await load()).status).toBe("failed");
         expect((await load()).status).toBe("unlocked");
     });
