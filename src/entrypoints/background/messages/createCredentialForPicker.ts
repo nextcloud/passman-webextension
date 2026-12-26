@@ -1,4 +1,4 @@
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+import SyncedVaultService from "~/services/SyncedVaultService";
 import PassmanClientService from "~/services/PassmanClientService";
 import Credential from "@binsky/passman-client-ts/lib/Model/Credential";
 import type {
@@ -57,12 +57,12 @@ onMessage('createCredentialForPicker', async (message) => {
 
     await PassmanClientService.getBackendPassmanClient().then(async (backendPassmanClient) => {
         if (backendPassmanClient) {
-            return await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
+            return await SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
                 try {
                     if (defaultVaultInfo) {
-                        let myVault = await backendPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, true);
-                        if (myVault && myVault.testVaultKey(defaultVaultInfo.password)) {
-                            myVault.vaultKey = defaultVaultInfo.password;
+                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, defaultVaultInfo, { cached: true });
+                        if (loadResult.status === 'unlocked') {
+                            const myVault = loadResult.vault;
 
                             // Create new credential
                             const credential = new Credential(myVault, backendPassmanClient.server);
@@ -95,6 +95,8 @@ onMessage('createCredentialForPicker', async (message) => {
                             } else {
                                 errorMessage = i18n.getMessage('failed_to_save_credential');
                             }
+                        } else if (loadResult.status === 'failed') {
+                            errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
                         } else {
                             errorMessage = i18n.getMessage('could_not_decrypt_vault');
                         }

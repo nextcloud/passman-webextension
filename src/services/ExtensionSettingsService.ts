@@ -25,6 +25,12 @@ export type DefaultVaultInfo = {
 };
 
 /**
+ * Which synced vaults of the active connection are used by default (lists, picker, autofill).
+ * Without any additional vault, both scopes are equivalent.
+ */
+export type VaultScope = 'default' | 'all';
+
+/**
  * Do not change the order, once defined! Todo: needs migration for for string keys.
  */
 export enum ExtensionSettingsOptions {
@@ -77,6 +83,14 @@ export enum ExtensionSettingsOptions {
     enableDoorhanger,
     /** Whether to enable the password picker overlay for selecting passwords / filling forms. */
     enablePasswordPicker,
+
+    /**
+     * Additional synced vaults keyed by connectionId. Never contains the default vault of the connection.
+     * Do not write this setting directly, use ServerConnectionDirectoryService instead!
+     */
+    additionalVaultInfosByConnection,
+    /** Vaults used by default in lists, password picker and autofill. */
+    vaultScope,
 }
 
 export interface ExtensionSettings {
@@ -104,6 +118,8 @@ export interface ExtensionSettings {
     [ExtensionSettingsOptions.offlineCacheStorageBackend]: OfflineCacheStorageBackend,
     [ExtensionSettingsOptions.enableDoorhanger]: boolean,
     [ExtensionSettingsOptions.enablePasswordPicker]: boolean,
+    [ExtensionSettingsOptions.additionalVaultInfosByConnection]: Record<string, DefaultVaultInfo[]>,
+    [ExtensionSettingsOptions.vaultScope]: VaultScope,
 }
 
 /**
@@ -211,6 +227,12 @@ export default class ExtensionSettingsService {
                 break;
             case ExtensionSettingsOptions.enablePasswordPicker:
                 returnValue = true as ExtensionSettings[K];
+                break;
+            case ExtensionSettingsOptions.additionalVaultInfosByConnection:
+                returnValue = ({} as Record<string, DefaultVaultInfo[]>) as ExtensionSettings[K];
+                break;
+            case ExtensionSettingsOptions.vaultScope:
+                returnValue = "all" as ExtensionSettings[K];
                 break;
             default:
                 returnValue = null;

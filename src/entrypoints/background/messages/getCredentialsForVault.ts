@@ -1,4 +1,4 @@
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+import SyncedVaultService from "~/services/SyncedVaultService";
 import PassmanClientService from "~/services/PassmanClientService";
 import type {
     SerializableTransferCredentialInterface
@@ -32,18 +32,17 @@ onMessage('getCredentialsForVault', async (message) => {
     await PassmanClientService.getBackendPassmanClient().then(async (backendPassmanClient) => {
         logger.log("backendPassmanClient", backendPassmanClient);
         if (backendPassmanClient) {
-            return await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
+            return await SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
                 try {
                     if (defaultVaultInfo) {
                         // get from cache by default except no-cache is explicitly requested
                         logger.log("getCachedIfPossible", message.data?.getCachedIfPossible);
-                        let myVault = await backendPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, message.data?.getCachedIfPossible === true);
-                        if (myVault && myVault.testVaultKey(defaultVaultInfo.password)) {
-                            myVault.vaultKey = defaultVaultInfo.password;
-                            if (myVault.credentials.length <= 1) {
-                                logger.log("refresh vault");
-                                await myVault.refresh();
-                            }
+                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, defaultVaultInfo, {
+                            cached: message.data?.getCachedIfPossible === true,
+                            refreshIfEmpty: 'network'
+                        });
+                        if (loadResult.status === 'unlocked') {
+                            const myVault = loadResult.vault;
 
                             const guid = message.data?.guid;
                             if (guid) {
@@ -60,7 +59,7 @@ onMessage('getCredentialsForVault', async (message) => {
                                 }
                                 status = true;
                             }
-                        } else if (myVault) {
+                        } else if (loadResult.status === 'wrong_password') {
                             errorMessage = i18n.getMessage('could_not_decrypt_vault');
                         } else {
                             errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
@@ -69,7 +68,7 @@ onMessage('getCredentialsForVault', async (message) => {
                         errorMessage = i18n.getMessage('no_vault_info_in_extension_settings');
                     }
                 } catch (exception) {
-                    logger.error('[getCredentialsForVault] background message handler failed to get, decrypt or serialize the vault credentials', exception);
+                    logger.error('[getCredentialsForVault] background message handler failed to serialize the vault credentials', exception);
                     errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
                 }
             });

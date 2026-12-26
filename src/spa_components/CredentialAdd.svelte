@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+    import SyncedVaultService from "~/services/SyncedVaultService";
     import PassmanClientService from "~/services/PassmanClientService";
     import Loading from "~/spa_components/Loading.svelte";
     import type Vault from "@binsky/passman-client-ts/lib/Model/Vault";
@@ -67,7 +67,7 @@
     onMount(() => {
         PassmanClientService.getPopupPassmanClient().then(async (popupPassmanClient) => {
             if (popupPassmanClient) {
-                ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
+                SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
                     if (!defaultVaultInfo?.guid) {
                         logger.error("No default vault info found");
                         // I don't think we need a special translated error message here, because this is an internal error, that should really never happen
@@ -76,16 +76,17 @@
                         return;
                     }
                     try {
-                        let myVault = await popupPassmanClient.getFullVaultByGuid(defaultVaultInfo?.guid, true);
-                        if (myVault && myVault.testVaultKey(defaultVaultInfo.password)) {
-                            myVault.vaultKey = defaultVaultInfo.password;
-                            if (myVault.credentials.length <= 1) {
-                                await myVault.refresh(true);
-                            }
-                            vault = myVault;
+                        const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, defaultVaultInfo, {
+                            cached: true,
+                            refreshIfEmpty: 'cached'
+                        });
+                        if (loadResult.status === 'unlocked') {
+                            vault = loadResult.vault;
 
                             credential = new Credential(vault, popupPassmanClient.server);
                             credentialData = credential.exportData();
+                        } else if (loadResult.status === 'failed') {
+                            NotyService.notyError(i18n.getMessage('could_not_get_or_decrypt_vault'));
                         } else {
                             NotyService.notyError(i18n.getMessage('could_not_decrypt_vault'));
                         }

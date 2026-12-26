@@ -1,4 +1,4 @@
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+import SyncedVaultService from "~/services/SyncedVaultService";
 import PassmanClientService from "~/services/PassmanClientService";
 import type Credential from "@binsky/passman-client-ts/lib/Model/Credential";
 import { CustomCredentialFilterService } from "~/services/CustomCredentialFilterService";
@@ -125,7 +125,7 @@ onMessage('getPartiallyDecryptedFilteredCredentialsList', async (message) => {
     } else {
         await PassmanClientService.getBackendPassmanClient().then(async (backendPassmanClient) => {
             if (backendPassmanClient) {
-                return await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
+                return await SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
                     if (!defaultVaultInfo) {
                         errorMessage = i18n.getMessage('could_not_get_default_vault_info');
                         return;
@@ -143,14 +143,13 @@ onMessage('getPartiallyDecryptedFilteredCredentialsList', async (message) => {
                             }
                         }
 
-                        let myVault = await backendPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, getCachedIfPossible);
-                        if (myVault && myVault.testVaultKey(defaultVaultInfo.password)) {
-                            myVault.vaultKey = defaultVaultInfo.password;
-                            if (myVault.credentials.length <= 1) {
-                                // should not be needed, but having no custom credential here could lead to an caching issue
-                                logger.log("refresh vault");
-                                await myVault.refresh();
-                            }
+                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, defaultVaultInfo, {
+                            cached: getCachedIfPossible,
+                            // should not be needed, but having no custom credential here could lead to an caching issue
+                            refreshIfEmpty: 'network'
+                        });
+                        if (loadResult.status === 'unlocked') {
+                            const myVault = loadResult.vault;
 
                             const onEncryptionErrorSkippedCredential = (credential: Credential) => {
                                 skippedEncryptionErrors.push(credential);
@@ -181,11 +180,13 @@ onMessage('getPartiallyDecryptedFilteredCredentialsList', async (message) => {
 
                             vaultCredentials = myVault.credentials;
                             status = true;
+                        } else if (loadResult.status === 'failed') {
+                            errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
                         } else {
                             errorMessage = i18n.getMessage('could_not_decrypt_vault');
                         }
                     } catch (exception) {
-                        logger.error('[getPartiallyDecryptedFilteredCredentialsList] background message handler failed to get, decrypt or filter the vault credentials', exception);
+                        logger.error('[getPartiallyDecryptedFilteredCredentialsList] background message handler failed to filter the vault credentials', exception);
                         errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
                     } finally {
                         if (defaultVaultInfo.guid) {

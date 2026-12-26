@@ -9,8 +9,8 @@
     import Icon from "svelte-awesome/components/Icon.svelte";
     import refresh from "svelte-awesome/icons/refresh";
     import extensionUnlockStateStore, { ExtensionUnlockState } from "~/stores/extensionUnlockStateStore";
-    import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
     import PassmanClientService from "~/services/PassmanClientService";
+    import SyncedVaultService from "~/services/SyncedVaultService";
     import Credential from "@binsky/passman-client-ts/lib/Model/Credential";
     import type Vault from "@binsky/passman-client-ts/lib/Model/Vault";
     import CredentialListElement from "~/spa_partials/InteractionElements/CredentialListElement.svelte";
@@ -450,22 +450,19 @@
                     urlFilter = null;
                 }
 
-                ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
+                SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
                     try {
                         if (defaultVaultInfo) {
                             // Always prefer memory / shared IndexedDB model store with the option to recreate the vault from cached DTOs, when opening the popup
-                            let myVault = await popupPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, true);
-                            if (myVault && myVault.testVaultKey(defaultVaultInfo.password)) {
-                                myVault.vaultKey = defaultVaultInfo.password;
-
-                                // not really needed, but if cached getFullVaultByGuid returns a vault without custom credentials, force refresh
-                                if (myVault.credentials.length <= 1) {
-                                    await myVault.refresh(false);
-                                }
-
-                                vault = myVault;
+                            const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, defaultVaultInfo, {
+                                cached: true,
+                                // not really needed, but if the cached vault has no custom credentials, force refresh
+                                refreshIfEmpty: 'network'
+                            });
+                            if (loadResult.status === 'unlocked') {
+                                vault = loadResult.vault;
                                 await fetchCredentialList(true, { showLoading: true, manualRefresh: false });
-                            } else if (myVault) {
+                            } else if (loadResult.status === 'wrong_password') {
                                 errorMessage = i18n.getMessage('could_not_decrypt_vault');
                                 pageIsLoading = false;
                             } else {

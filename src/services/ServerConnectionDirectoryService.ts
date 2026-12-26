@@ -13,8 +13,15 @@ export interface ConnectionDirectory {
     activeConnectionId: string | null;
 }
 
+export interface ActiveVaultConfiguration {
+    connectionId: string | null;
+    defaultVault: DefaultVaultInfo | null;
+    /** Additional synced vaults, without the default vault. */
+    additionalVaults: DefaultVaultInfo[];
+}
+
 /**
- * Persisted Nextcloud connection directory (auth roster, active id, per-connection default vaults)
+ * Persisted Nextcloud connection directory (auth roster, active id, per-connection default and additional vaults)
  * and the singular auth/vault mirrors used by legacy callers.
  *
  * Does not own in-memory {@link PassmanClient} instances. See PassmanClientService for the long-lived client instances.
@@ -100,7 +107,7 @@ export default class ServerConnectionDirectoryService {
      * @param serverData The server data to upsert. Will always be the active one if there is no active connection yet.
      * @param makeActive Whether to make the connection active.
      * @param replaceConnectionId When set (e.g. after http to https baseUrl upgrade), remove that old roster
-     *   entry and migrate its default-vault mapping to the new connectionId before upserting.
+     *   entry and migrate its default and additional vaults to the new connectionId before upserting.
      * @returns The id of the upserted connection.
      */
     public static upsertServerConnection = async (
@@ -120,6 +127,11 @@ export default class ServerConnectionDirectoryService {
             if (vaultInfoByConnection[replaceConnectionId]) {
                 vaultInfoByConnection[connectionId] = vaultInfoByConnection[replaceConnectionId];
                 delete vaultInfoByConnection[replaceConnectionId];
+            }
+            const additionalVaults = settings[ExtensionSettingsOptions.additionalVaultInfosByConnection]?.[replaceConnectionId];
+            if (additionalVaults) {
+                ServerConnectionDirectoryService.writeAdditionalVaults(settings, connectionId, additionalVaults);
+                ServerConnectionDirectoryService.writeAdditionalVaults(settings, replaceConnectionId, []);
             }
             if (settings[ExtensionSettingsOptions.activeConnectionId] === replaceConnectionId) {
                 settings[ExtensionSettingsOptions.activeConnectionId] = connectionId;
@@ -152,6 +164,8 @@ export default class ServerConnectionDirectoryService {
 
     /**
      * Persist default vault for the active connection and update the singular mirror.
+     * The new default vault is removed from the additional vaults. The previous default vault is not kept,
+     * use {@link promoteAdditionalVaultForActiveConnection} to swap them.
      * @param vaultInfo The vault info to set as default.
      */
     public static setDefaultVaultForActiveConnection = async (vaultInfo: DefaultVaultInfo): Promise<void> => {
@@ -173,6 +187,7 @@ export default class ServerConnectionDirectoryService {
 
             const vaultInfoByConnection = settings[ExtensionSettingsOptions.defaultVaultInfoByConnection] ?? {};
             vaultInfoByConnection[connectionId] = vaultInfo;
+            ServerConnectionDirectoryService.excludeAdditionalVault(settings, connectionId, vaultInfo.guid);
             settings[ExtensionSettingsOptions.defaultVaultInfoByConnection] = vaultInfoByConnection;
             settings[ExtensionSettingsOptions.defaultVaultInfo] = vaultInfo;
 
@@ -182,9 +197,125 @@ export default class ServerConnectionDirectoryService {
 
         const vaultByConnection = settings[ExtensionSettingsOptions.defaultVaultInfoByConnection] ?? {};
         vaultByConnection[activeConnectionId] = vaultInfo;
+        ServerConnectionDirectoryService.excludeAdditionalVault(settings, activeConnectionId, vaultInfo.guid);
         settings[ExtensionSettingsOptions.defaultVaultInfoByConnection] = vaultByConnection;
         settings[ExtensionSettingsOptions.defaultVaultInfo] = vaultInfo;
         await ExtensionSettingsService.updateExtensionSettings(settings);
+    };
+
+    /**
+     * Get the default and the additional vaults of the active connection.
+     */
+    public static getActiveVaultConfiguration = async (): Promise<ActiveVaultConfiguration> => {
+        const settings = await ServerConnectionDirectoryService.ensureMigrated();
+        const connectionId = settings[ExtensionSettingsOptions.activeConnectionId] ?? null;
+        const defaultVault = settings[ExtensionSettingsOptions.defaultVaultInfo] ?? null;
+        const additionalVaults = connectionId
+            ? settings[ExtensionSettingsOptions.additionalVaultInfosByConnection]?.[connectionId] ?? []
+            : [];
+        return {
+            connectionId,
+            defaultVault,
+            additionalVaults: additionalVaults.filter((vault) => vault.guid !== defaultVault?.guid)
+        };
+    };
+
+    /**
+     * Add an additional vault to the active connection, or update it if it is already configured.
+     * The vault password should be verified before calling this.
+     */
+    public static upsertAdditionalVaultForActiveConnection = async (vaultInfo: DefaultVaultInfo): Promise<void> => {
+        const settings = await ServerConnectionDirectoryService.ensureMigrated();
+        const connectionId = settings[ExtensionSettingsOptions.activeConnectionId];
+        if (!connectionId) {
+            throw new Error('No active connection to attach an additional vault to.');
+        }
+        if (settings[ExtensionSettingsOptions.defaultVaultInfo]?.guid === vaultInfo.guid) {
+            throw new Error('The default vault cannot be an additional vault.');
+        }
+
+        const additionalVaults = [...(settings[ExtensionSettingsOptions.additionalVaultInfosByConnection]?.[connectionId] ?? [])];
+        const existingIndex = additionalVaults.findIndex((vault) => vault.guid === vaultInfo.guid);
+        if (existingIndex >= 0) {
+            additionalVaults[existingIndex] = vaultInfo;
+        } else {
+            additionalVaults.push(vaultInfo);
+        }
+        ServerConnectionDirectoryService.writeAdditionalVaults(settings, connectionId, additionalVaults);
+        await ExtensionSettingsService.updateExtensionSettings(settings);
+    };
+
+    /**
+     * Stop syncing an additional vault of the active connection. Does not touch the vault on the server.
+     */
+    public static removeAdditionalVaultForActiveConnection = async (vaultGuid: string): Promise<void> => {
+        const settings = await ServerConnectionDirectoryService.ensureMigrated();
+        const connectionId = settings[ExtensionSettingsOptions.activeConnectionId];
+        if (!connectionId) {
+            return;
+        }
+        ServerConnectionDirectoryService.excludeAdditionalVault(settings, connectionId, vaultGuid);
+        await ExtensionSettingsService.updateExtensionSettings(settings);
+    };
+
+    /**
+     * Make an additional vault the default vault of the active connection. The previous default vault becomes an additional one.
+     */
+    public static promoteAdditionalVaultForActiveConnection = async (vaultGuid: string): Promise<void> => {
+        const settings = await ServerConnectionDirectoryService.ensureMigrated();
+        const connectionId = settings[ExtensionSettingsOptions.activeConnectionId];
+        const additionalVaults = connectionId
+            ? settings[ExtensionSettingsOptions.additionalVaultInfosByConnection]?.[connectionId] ?? []
+            : [];
+        const nextDefaultVault = additionalVaults.find((vault) => vault.guid === vaultGuid);
+        if (!connectionId || !nextDefaultVault) {
+            throw new Error(`No additional vault with guid ${vaultGuid} for the active connection.`);
+        }
+
+        const previousDefaultVault = settings[ExtensionSettingsOptions.defaultVaultInfo];
+        ServerConnectionDirectoryService.writeAdditionalVaults(
+            settings,
+            connectionId,
+            additionalVaults.flatMap((vault) => {
+                if (vault.guid !== vaultGuid) {
+                    return [vault];
+                }
+                return previousDefaultVault ? [previousDefaultVault] : [];
+            })
+        );
+        settings[ExtensionSettingsOptions.defaultVaultInfoByConnection] = {
+            ...(settings[ExtensionSettingsOptions.defaultVaultInfoByConnection] ?? {}),
+            [connectionId]: nextDefaultVault
+        };
+        settings[ExtensionSettingsOptions.defaultVaultInfo] = nextDefaultVault;
+        await ExtensionSettingsService.updateExtensionSettings(settings);
+    };
+
+    /** Replaces the additional vaults of a connection within the given settings, without persisting them. */
+    private static writeAdditionalVaults = (
+        settings: ExtensionSettings,
+        connectionId: string,
+        vaults: DefaultVaultInfo[]
+    ): void => {
+        const vaultsByConnection = { ...(settings[ExtensionSettingsOptions.additionalVaultInfosByConnection] ?? {}) };
+        if (vaults.length > 0) {
+            vaultsByConnection[connectionId] = vaults;
+        } else {
+            delete vaultsByConnection[connectionId];
+        }
+        settings[ExtensionSettingsOptions.additionalVaultInfosByConnection] = vaultsByConnection;
+    };
+
+    /** Drops a vault from the additional vaults of a connection within the given settings, without persisting them. */
+    private static excludeAdditionalVault = (settings: ExtensionSettings, connectionId: string, vaultGuid: string): void => {
+        const additionalVaults = settings[ExtensionSettingsOptions.additionalVaultInfosByConnection]?.[connectionId];
+        if (additionalVaults) {
+            ServerConnectionDirectoryService.writeAdditionalVaults(
+                settings,
+                connectionId,
+                additionalVaults.filter((vault) => vault.guid !== vaultGuid)
+            );
+        }
     };
 
     /**
@@ -210,6 +341,7 @@ export default class ServerConnectionDirectoryService {
 
         const vaultInfoByConnection = { ...(settings[ExtensionSettingsOptions.defaultVaultInfoByConnection] ?? {}) };
         delete vaultInfoByConnection[connectionId];
+        ServerConnectionDirectoryService.writeAdditionalVaults(settings, connectionId, []);
         settings[ExtensionSettingsOptions.defaultVaultInfoByConnection] = vaultInfoByConnection;
 
         let activeConnectionId = settings[ExtensionSettingsOptions.activeConnectionId];

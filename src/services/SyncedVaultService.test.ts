@@ -1,0 +1,222 @@
+import { beforeEach, describe, expect, mock, test } from "bun:test";
+import type { NextcloudServerInfoInterface } from "@binsky/passman-client-ts/lib/Interfaces/NextcloudServer/NextcloudServerInfoInterface";
+import { PassmanServerConnection } from "@binsky/passman-client-ts/lib/Model/PassmanServerConnection";
+import type { PassmanClient } from "@binsky/passman-client-ts/lib/PassmanClient";
+import type { DefaultVaultInfo } from "./ExtensionSettingsService";
+
+const secureData = new Map<string, unknown>();
+
+mock.module("~/services/CustomStorageService", () => ({
+    default: {
+        getSecureStorage: async () => ({
+            async get<T>(key: string): Promise<T | undefined> {
+                // the real storage serializes, so never hand out shared references
+                return structuredClone(secureData.get(key)) as T | undefined;
+            },
+            async set(key: string, value: unknown): Promise<void> {
+                secureData.set(key, structuredClone(value));
+            },
+        }),
+        closeSecureStorage: () => {},
+    },
+}));
+
+mock.module("~/services/ConsoleLoggingService", () => ({
+    logger: {
+        warn: () => {},
+        info: () => {},
+        error: () => {},
+        debug: () => {},
+        log: () => {},
+    },
+}));
+
+// bun module mocks leak into other test files, so restore the real settings service in case another test has stubbed it
+const realSettingsModule: typeof import("./ExtensionSettingsService") = await import(
+    `${import.meta.dir}/ExtensionSettingsService.ts?real`
+);
+mock.module("./ExtensionSettingsService", () => ({ ...realSettingsModule }));
+
+const { default: ExtensionSettingsService, ExtensionSettingsOptions } = realSettingsModule;
+const { default: ServerConnectionDirectoryService } = await import("./ServerConnectionDirectoryService");
+const { default: SyncedVaultService } = await import("./SyncedVaultService");
+
+const server = (host: string) => ({
+    baseUrl: `https://${host}`,
+    user: "alice",
+    token: "token",
+    backendAppId: "passman",
+}) as unknown as NextcloudServerInfoInterface;
+const serverA = server("a.example.com");
+const serverB = server("b.example.com");
+const idA = PassmanServerConnection.buildConnectionId(serverA);
+const idB = PassmanServerConnection.buildConnectionId(serverB);
+
+const vaultInfo = (guid: string, password = `${guid}-password`): DefaultVaultInfo => ({ guid, name: guid, password });
+const guids = (infos: DefaultVaultInfo[]) => infos.map((info) => info.guid);
+
+beforeEach(async () => {
+    secureData.clear();
+    await ServerConnectionDirectoryService.upsertServerConnection(serverA, true);
+    await ServerConnectionDirectoryService.setDefaultVaultForActiveConnection(vaultInfo("main"));
+});
+
+describe("additional vault settings", () => {
+    test("defaults to all vaults, which is only the default vault without additional ones", async () => {
+        expect(await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.vaultScope, true)).toBe("all");
+        expect(guids(await SyncedVaultService.getVaultInfos("all"))).toEqual(["main"]);
+    });
+
+    test("adds, updates and removes additional vaults, default vault first", async () => {
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("family"));
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work", "changed"));
+
+        const all = await SyncedVaultService.getVaultInfos("all");
+        expect(guids(all)).toEqual(["main", "work", "family"]);
+        expect(all[1].password).toBe("changed");
+        expect(guids(await SyncedVaultService.getVaultInfos("default"))).toEqual(["main"]);
+
+        await ServerConnectionDirectoryService.removeAdditionalVaultForActiveConnection("work");
+        expect(guids(await SyncedVaultService.getVaultInfos("all"))).toEqual(["main", "family"]);
+    });
+
+    test("refuses the default vault as additional vault", async () => {
+        expect(ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("main"))).rejects.toThrow();
+    });
+
+    test("promoting swaps the default vault and keeps both synced", async () => {
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
+        await ServerConnectionDirectoryService.promoteAdditionalVaultForActiveConnection("work");
+
+        expect(await SyncedVaultService.getDefaultVaultInfo()).toEqual(vaultInfo("work"));
+        expect(await SyncedVaultService.getVaultInfos("all")).toEqual([vaultInfo("work"), vaultInfo("main")]);
+
+        // the per-connection entry has to match the mirror, otherwise switching servers would revert it
+        await ServerConnectionDirectoryService.syncActiveConnectionMirrors(idA);
+        expect((await SyncedVaultService.getDefaultVaultInfo())?.guid).toBe("work");
+
+        expect(ServerConnectionDirectoryService.promoteAdditionalVaultForActiveConnection("unknown")).rejects.toThrow();
+    });
+
+    test("setting an additional vault as default does not leave it in both places", async () => {
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
+        await ServerConnectionDirectoryService.setDefaultVaultForActiveConnection(vaultInfo("work"));
+        expect(guids(await SyncedVaultService.getVaultInfos("all"))).toEqual(["work"]);
+
+        const settings = await ExtensionSettingsService.getExtensionSettings();
+        expect(settings[ExtensionSettingsOptions.additionalVaultInfosByConnection]).toEqual({});
+    });
+
+    test("keeps the vaults of different connections separate and drops them with the connection", async () => {
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
+        await ServerConnectionDirectoryService.upsertServerConnection(serverB, true);
+        await ServerConnectionDirectoryService.syncActiveConnectionMirrors(idB);
+        expect(await SyncedVaultService.getVaultInfos("all")).toEqual([]);
+
+        await ServerConnectionDirectoryService.syncActiveConnectionMirrors(idA);
+        expect(guids(await SyncedVaultService.getVaultInfos("all"))).toEqual(["main", "work"]);
+
+        await ServerConnectionDirectoryService.removeServerConnection(idA);
+        const settings = await ExtensionSettingsService.getExtensionSettings();
+        expect(settings[ExtensionSettingsOptions.additionalVaultInfosByConnection]).toEqual({});
+    });
+
+    test("moves additional vaults when the connection id changes", async () => {
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
+        await ServerConnectionDirectoryService.upsertServerConnection(serverB, true, idA);
+        const settings = await ExtensionSettingsService.getExtensionSettings();
+        expect(settings[ExtensionSettingsOptions.additionalVaultInfosByConnection]).toEqual({ [idB]: [vaultInfo("work")] });
+        expect(guids(await SyncedVaultService.getVaultInfos("all"))).toEqual(["main", "work"]);
+    });
+
+    test("resolves references to configured vaults of the active connection only", async () => {
+        await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo("work"));
+        expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idA, vaultGuid: "work" })).toEqual(vaultInfo("work"));
+        expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idA, vaultGuid: "main" })).toEqual(vaultInfo("main"));
+        expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idA, vaultGuid: "unknown" })).toBeNull();
+        expect(await SyncedVaultService.getVaultInfoByRef({ connectionId: idB, vaultGuid: "work" })).toBeNull();
+    });
+});
+
+describe("loading vaults", () => {
+    const fakeVault = (password: string, credentialCount = 2) => ({
+        vaultKey: undefined as string | undefined,
+        credentials: Array.from({ length: credentialCount }),
+        testVaultKey: (key: string) => key === password,
+        refresh: mock(async (_cached?: boolean) => {}),
+    });
+    const fakeClient = (getFullVaultByGuid: (guid: string, cached: boolean) => Promise<unknown>) => {
+        const get = mock(getFullVaultByGuid);
+        return {
+            client: { activeConnection: { getFullVaultByGuid: get } } as unknown as PassmanClient,
+            get,
+        };
+    };
+
+    test("unlocks with the stored password", async () => {
+        const vault = fakeVault("main-password");
+        const { client, get } = fakeClient(async () => vault);
+        const result = await SyncedVaultService.loadVault(client, vaultInfo("main"), { cached: false });
+        expect(result.status).toBe("unlocked");
+        expect(vault.vaultKey).toBe("main-password");
+        expect(vault.refresh).not.toHaveBeenCalled();
+        expect(get).toHaveBeenCalledWith("main", false);
+    });
+
+    test("reports each vault on its own, in the requested order", async () => {
+        const locked = fakeVault("other-password");
+        const { client } = fakeClient(async (guid) => {
+            switch (guid) {
+                case "good":
+                    return fakeVault("good-password");
+                case "locked":
+                    return locked;
+                case "broken":
+                    throw new Error("offline");
+            }
+        });
+        const results = await SyncedVaultService.loadVaults(
+            client,
+            ["broken", "locked", "missing", "good"].map((guid) => vaultInfo(guid)),
+            { cached: true },
+        );
+        expect(results.map((result) => result.status)).toEqual(["failed", "wrong_password", "not_found", "unlocked"]);
+        expect(locked.vaultKey).toBeUndefined();
+    });
+
+    test("refreshes only empty vaults, with the requested cache mode", async () => {
+        const empty = fakeVault("main-password", 1);
+        const filled = fakeVault("main-password", 2);
+        await SyncedVaultService.loadVault(fakeClient(async () => empty).client, vaultInfo("main"), { cached: true, refreshIfEmpty: "cached" });
+        await SyncedVaultService.loadVault(fakeClient(async () => empty).client, vaultInfo("main"), { cached: true, refreshIfEmpty: "network" });
+        await SyncedVaultService.loadVault(fakeClient(async () => filled).client, vaultInfo("main"), { cached: true, refreshIfEmpty: "network" });
+        expect(empty.refresh.mock.calls).toEqual([[true], [false]]);
+        expect(filled.refresh).not.toHaveBeenCalled();
+    });
+
+    test("shares parallel cached loads, but never an explicit refresh or a finished load", async () => {
+        const { client, get } = fakeClient(async () => fakeVault("main-password"));
+        const load = (cached: boolean) => SyncedVaultService.loadVault(client, vaultInfo("main"), { cached });
+
+        await Promise.all([load(true), load(true)]);
+        expect(get).toHaveBeenCalledTimes(1);
+        await load(true);
+        expect(get).toHaveBeenCalledTimes(2);
+        await Promise.all([load(false), load(false)]);
+        expect(get).toHaveBeenCalledTimes(4);
+    });
+
+    test("a failed shared load can be retried", async () => {
+        let attempts = 0;
+        const { client } = fakeClient(async () => {
+            if (++attempts === 1) {
+                throw new Error("offline");
+            }
+            return fakeVault("main-password");
+        });
+        const load = () => SyncedVaultService.loadVault(client, vaultInfo("main"), { cached: true });
+        expect((await load()).status).toBe("failed");
+        expect((await load()).status).toBe("unlocked");
+    });
+});

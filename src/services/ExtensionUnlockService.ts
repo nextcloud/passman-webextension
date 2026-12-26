@@ -1,12 +1,10 @@
 import CustomStorageService from "./CustomStorageService";
 import ExtensionAutoUnlockService from "./ExtensionAutoUnlockService";
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "./ExtensionSettingsService";
 import PassmanClientService from "./PassmanClientService";
+import SyncedVaultService from "./SyncedVaultService";
 import type Vault from "@binsky/passman-client-ts/lib/Model/Vault";
 import { ExtensionBadgeService } from "./backend/ExtensionBadgeService";
 import ContextMenuService from "./backend/ContextMenuService";
-import type { PassmanClient } from "@binsky/passman-client-ts/lib/PassmanClient";
-import type { BackendPassmanClient } from "@/lib/BackendPassmanClient";
 import browser from "webextension-polyfill";
 import { sendMessage } from "@/entrypoints/background/messaging";
 import { RemoteCallableFunctionNames, RemoteCallableFunctions } from "@/entrypoints/content/remoteCallableFunctions";
@@ -182,45 +180,24 @@ export default class ExtensionUnlockService {
      * Returns the unlocked default vault if possible. It does not refresh the vault to load credentials from the api.
      */
     public static async getUnlockedDefaultVault(isFrontendCall = false): Promise<Vault | undefined> {
-        return await ExtensionUnlockService.isUnlocked().then(async (isUnlocked) => {
-            if (isUnlocked) {
-                let passmanClientPromise: Promise<PassmanClient> | Promise<BackendPassmanClient | null>;
-                if (isFrontendCall) {
-                    passmanClientPromise = PassmanClientService.getPopupPassmanClient();
-                } else {
-                    passmanClientPromise = PassmanClientService.getBackendPassmanClient();
-                }
-                return await passmanClientPromise.then(async (passmanClient) => {
-                    if (passmanClient) {
-                        return await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
-                            if (defaultVaultInfo) {
-                                try {
-                                    let myVault = await passmanClient.getFullVaultByGuid(defaultVaultInfo.guid, true);
-                                    if (myVault) {
-                                        if (myVault.vaultKey === undefined || myVault.vaultKey === null) {
-                                            // seems not to be unlocked yet
-                                            if (myVault.testVaultKey(defaultVaultInfo.password)) {
-                                                // unlock successful
-                                                myVault.vaultKey = defaultVaultInfo.password;
-                                                return myVault;
-                                            } else {
-                                                return;
-                                            }
-                                        }
-                                        return myVault;
-                                    }
-                                } catch (exception) {
-                                    // Could not get or decrypt vault
-                                    logger.error(exception);
-                                }
-                            } else {
-                                logger.error("No default vault info found");
-                                return;
-                            }
-                        });
-                    }
-                });
-            }
-        });
+        if (!await ExtensionUnlockService.isUnlocked()) {
+            return;
+        }
+
+        const passmanClient = isFrontendCall
+            ? await PassmanClientService.getPopupPassmanClient()
+            : await PassmanClientService.getBackendPassmanClient();
+        if (!passmanClient) {
+            return;
+        }
+
+        const defaultVaultInfo = await SyncedVaultService.getDefaultVaultInfo();
+        if (!defaultVaultInfo) {
+            logger.error("No default vault info found");
+            return;
+        }
+
+        const loadResult = await SyncedVaultService.loadVault(passmanClient, defaultVaultInfo, { cached: true });
+        return loadResult.status === 'unlocked' ? loadResult.vault : undefined;
     }
 }

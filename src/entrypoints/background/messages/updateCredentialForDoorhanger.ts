@@ -1,4 +1,4 @@
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+import SyncedVaultService from "~/services/SyncedVaultService";
 import PassmanClientService from "~/services/PassmanClientService";
 import {
     type DecryptedPartialCredentialData,
@@ -49,12 +49,12 @@ onMessage('updateCredentialForDoorhanger', async (message) => {
 
     await PassmanClientService.getBackendPassmanClient().then(async (backendPassmanClient) => {
         if (backendPassmanClient) {
-            return await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
+            return await SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
                 try {
                     if (defaultVaultInfo) {
-                        const myVault = await backendPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, true);
-                        if (myVault && myVault.testVaultKey(defaultVaultInfo.password)) {
-                            myVault.vaultKey = defaultVaultInfo.password;
+                        const loadResult = await SyncedVaultService.loadVault(backendPassmanClient, defaultVaultInfo, { cached: true });
+                        if (loadResult.status === 'unlocked') {
+                            const myVault = loadResult.vault;
 
                             const credential = myVault.getCredentialByGuid(data.guid);
                             if (!credential) {
@@ -78,6 +78,8 @@ onMessage('updateCredentialForDoorhanger', async (message) => {
                             } else {
                                 errorMessage = i18n.getMessage('credential_update_error');
                             }
+                        } else if (loadResult.status === 'failed') {
+                            errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
                         } else {
                             errorMessage = i18n.getMessage('could_not_decrypt_vault');
                         }
