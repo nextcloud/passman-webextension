@@ -352,7 +352,7 @@
         "description": "Default vault"
     },
     "default_vault_desc": {
-        "message": "Select the vault that you want to keep in sync with the web browser.",
+        "message": "اختر الخزينة التي تريد إبقاءها متزامنة مع متصفح الويب.",
         "description": "Select the vault that you want to keep in sync with the web browser."
     },
     "enter_master_password": {
@@ -648,7 +648,7 @@
         "description": "Refresh the credential list"
     },
     "donate_button_title": {
-        "message": "Development depends on donations, please support us",
+        "message": "يعتمد التطوير على التبرعات، يُرجى دعمنا",
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
@@ -752,7 +752,7 @@
         "description": "Error message when trying to upload a file in the popup"
     },
     "clear_tab_url_filter": {
-        "message": "Clear tab URL filter",
+        "message": "مسح مرشّح عنوان URL لعلامة التبويب",
         "description": "Clear tab URL filter button label"
     },
     "no_matching_credentials": {
@@ -796,11 +796,11 @@
         "description": "Page rules"
     },
     "page_rules_description": {
-        "message": "Set up rules that override the global extension behavior for a specific page. A rule applies only to the exact host name (and port) it was saved for: a rule for www.example.com does not apply to login.example.com or example.com. Paths are not distinguished.",
+        "message": "أنشئ قواعد تتجاوز السلوك العام للإضافة لصفحة معيّنة. تنطبق القاعدة فقط على اسم المضيف المطابق تمامًا (والمنفذ) الذي حُفظت له: القاعدة الخاصة بـ www.example.com لا تنطبق على login.example.com أو example.com. لا يتم التمييز بين المسارات.",
         "description": "Page rules card description. Keep the example host names as they are."
     },
     "page_rules_ignore_subdomain_description": {
-        "message": "Also shows credentials saved for other subdomains of the same domain on this page. Has no effect on the other subdomains: set the rule there as well to use it on them.",
+        "message": "يعرض أيضًا على هذه الصفحة بيانات الاعتماد المحفوظة للنطاقات الفرعية الأخرى من النطاق نفسه. ليس له أي تأثير على النطاقات الفرعية الأخرى: اضبط القاعدة هناك أيضًا لاستخدامها عليها.",
         "description": "Hint below the ignore subdomain override of a page rule"
     },
     "page_rules_existing_rules": {
@@ -1260,7 +1260,7 @@
         "description": "Fallback error when legacy settings import fails for another reason"
     },
     "migrate_legacy_success_count": {
-        "message": "Server connections imported from the previous installation: $COUNT$",
+        "message": "اتصالات الخادم المستوردة من التثبيت السابق: $COUNT$",
         "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections"
     },
     "passman_app_required": {
@@ -1420,7 +1420,7 @@
         "description": "Success message after Nextcloud login"
     },
     "server_connection_add_failed": {
-        "message": "Could not add the server connection.",
+        "message": "تعذّرت إضافة اتصال الخادم.",
         "description": "Error message when adding a Nextcloud server connection failed without a more specific reason"
     },
     "login_failed": {
@@ -1652,11 +1652,11 @@
         "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
     },
     "vault_recovery_malformed_hint": {
-        "message": "Credentials with invalid field values, like \"false\" instead of a text: $COUNT$. Such values can break the search and URL matching. A repair stores them as text or as empty field. Credentials shared with you can only be repaired by their owner.",
+        "message": "بيانات اعتماد ذات قيم حقول غير صالحة، مثل \"false\" بدلًا من نص: $COUNT$. يمكن لهذه القيم أن تعطّل البحث ومطابقة عناوين URL. يخزّنها الإصلاح كنص أو كحقل فارغ. لا يمكن إصلاح بيانات الاعتماد المشتركة معك إلا من قِبل مالكها.",
         "description": "Explanation shown in the vault recovery scan results, if credentials with malformed (non-text) field values were found. The count is placed as a value after a label on purpose, since browser i18n does not support plural forms."
     },
     "vault_recovery_malformed_fields": {
-        "message": "Fields with invalid values: $FIELDS$",
+        "message": "حقول ذات قيم غير صالحة: $FIELDS$",
         "description": "Lists payload field names that decrypt fine, but contain an invalid (non-text) value, in the vault recovery scan details"
     },
     "vault_recovery_preview_title": {
@@ -1824,7 +1824,7 @@
         "description": "Notice on the credential list when some credentials were skipped after an encryption error"
     },
     "vault_recovery_malformed_list_hint": {
-        "message": "Detected credentials with invalid field values: $COUNT$. Such values can break the search and URL matching. Vault recovery can repair them.",
+        "message": "تم اكتشاف بيانات اعتماد ذات قيم حقول غير صالحة: $COUNT$. يمكن لهذه القيم أن تعطّل البحث ومطابقة عناوين URL. يمكن لاسترداد الخزينة إصلاحها.",
         "description": "Notice on the credential list when credentials with malformed (non-text) field values, like \"false\" instead of a username, have been detected."
     },
     "vault_recovery_destination_section": {
