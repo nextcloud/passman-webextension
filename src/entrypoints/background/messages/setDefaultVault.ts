@@ -28,11 +28,19 @@ onMessage('setDefaultVault', async (message) => {
                     if (!!message.data.password && vault.testVaultKey(message.data.password)) {
                         status = true;
                         vault.vaultKey = message.data.password;
-                        await ServerConnectionDirectoryService.setDefaultVaultForActiveConnection({
+                        const vaultInfo = {
                             guid: message.data.guid,
                             name: vault.name,
                             password: message.data.password
-                        });
+                        };
+                        const { additionalVaults } = await ServerConnectionDirectoryService.getActiveVaultConfiguration();
+                        if (additionalVaults.some((additionalVault) => additionalVault.guid === vaultInfo.guid)) {
+                            // swap them, so that the previous default vault stays synced
+                            await ServerConnectionDirectoryService.upsertAdditionalVaultForActiveConnection(vaultInfo);
+                            await ServerConnectionDirectoryService.promoteAdditionalVaultForActiveConnection(vaultInfo.guid);
+                        } else {
+                            await ServerConnectionDirectoryService.setDefaultVaultForActiveConnection(vaultInfo);
+                        }
                     } else {
                         errorMessage = i18n.getMessage('vault_decrypt_failed_with_password');
                         logger.error(errorMessage);

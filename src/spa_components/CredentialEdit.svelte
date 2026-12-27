@@ -21,7 +21,7 @@
     import { logger } from "~/services/ConsoleLoggingService";
     import FlexibleSectionsButtonLayout from "@/spa_partials/CredentialEditSections/FlexibleSectionsButtonLayout.svelte";
 
-    export let params: { guid?: string } = {};
+    export let params: { vaultGuid?: string, guid?: string } = {};
     let pageIsLoading = true;
     let lockSaveButton = false;
     let vault: Vault | null = null;
@@ -68,9 +68,10 @@
         logger.debug(params);
         PassmanClientService.getPopupPassmanClient().then(async (popupPassmanClient) => {
             if (popupPassmanClient) {
-                SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
-                    if (!defaultVaultInfo) {
-                        logger.error("No default vault info found");
+                SyncedVaultService.getVaultInfos('all').then(async (vaultInfos) => {
+                    const vaultInfo = vaultInfos.find((info) => info.guid === params.vaultGuid);
+                    if (!vaultInfo) {
+                        logger.error("No vault info found");
                         // I don't think we need a special translated error message here, because this is an internal error, that should really never happen
                         NotyService.notyError(i18n.getMessage('credential_update_error'));
                         pageIsLoading = false;
@@ -84,7 +85,7 @@
                         return;
                     }
                     try {
-                        const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, defaultVaultInfo, {
+                        const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, vaultInfo, {
                             cached: true,
                             refreshIfEmpty: 'cached'
                         });

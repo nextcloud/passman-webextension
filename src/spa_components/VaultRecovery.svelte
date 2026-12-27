@@ -24,6 +24,7 @@
     import OriginalCredentialJson from "~/spa_partials/VaultRecovery/OriginalCredentialJson.svelte";
     import { i18n } from "~/lib/i18n";
     import { sendMessage, onMessageDirect } from "@/entrypoints/background/messaging";
+    import VaultSelect from "~/spa_partials/FormElements/VaultSelect.svelte";
     import SyncedVaultService, { type SyncedVaultInfo } from "~/services/SyncedVaultService";
     import ExtensionUnlockService from "~/services/ExtensionUnlockService";
     import NotyService from "~/services/frontend/NotyService";
@@ -157,7 +158,8 @@
     const inPlaceHasNothingToRepair = $derived(destination === 'in_place' && actionableHits.length === 0);
 
     /** Start over with another vault, since passwords and results of the previous one do not apply to it. */
-    const onVaultSelected = () => {
+    const selectVault = (guid: string) => {
+        selectedVaultGuid = guid;
         preferredPassword = selectedVaultInfo?.password ?? '';
         newVaultName = selectedVaultInfo ? `${selectedVaultInfo.name} (recovered)` : '';
         alternateCandidates = [{ id: `old-${nextAlternateIndex++}`, password: '' }];
@@ -500,8 +502,9 @@
             if (vaultInfos.length === 0) {
                 guardErrorMessage = i18n.getMessage('no_default_vault_info_found');
             } else {
-                selectedVaultGuid = vaultInfos[0].guid;
-                onVaultSelected();
+                // optional preselection: #/vaultRecovery?vault=<guid>
+                const requestedGuid = new URLSearchParams(location.hash.split('?')[1] ?? '').get('vault');
+                selectVault((vaultInfos.find((info) => info.guid === requestedGuid) ?? vaultInfos[0]).guid);
             }
             pageIsLoading = false;
         });
@@ -524,17 +527,13 @@
             {#if vaultInfos.length > 1}
                 <label class="text-sm mt-3 flex items-center gap-2">
                     {i18n.getMessage('select_vault')}
-                    <select
+                    <VaultSelect
                         id="vaultRecoveryVault"
-                        bind:value={selectedVaultGuid}
-                        onchange={onVaultSelected}
+                        {vaultInfos}
+                        value={selectedVaultGuid}
+                        onSelect={selectVault}
                         disabled={busy}
-                        class="select select-bordered max-w-xs !h-8 !min-h-0 dark:bg-neutral"
-                    >
-                        {#each vaultInfos as info (info.guid)}
-                            <option value={info.guid}>{info.name}</option>
-                        {/each}
-                    </select>
+                    />
                 </label>
             {:else if selectedVaultInfo}
                 <p class="text-xs text-gray-500 mt-3 flex items-center gap-1">

@@ -1,12 +1,15 @@
 import { beforeEach, describe, expect, mock, test } from "bun:test";
+import Credential from "@binsky/passman-client-ts/lib/Model/Credential";
 import { PassmanServerConnection } from "@binsky/passman-client-ts/lib/Model/PassmanServerConnection";
 import { PassmanCrypto } from "@binsky/passman-client-ts/lib/Service/PassmanCrypto";
+import { moveCredentialDraft } from "~/lib/credentialDraft";
 import { buildCredentialKey, type VaultRef } from "~/lib/credentialRef";
 import type { DefaultVaultInfo } from "~/services/ExtensionSettingsService";
 import type { GetCredentialsForVaultMessagingResponse } from "./getCredentialsForVault";
 import type { GetCredentialsListMessagingResponse } from "./getPartiallyDecryptedFilteredCredentialsList";
 import type { RepairVaultRecoveryResponse } from "./repairVaultRecovery";
 import type { UpdateCredentialForDoorhangerMessagingResponse } from "./updateCredentialForDoorhanger";
+import type { UpdateSyncedVaultsRequest, UpdateSyncedVaultsResponse } from "./updateSyncedVaults";
 
 /**
  * Runs the real message handlers with real client-ts vaults, against a mocked passman server.
@@ -77,6 +80,8 @@ const { GetCredentialsListMessagingFilterType } = await import("./getPartiallyDe
 await import("./getCredentialsForVault");
 await import("./updateCredentialForDoorhanger");
 await import("./repairVaultRecovery");
+await import("./updateSyncedVaults");
+await import("./setDefaultVault");
 
 const serverInfo: any = { baseUrl: "https://nc.test", user: "u", token: "t", persistence: "", backendAppId: "passman" };
 const connectionId = PassmanServerConnection.buildConnectionId(serverInfo);
@@ -158,6 +163,7 @@ beforeEach(async () => {
         server,
         activeConnection: connection,
         getFullVaultByGuid: (guid: string, cached: boolean) => connection.getFullVaultByGuid(guid, cached),
+        preloadVaults: () => connection.preloadVaults(),
     };
 
     await ServerConnectionDirectoryService.upsertServerConnection(serverInfo, true);
@@ -303,5 +309,53 @@ describe("vault recovery", () => {
             ["vault-a", "password-a"],
             ["vault-b", "new-password-b"],
         ]);
+    });
+});
+
+describe("synced vault settings", () => {
+    const update = (request: UpdateSyncedVaultsRequest) => call<UpdateSyncedVaultsResponse>("updateSyncedVaults", request);
+    const stored = async () => (await SyncedVaultService.getVaultInfos("all")).map(({ guid, name, password }) => ({ guid, name, password }));
+
+    test("adds a vault only with the correct password, and takes the name from the server", async () => {
+        expect(await update({ action: "remove", guid: "vault-b" })).toEqual({ status: true, errorMessage: null });
+        expect(await stored()).toEqual([infoA]);
+
+        expect((await update({ action: "upsert", guid: "vault-b", password: "wrong" })).errorMessage).toBe("vault_decrypt_failed_with_password");
+        expect((await update({ action: "upsert", guid: "unknown", password: "x" })).errorMessage).toBe("could_not_get_selected_vault_by_guid");
+        expect((await update({ action: "upsert", guid: "vault-a", password: "password-a" })).status).toBe(false);
+        expect(await stored()).toEqual([infoA]);
+
+        expect((await update({ action: "upsert", guid: "vault-b", password: "password-b" })).status).toBe(true);
+        expect(await stored()).toEqual([infoA, infoB]);
+    });
+
+    test("changes the default vault and the scope", async () => {
+        expect((await update({ action: "promote", guid: "vault-b" })).status).toBe(true);
+        expect(await stored()).toEqual([infoB, infoA]);
+
+        expect((await update({ action: "setScope", scope: "default" })).status).toBe(true);
+        expect(labels(await list())).toEqual(["Work: Work-user"]);
+    });
+
+    test("selecting an additional vault in the default vault form keeps the previous default vault synced", async () => {
+        const response = await call<{ status: boolean }>("setDefaultVault", { guid: "vault-b", password: "password-b" });
+        expect(response.status).toBe(true);
+        expect(await stored()).toEqual([infoB, infoA]);
+    });
+});
+
+describe("credential draft", () => {
+    test("moved to another vault, it is saved with the vault id and the key of that vault", async () => {
+        const [vaultA, vaultB] = await SyncedVaultService.loadVaults(client, await SyncedVaultService.getVaultInfos("all"), { cached: true });
+        if (vaultA.status !== "unlocked" || vaultB.status !== "unlocked") {
+            throw new Error("vaults not unlocked");
+        }
+        const draft = { ...new Credential(vaultA.vault, client.server).exportData(), label: "Draft", password: "typed" };
+        const credential = new Credential(vaultB.vault, client.server);
+        credential.updateData(moveCredentialDraft(draft, credential));
+
+        expect(credential.getEncrypted().vault_id).toBe(2);
+        expect(credential.label).toBe("Draft");
+        expect(PassmanCrypto.decryptString(credential.getEncrypted().password as string, "password-b")).toContain("typed");
     });
 });

@@ -264,9 +264,9 @@ onMessage('getPartiallyDecryptedFilteredCredentialsList', async (message) => {
 
     const status = failedVaults.length < vaultInfos.length;
     if (!status) {
-        errorMessage = failedVaults[0].reason === 'failed'
-            ? i18n.getMessage('could_not_get_or_decrypt_vault')
-            : i18n.getMessage('could_not_decrypt_vault');
+        errorMessage = failedVaults[0].reason === 'wrong_password'
+            ? i18n.getMessage('could_not_decrypt_vault')
+            : i18n.getMessage('could_not_get_or_decrypt_vault');
     }
     return createResponse(status);
 });

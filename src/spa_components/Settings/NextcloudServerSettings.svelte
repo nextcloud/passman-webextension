@@ -11,7 +11,9 @@
     import ExtensionUnlockService from "~/services/ExtensionUnlockService";
     // @ts-expect-error
     import { push } from "~/Router.svelte";
-    import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+    import ExtensionSettingsService, { ExtensionSettingsOptions, type VaultScope } from "~/services/ExtensionSettingsService";
+    import SyncedVaultService, { type SyncedVaultInfo } from "~/services/SyncedVaultService";
+    import AdditionalVaults from "~/spa_components/Settings/AdditionalVaults.svelte";
     import PassmanClientService from "~/services/PassmanClientService";
     import Select from 'svelte-select';
     import type {
@@ -38,6 +40,9 @@
     let vaultSelectionList: { guid: string, name: string }[] = [];
     let selectedVaultInfo: { guid: string, name: string } | null = null;
     let selectedVaultPassword: string | null = null;
+    /** Synced vaults of the active connection, default vault first. Empty as long as there is no default vault. */
+    let syncedVaults: SyncedVaultInfo[] = [];
+    let vaultScope: VaultScope = 'all';
     let lockLoginButton = false;
     let lockDefaultVaultButton = false;
     let lockDirectoryAction = false;
@@ -81,23 +86,21 @@
     const loadActiveVaultSelection = async () => {
         selectedVaultInfo = null;
         selectedVaultPassword = null;
+        syncedVaults = [];
         vaultErrorMessage = '';
         await reloadPossibleVaultsInfo();
-        const defaultVaultInfo = await ExtensionSettingsService.getPartialExtensionSettings(
-            ExtensionSettingsOptions.defaultVaultInfo
-        );
-        if (!defaultVaultInfo) {
-            return;
-        }
-        for (const info of vaultSelectionList) {
-            if (info.guid === defaultVaultInfo.guid) {
-                selectedVaultInfo = info;
-                break;
-            }
-        }
-        if (selectedVaultInfo) {
-            selectedVaultPassword = defaultVaultInfo.password;
-        }
+        await loadSyncedVaults();
+    };
+
+    /** Reload the stored vault settings of the active connection, without requesting the vaults from the server again. */
+    const loadSyncedVaults = async () => {
+        vaultScope = await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.vaultScope, true) ?? 'all';
+        const defaultVaultInfo = await SyncedVaultService.getDefaultVaultInfo();
+        syncedVaults = defaultVaultInfo ? await SyncedVaultService.getVaultInfos('all') : [];
+
+        selectedVaultInfo = vaultSelectionList.find((info) => info.guid === defaultVaultInfo?.guid) ?? null;
+        selectedVaultPassword = selectedVaultInfo && defaultVaultInfo ? defaultVaultInfo.password : null;
+        vaultErrorMessage = '';
     };
 
     const login = async (): Promise<void> => {
@@ -177,6 +180,7 @@
                         });
                     } else {
                         NotyService.notySuccess(i18n.getMessage('settings_updated_successfully'));
+                        void loadSyncedVaults();
                     }
                 });
             }
@@ -468,6 +472,19 @@
             </form>
         </Card>
     </div>
+
+    {#if isSetupDone && syncedVaults.length > 0}
+        <div class="mt-6 w-full">
+            {#key syncedVaults[0].connectionId}
+                <AdditionalVaults
+                    serverVaults={vaultSelectionList}
+                    {syncedVaults}
+                    {vaultScope}
+                    onChanged={loadSyncedVaults}
+                />
+            {/key}
+        </div>
+    {/if}
 {/if}
 <style>
     @reference "tailwindcss";

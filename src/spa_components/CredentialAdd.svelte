@@ -1,6 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import SyncedVaultService from "~/services/SyncedVaultService";
+    import SyncedVaultService, { type SyncedVaultInfo } from "~/services/SyncedVaultService";
+    import VaultSelect from "~/spa_partials/FormElements/VaultSelect.svelte";
+    import { moveCredentialDraft } from "~/lib/credentialDraft";
     import PassmanClientService from "~/services/PassmanClientService";
     import Loading from "~/spa_components/Loading.svelte";
     import type Vault from "@binsky/passman-client-ts/lib/Model/Vault";
@@ -24,6 +26,11 @@
     let pageIsLoading = true;
     let lockSaveButton = false;
     let vault: Vault | null = null;
+    let vaultInfos: SyncedVaultInfo[] = [];
+    let selectedVaultGuid = '';
+    let vaultIsLoading = false;
+    /** Uploaded files are encrypted with the key of the selected vault, so the vault cannot be changed afterwards. */
+    let fileUploadStarted = false;
     let credential: Credential | null = null;
     let credentialData: DecryptedCredentialInterface | null = null;
     let selectedSection: CREDENTIAL_EDIT_SECTIONS = CREDENTIAL_EDIT_SECTIONS.GENERAL;
@@ -64,11 +71,54 @@
         lockSaveButton = false;
     }
 
+    /**
+     * Load the vault and bind the credential to it. Already entered data is kept.
+     * If the vault cannot be loaded, the credential stays bound to the previous vault.
+     */
+    const selectVault = async (vaultGuid: string): Promise<void> => {
+        const vaultInfo = vaultInfos.find((info) => info.guid === vaultGuid);
+        const popupPassmanClient = await PassmanClientService.getPopupPassmanClient();
+        if (!vaultInfo || !popupPassmanClient || fileUploadStarted) {
+            return;
+        }
+
+        vaultIsLoading = true;
+        try {
+            const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, vaultInfo, {
+                cached: true,
+                refreshIfEmpty: 'cached'
+            });
+            if (loadResult.status !== 'unlocked') {
+                NotyService.notyError(loadResult.status === 'wrong_password'
+                    ? i18n.getMessage('could_not_decrypt_vault')
+                    : i18n.getMessage('could_not_get_or_decrypt_vault'));
+            } else if (!fileUploadStarted) {
+                vault = loadResult.vault;
+                credential = new Credential(vault, popupPassmanClient.server);
+                credentialData = credentialData ? moveCredentialDraft(credentialData, credential) : credential.exportData();
+                selectedVaultGuid = vaultGuid;
+            }
+        } finally {
+            vaultIsLoading = false;
+        }
+    };
+
+    const onVaultSelected = async (vaultGuid: string) => {
+        const previousVaultGuid = selectedVaultGuid;
+        // reflect the selection immediately, to be able to revert it
+        selectedVaultGuid = vaultGuid;
+        await selectVault(vaultGuid);
+        if (vault?.guid !== vaultGuid) {
+            selectedVaultGuid = previousVaultGuid;
+        }
+    };
+
     onMount(() => {
         PassmanClientService.getPopupPassmanClient().then(async (popupPassmanClient) => {
             if (popupPassmanClient) {
-                SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
-                    if (!defaultVaultInfo?.guid) {
+                SyncedVaultService.getVaultInfos('all').then(async (_vaultInfos) => {
+                    vaultInfos = _vaultInfos;
+                    if (vaultInfos.length === 0) {
                         logger.error("No default vault info found");
                         // I don't think we need a special translated error message here, because this is an internal error, that should really never happen
                         NotyService.notyError(i18n.getMessage('credential_create_error'));
@@ -76,20 +126,8 @@
                         return;
                     }
                     try {
-                        const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, defaultVaultInfo, {
-                            cached: true,
-                            refreshIfEmpty: 'cached'
-                        });
-                        if (loadResult.status === 'unlocked') {
-                            vault = loadResult.vault;
-
-                            credential = new Credential(vault, popupPassmanClient.server);
-                            credentialData = credential.exportData();
-                        } else if (loadResult.status === 'failed') {
-                            NotyService.notyError(i18n.getMessage('could_not_get_or_decrypt_vault'));
-                        } else {
-                            NotyService.notyError(i18n.getMessage('could_not_decrypt_vault'));
-                        }
+                        // the default vault
+                        await selectVault(vaultInfos[0].guid);
                     } catch (exception) {
                         logger.error(exception);
                         NotyService.notyError(i18n.getMessage('could_not_get_or_decrypt_vault'));
@@ -112,7 +150,7 @@
             <div class="w-full flex items-center gap-2 border-b p-2 bg-white">
                 <OnClickButton callback={saveCredential} title="{i18n.getMessage('save')}"
                                additionalClasses="shrink-0"
-                               disabled={lockSaveButton}>
+                               disabled={lockSaveButton || vaultIsLoading}>
                     {#if lockSaveButton}
                         <Icon data={refresh} scale={1.3} spin="{true}"/>
                     {:else}
@@ -122,15 +160,32 @@
                 <FlexibleSectionsButtonLayout openSection={openSection} credential={credential} />
             </div>
             <div class="flex flex-col p-5">
+                {#if vaultInfos.length > 1}
+                    <div class="mb-4">
+                        <label for="credential_vault" class="text-sm font-medium text-primary-light-text dark:text-primary-dark-text block mb-2">
+                            {i18n.getMessage('vault')}
+                        </label>
+                        <VaultSelect
+                            id="credential_vault"
+                            {vaultInfos}
+                            value={selectedVaultGuid}
+                            onSelect={onVaultSelected}
+                            disabled={fileUploadStarted || vaultIsLoading || lockSaveButton}
+                        />
+                        {#if fileUploadStarted}
+                            <p class="text-xs text-gray-500 mt-1">{i18n.getMessage('vault_locked_by_file_hint')}</p>
+                        {/if}
+                    </div>
+                {/if}
                 {#if credentialData}
                     {#if selectedSection === CREDENTIAL_EDIT_SECTIONS.GENERAL}
                         <EditGeneral bind:credentialData/>
                     {/if}
                     {#if selectedSection === CREDENTIAL_EDIT_SECTIONS.FILES}
-                        <EditFiles bind:credentialData bind:credential/>
+                        <EditFiles bind:credentialData bind:credential onUploadStarted={() => fileUploadStarted = true}/>
                     {/if}
                     {#if selectedSection === CREDENTIAL_EDIT_SECTIONS.CUSTOM_FIELDS}
-                        <EditCustomFields bind:credentialData bind:credential/>
+                        <EditCustomFields bind:credentialData bind:credential onUploadStarted={() => fileUploadStarted = true}/>
                     {/if}
                     {#if selectedSection === CREDENTIAL_EDIT_SECTIONS.OTP}
                         <EditOTP bind:credentialData />

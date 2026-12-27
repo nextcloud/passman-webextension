@@ -234,7 +234,10 @@ export default class ServerConnectionDirectoryService {
         if (!connectionId) {
             throw new Error('No active connection to attach an additional vault to.');
         }
-        if (settings[ExtensionSettingsOptions.defaultVaultInfo]?.guid === vaultInfo.guid) {
+        if (!settings[ExtensionSettingsOptions.defaultVaultInfo]?.guid) {
+            throw new Error('A default vault is required before adding additional vaults.');
+        }
+        if (settings[ExtensionSettingsOptions.defaultVaultInfo].guid === vaultInfo.guid) {
             throw new Error('The default vault cannot be an additional vault.');
         }
 

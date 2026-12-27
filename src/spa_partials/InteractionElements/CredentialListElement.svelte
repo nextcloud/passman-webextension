@@ -21,8 +21,9 @@
         onCredChangedCallback: () => void;
         expanded: boolean;
         hydratedCredential: Credential | null;
-        onToggleExpand: (guid: string) => void;
-        ensureHydrated: (guid: string) => Promise<Credential | null>;
+        onToggleExpand: (item: DecryptedPartialCredentialData) => void;
+        ensureHydrated: (item: DecryptedPartialCredentialData) => Promise<Credential | null>;
+        showVaultName?: boolean;
     };
 
     let {
@@ -31,10 +32,13 @@
         expanded,
         hydratedCredential,
         onToggleExpand,
-        ensureHydrated
+        ensureHydrated,
+        showVaultName = false
     }: Props = $props();
 
-    const editLink = $derived('/credential/edit/' + decryptedPartialCredentialData.guid);
+    const editLink = $derived(
+        `/credential/edit/${decryptedPartialCredentialData.vaultGuid}/${decryptedPartialCredentialData.guid}`
+    );
     const fakeCredentialObjectForIcon = $derived({
         icon: decryptedPartialCredentialData.icon,
         acl: decryptedPartialCredentialData.is_shared_with_others ?? false,
@@ -45,7 +49,7 @@
     );
 
     const copyOTPToClipboard = async () => {
-        const credential = await ensureHydrated(decryptedPartialCredentialData.guid);
+        const credential = await ensureHydrated(decryptedPartialCredentialData);
         if (!credential) {
             return;
         }
@@ -56,7 +60,7 @@
     };
 
     const toggleExpandedCredentialView = () => {
-        onToggleExpand(decryptedPartialCredentialData.guid);
+        onToggleExpand(decryptedPartialCredentialData);
     };
 </script>
 
@@ -73,8 +77,16 @@
                 <span class="truncate" title="{decryptedPartialCredentialData.label}">
                     {decryptedPartialCredentialData.label}
                 </span>
-                <span class="truncate text-gray-400">
-                    {(decryptedPartialCredentialData.username || decryptedPartialCredentialData.email) || ''}
+                <span class="flex items-center gap-1 text-gray-400">
+                    <span class="truncate">
+                        {(decryptedPartialCredentialData.username || decryptedPartialCredentialData.email) || ''}
+                    </span>
+                    {#if showVaultName}
+                        <span class="truncate shrink-0 max-w-[50%] rounded-full border border-gray-200 dark:border-gray-500 px-1.5 text-xs"
+                              title={decryptedPartialCredentialData.vaultName}>
+                            {decryptedPartialCredentialData.vaultName}
+                        </span>
+                    {/if}
                 </span>
             </div>
             <div class="basis-4/12 flex items-center justify-end space-x-2 pe-[.4rem]">

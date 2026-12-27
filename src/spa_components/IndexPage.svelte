@@ -10,7 +10,9 @@
     import refresh from "svelte-awesome/icons/refresh";
     import extensionUnlockStateStore, { ExtensionUnlockState } from "~/stores/extensionUnlockStateStore";
     import PassmanClientService from "~/services/PassmanClientService";
-    import SyncedVaultService from "~/services/SyncedVaultService";
+    import SyncedVaultService, { type SyncedVaultInfo, type VaultSelection } from "~/services/SyncedVaultService";
+    import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+    import VaultSelect from "~/spa_partials/FormElements/VaultSelect.svelte";
     import Credential from "@binsky/passman-client-ts/lib/Model/Credential";
     import type Vault from "@binsky/passman-client-ts/lib/Model/Vault";
     import CredentialListElement from "~/spa_partials/InteractionElements/CredentialListElement.svelte";
@@ -19,10 +21,10 @@
     import {
         GetCredentialsListMessagingFilterType,
         type DecryptedPartialCredentialData,
+        type FailedVault,
         type GetCredentialsListMessagingResponse,
         type MalformedFieldDataCredential
     } from "~/entrypoints/background/messages/getPartiallyDecryptedFilteredCredentialsList";
-    import type { SkippedEncryptionErrorCredential } from "~/services/EncryptionErrorSkippedCredentialStore";
     import type { GetCredentialsForVaultMessagingResponse } from "~/entrypoints/background/messages/getCredentialsForVault";
     import NotyService from "~/services/frontend/NotyService";
     import InternalHrefLinkButton from "~/spa_partials/InteractionElements/InternalHrefLinkButton.svelte";
@@ -40,9 +42,13 @@
     /** Active tab-URL filter; null when inactive / cleared. */
     let urlFilter = $state<string | null>(null);
     let errorMessage = $state<string | null>(null);
-    let encryptionErrorSkippedCredentials = $state<SkippedEncryptionErrorCredential[]>([]);
+    let encryptionErrorSkippedCredentials = $state<GetCredentialsListMessagingResponse['encryptionErrorSkippedCredentials']>([]);
     let malformedFieldDataCredentials = $state<MalformedFieldDataCredential[]>([]);
-    let vault = $state<Vault | null>(null);
+    let failedVaults = $state<FailedVault[]>([]);
+    /** All synced vaults of the active connection, default vault first. */
+    let vaultInfos = $state<SyncedVaultInfo[]>([]);
+    /** Guid of the vault to list, or 'all'. Initialized from the vault scope setting. */
+    let selectedVault = $state('all');
     let listItems = $state<DecryptedPartialCredentialData[]>([]);
     let pageIsLoading = $state(true);
     let manualRefreshInProgress = $state(false);
@@ -53,11 +59,11 @@
     const isInPopup = Utils.isInPopup();
 
     let listScrollEl = $state<HTMLDivElement | undefined>(undefined);
-    let expandedGuids = $state<Set<string>>(new Set());
-    let hydratedByGuid = $state<Map<string, Credential>>(new Map());
-    /** Measured expanded heights by guid; plain Map so scroll remasures do not invalidate Svelte. */
-    const sizeByGuid = new Map<string, number>();
-    const hydratePromisesByGuid = new Map<string, Promise<Credential | null>>();
+    let expandedKeys = $state<Set<string>>(new Set());
+    let hydratedByKey = $state<Map<string, Credential>>(new Map());
+    /** Measured expanded heights by credential key; plain Map so scroll remasures do not invalidate Svelte. */
+    const sizeByKey = new Map<string, number>();
+    const hydratePromisesByKey = new Map<string, Promise<Credential | null>>();
 
     /** Some known browser built-in URLs that should not be filtered by the URL filter. */
     const noFilterUrls = new Set<string>([
@@ -89,12 +95,12 @@
         v.setOptions({
             count: items.length,
             getScrollElement: () => scrollEl ?? null,
-            // Key size cache by guid so filter/reorder does not reuse another credential's measured height at the same index.
-            getItemKey: (index) => items[index]?.guid ?? index,
+            // Key size cache by credential key so filter/reorder does not reuse another credential's measured height at the same index.
+            getItemKey: (index) => items[index]?.key ?? index,
             estimateSize: (index) => {
-                const guid = items[index]?.guid;
-                if (guid && sizeByGuid.has(guid)) {
-                    return sizeByGuid.get(guid)!;
+                const key = items[index]?.key;
+                if (key && sizeByKey.has(key)) {
+                    return sizeByKey.get(key)!;
                 }
                 return COLLAPSED_ROW_PX;
             },
@@ -105,7 +111,7 @@
         // Run only on effect to avoid running twice on the same list items with our "previous-tick-manual-call".
         if (applyResizeToKnownExpandedRows) {
             for (let index = 0; index < items.length; index++) {
-                const size = sizeByGuid.get(items[index].guid);
+                const size = sizeByKey.get(items[index].key);
                 if (size != null) {
                     v.resizeItem(index, size);
                 }
@@ -118,19 +124,19 @@
     });
 
     $effect(() => {
-        const present = new Set(listItems.map((item) => item.guid));
+        const present = new Set(listItems.map((item) => item.key));
         let removed = false;
         const next = new Set<string>();
-        for (const guid of expandedGuids) {
-            if (present.has(guid)) {
-                next.add(guid);
+        for (const key of expandedKeys) {
+            if (present.has(key)) {
+                next.add(key);
             } else {
                 removed = true;
-                sizeByGuid.delete(guid);
+                sizeByKey.delete(key);
             }
         }
         if (removed) {
-            expandedGuids = next;
+            expandedKeys = next;
         }
     });
 
@@ -150,15 +156,15 @@
                 if (Number.isNaN(index)) {
                     return;
                 }
-                const guid = listItems[index]?.guid;
-                if (!guid || !expandedGuids.has(guid)) {
+                const key = listItems[index]?.key;
+                if (!key || !expandedKeys.has(key)) {
                     return;
                 }
                 const height = Math.round(node.offsetHeight);
-                if (sizeByGuid.get(guid) === height) {
+                if (sizeByKey.get(key) === height) {
                     return;
                 }
-                sizeByGuid.set(guid, height);
+                sizeByKey.set(key, height);
                 get(virtualizer).resizeItem(index, height);
             });
         });
@@ -170,9 +176,9 @@
             }
             ro.unobserve(node);
             const index = Number(node.dataset.index);
-            const guid = listItems[index]?.guid;
-            if (guid) {
-                sizeByGuid.delete(guid);
+            const key = listItems[index]?.key;
+            if (key) {
+                sizeByKey.delete(key);
             }
             if (!Number.isNaN(index)) {
                 get(virtualizer).resizeItem(index, COLLAPSED_ROW_PX);
@@ -189,92 +195,105 @@
         };
     };
 
-    const setHydratedCredential = (guid: string, credential: Credential | null) => {
-        const next = new Map(hydratedByGuid);
+    const setHydratedCredential = (key: string, credential: Credential | null) => {
+        const next = new Map(hydratedByKey);
         if (credential) {
-            next.set(guid, credential);
+            next.set(key, credential);
         } else {
-            next.delete(guid);
+            next.delete(key);
         }
-        hydratedByGuid = next;
+        hydratedByKey = next;
     };
 
-    const collapseGuid = (guid: string) => {
-        if (!expandedGuids.has(guid)) {
+    const collapseKey = (key: string) => {
+        if (!expandedKeys.has(key)) {
             return;
         }
-        const next = new Set(expandedGuids);
-        next.delete(guid);
-        expandedGuids = next;
-        sizeByGuid.delete(guid);
-        const index = listItems.findIndex((item) => item.guid === guid);
+        const next = new Set(expandedKeys);
+        next.delete(key);
+        expandedKeys = next;
+        sizeByKey.delete(key);
+        const index = listItems.findIndex((item) => item.key === key);
         if (index >= 0) {
             get(virtualizer).resizeItem(index, COLLAPSED_ROW_PX);
         }
     };
 
-    const ensureHydrated = (guid: string): Promise<Credential | null> => {
-        const cached = hydratedByGuid.get(guid);
+    /** Unlocked vault instance of this (popup) realm that contains the credential, required to edit or delete it from the list. */
+    const loadVaultOfItem = async (item: DecryptedPartialCredentialData) => {
+        const popupPassmanClient = await PassmanClientService.getPopupPassmanClient();
+        const vaultInfo = await SyncedVaultService.getVaultInfoByRef(item);
+        if (!popupPassmanClient || !vaultInfo) {
+            return null;
+        }
+        const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, vaultInfo, {
+            // Always prefer memory / shared IndexedDB model store with the option to recreate the vault from cached DTOs
+            cached: true,
+            refreshIfEmpty: 'network'
+        });
+        return loadResult.status === 'unlocked' ? loadResult.vault : null;
+    };
+
+    const ensureHydrated = (item: DecryptedPartialCredentialData): Promise<Credential | null> => {
+        const { key, guid, connectionId, vaultGuid } = item;
+        const cached = hydratedByKey.get(key);
         if (cached) {
             return Promise.resolve(cached);
         }
 
-        const inFlight = hydratePromisesByGuid.get(guid);
+        const inFlight = hydratePromisesByKey.get(key);
         if (inFlight) {
             return inFlight;
         }
 
-        const currentVault = vault;
-        if (!currentVault) {
-            return Promise.resolve(null);
-        }
-
         const promise = (async () => {
             try {
-                const response: GetCredentialsForVaultMessagingResponse = await sendMessage(
-                    'getCredentialsForVault',
-                    {
+                const [vault, response]: [Vault | null, GetCredentialsForVaultMessagingResponse] = await Promise.all([
+                    loadVaultOfItem(item),
+                    sendMessage('getCredentialsForVault', {
                         getCachedIfPossible: true,
-                        guid
-                    }
-                );
-                if (response.status && response.serializedCredentials.length > 0) {
+                        guid,
+                        vaultRef: { connectionId, vaultGuid }
+                    })
+                ]);
+                if (vault && response.status && response.serializedCredentials.length > 0) {
                     const credential = Credential.fromSerializable(
                         response.serializedCredentials[0],
-                        currentVault,
-                        currentVault.getServer()
+                        vault,
+                        vault.getServer()
                     );
-                    setHydratedCredential(guid, credential);
+                    setHydratedCredential(key, credential);
                     return credential;
                 }
 
                 NotyService.notyError(
                     response.errorMessage ?? i18n.getMessage('could_not_find_selected_credential')
                 );
-                collapseGuid(guid);
+                collapseKey(key);
                 return null;
             } catch (e) {
+                logger.error(e);
                 NotyService.notyError(i18n.getMessage('could_not_find_selected_credential'));
-                collapseGuid(guid);
+                collapseKey(key);
                 return null;
             } finally {
-                hydratePromisesByGuid.delete(guid);
+                hydratePromisesByKey.delete(key);
             }
         })();
 
-        hydratePromisesByGuid.set(guid, promise);
+        hydratePromisesByKey.set(key, promise);
         return promise;
     };
 
-    const toggleExpand = (guid: string) => {
-        if (expandedGuids.has(guid)) {
-            collapseGuid(guid);
+    const toggleExpand = (item: DecryptedPartialCredentialData) => {
+        if (expandedKeys.has(item.key)) {
+            collapseKey(item.key);
             return;
         }
-        const next = new Set(expandedGuids);
-        next.add(guid);
-        expandedGuids = next;
-        void ensureHydrated(guid);
+        const next = new Set(expandedKeys);
+        next.add(item.key);
+        expandedKeys = next;
+        void ensureHydrated(item);
     };
 
     const resolveListFilter = (): {
@@ -299,6 +318,11 @@
         };
     };
 
+    const resolveVaultSelection = (): VaultSelection => {
+        const vaultInfo = vaultInfos.find((info) => info.guid === selectedVault);
+        return vaultInfo ? { connectionId: vaultInfo.connectionId, vaultGuid: vaultInfo.guid } : 'all';
+    };
+
     const fetchCredentialList = async (
         getCachedIfPossible: boolean,
         options: { showLoading?: boolean, manualRefresh?: boolean } = {}
@@ -320,7 +344,8 @@
                 {
                     filterText,
                     filterType,
-                    getCachedIfPossible
+                    getCachedIfPossible,
+                    vaults: resolveVaultSelection()
                 }
             );
 
@@ -329,6 +354,7 @@
                 return;
             }
 
+            failedVaults = response.failedVaults ?? [];
             if (response.status) {
                 encryptionErrorSkippedCredentials = response.encryptionErrorSkippedCredentials ?? [];
                 malformedFieldDataCredentials = response.malformedFieldDataCredentials ?? [];
@@ -342,6 +368,11 @@
                     applyVirtualizerOptions(listItems);
                     get(virtualizer).scrollToOffset(0);
                 }
+            } else if (showLoading && !options.manualRefresh) {
+                // nothing to list: initial load or another vault has been selected
+                listItems = [];
+                applyVirtualizerOptions(listItems);
+                errorMessage = response.errorMessage ?? i18n.getMessage('could_not_get_or_decrypt_vault');
             } else {
                 NotyService.notyError(
                     response.errorMessage ?? i18n.getMessage('unknown_error_refresh_credential_list')
@@ -372,14 +403,15 @@
     const lockExtension = () => {
         sendMessage('lockExtension').then(() => {
             extensionUnlockStateStore.set(ExtensionUnlockState.LOCKED);
-            vault = null;
+            vaultInfos = [];
+            failedVaults = [];
             listItems = [];
             urlFilter = null;
             searchBusy = false;
-            expandedGuids = new Set();
-            hydratedByGuid = new Map();
-            sizeByGuid.clear();
-            hydratePromisesByGuid.clear();
+            expandedKeys = new Set();
+            hydratedByKey = new Map();
+            sizeByKey.clear();
+            hydratePromisesByKey.clear();
             push('/unlock');
         });
     };
@@ -393,6 +425,18 @@
         refreshCredentialList(true);
     };
 
+    const selectVault = (value: string) => {
+        selectedVault = value;
+        // never keep results of the previous selection, even if the request fails
+        listItems = [];
+        applyVirtualizerOptions(listItems);
+        encryptionErrorSkippedCredentials = [];
+        malformedFieldDataCredentials = [];
+        failedVaults = [];
+        errorMessage = null;
+        void fetchCredentialList(true, { showLoading: true });
+    };
+
     const clearUrlFilter = () => {
         urlFilter = null;
         void fetchCredentialList(true);
@@ -403,14 +447,20 @@
     };
 
     const openVaultRecoveryToolPage = () => {
+        // preselect the first affected vault
+        const vaultGuid = (
+            failedVaults.find((item) => item.reason === 'wrong_password')
+            ?? encryptionErrorSkippedCredentials[0]
+            ?? malformedFieldDataCredentials[0]
+        )?.vaultGuid;
         // @ts-ignore
-        window.open(browser.runtime.getURL('/options.html#/vaultRecovery'), '_blank');
+        window.open(browser.runtime.getURL('/options.html#/vaultRecovery') + (vaultGuid ? `?vault=${vaultGuid}` : ''), '_blank');
     };
 
     // After initial load, typing in search clears the URL filter and re-fetches (debounced)
     $effect(() => {
         const input = searchInput;
-        if (!vault || !initialLoadIsDone || input === null) {
+        if (vaultInfos.length === 0 || !initialLoadIsDone || input === null) {
             return;
         }
 
@@ -450,36 +500,21 @@
                     urlFilter = null;
                 }
 
-                SyncedVaultService.getDefaultVaultInfo().then(async (defaultVaultInfo) => {
-                    try {
-                        if (defaultVaultInfo) {
-                            // Always prefer memory / shared IndexedDB model store with the option to recreate the vault from cached DTOs, when opening the popup
-                            const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, defaultVaultInfo, {
-                                cached: true,
-                                // not really needed, but if the cached vault has no custom credentials, force refresh
-                                refreshIfEmpty: 'network'
-                            });
-                            if (loadResult.status === 'unlocked') {
-                                vault = loadResult.vault;
-                                await fetchCredentialList(true, { showLoading: true, manualRefresh: false });
-                            } else if (loadResult.status === 'wrong_password') {
-                                errorMessage = i18n.getMessage('could_not_decrypt_vault');
-                                pageIsLoading = false;
-                            } else {
-                                errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
-                                pageIsLoading = false;
-                            }
-                        } else {
-                            errorMessage = i18n.getMessage('no_default_vault_info_found');
-                            pageIsLoading = false;
-                        }
-                    } catch (exception) {
-                        logger.error(exception);
-                        errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
-                        pageIsLoading = false;
+                try {
+                    vaultInfos = await SyncedVaultService.getVaultInfos('all');
+                    if (vaultInfos.length > 0) {
+                        const vaultScope = await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.vaultScope, true);
+                        selectedVault = vaultScope === 'default' ? vaultInfos[0].guid : 'all';
+                        await fetchCredentialList(true, { showLoading: true });
+                    } else {
+                        errorMessage = i18n.getMessage('no_default_vault_info_found');
                     }
-                    initialLoadIsDone = true;
-                });
+                } catch (exception) {
+                    logger.error(exception);
+                    errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
+                }
+                pageIsLoading = false;
+                initialLoadIsDone = true;
             } else {
                 logger.error("no passman client for you");
                 pageIsLoading = false;
@@ -492,11 +527,11 @@
 <div class="h-full overflow-hidden flex flex-col">
     <div class="shrink-0 w-full flex flex-nowrap items-center justify-center space-x-4 border-b border-gray-200 dark:border-gray-500 p-2 bg-white">
         <OnClickButton callback={refreshCredentialList} title={i18n.getMessage('refresh_credential_list')} additionalClasses="w-12"
-                       disabled={!vault || manualRefreshInProgress}>
+                       disabled={vaultInfos.length === 0 || manualRefreshInProgress}>
             <Icon data={refresh} scale={1.3} spin={manualRefreshInProgress}/>
         </OnClickButton>
         <InternalHrefLinkButton href="/credential/add" title={i18n.getMessage('create_new_credential')} additionalClasses="w12"
-                        disabled={!vault}>
+                        disabled={vaultInfos.length === 0}>
             <Icon data={plus} scale={1.3}/>
         </InternalHrefLinkButton>
         <div class="relative">
@@ -517,6 +552,18 @@
             <Icon data={externalLink} scale={1.2}/>
         </OnClickButton>
     </div>
+
+    {#if vaultInfos.length > 1}
+        <div class="shrink-0 flex justify-center pt-2">
+            <VaultSelect
+                id="vault_filter"
+                {vaultInfos}
+                value={selectedVault}
+                onSelect={selectVault}
+                includeAll={true}
+            />
+        </div>
+    {/if}
 
     {#if pageIsLoading}
         <div class="flex-1 min-h-0">
@@ -545,6 +592,18 @@
                     </div>
                 {/if}
             {/if}
+            {#if !errorMessage && failedVaults.length > 0}
+                <div class="my-2 max-w-[24rem] text-center space-y-2 px-2" id="failed_vaults">
+                    <p class="text-xs text-orange-500">
+                        {i18n.getMessage('failed_vaults_hint', [failedVaults.map((item) => item.vaultName).join(', ')])}
+                    </p>
+                    {#if failedVaults.some((item) => item.reason === 'wrong_password')}
+                        <OnClickButton callback={openVaultRecoveryToolPage} title={i18n.getMessage('vault_recovery_open_tool')}>
+                            {i18n.getMessage('vault_recovery_open_tool')}
+                        </OnClickButton>
+                    {/if}
+                </div>
+            {/if}
             {#if encryptionErrorSkippedCredentials.length > 0 || malformedFieldDataCredentials.length > 0}
                 <div class="my-2 max-w-[24rem] text-center space-y-2 px-2">
                     {#if encryptionErrorSkippedCredentials.length > 0}
@@ -552,7 +611,7 @@
                             {i18n.getMessage('vault_recovery_skipped_encryption_hint', [String(encryptionErrorSkippedCredentials.length)])}
                         </p>
                         <ul class="text-xs text-gray-400 space-y-0.5">
-                            {#each encryptionErrorSkippedCredentials.slice(0, 5) as item (item.guid)}
+                            {#each encryptionErrorSkippedCredentials.slice(0, 5) as item (item.vaultGuid + item.guid)}
                                 <li class="truncate">{item.label.trim() !== '' ? item.label : item.guid}</li>
                             {/each}
                         </ul>
@@ -562,7 +621,7 @@
                             {i18n.getMessage('vault_recovery_malformed_list_hint', [String(malformedFieldDataCredentials.length)])}
                         </p>
                         <ul class="text-xs text-gray-400 space-y-0.5">
-                            {#each malformedFieldDataCredentials.slice(0, 5) as item (item.guid)}
+                            {#each malformedFieldDataCredentials.slice(0, 5) as item (item.vaultGuid + item.guid)}
                                 <li class="truncate">{item.label.trim() !== '' ? item.label : item.guid} ({item.malformedFields.join(', ')})</li>
                             {/each}
                         </ul>
@@ -579,7 +638,7 @@
             {/if}
         </div>
 
-        {#if vault && listItems.length > 0}
+        {#if vaultInfos.length > 0 && listItems.length > 0}
             <div bind:this={listScrollEl} class="flex-1 min-h-0 overflow-y-auto">
                 <div
                     class="relative w-full"
@@ -588,7 +647,7 @@
                     {#each $virtualizer.getVirtualItems() as virtualItem (virtualItem.key)}
                         {@const item = listItems[virtualItem.index]}
                         {#if item}
-                            {@const isExpanded = expandedGuids.has(item.guid)}
+                            {@const isExpanded = expandedKeys.has(item.key)}
                             <div
                                 data-index={virtualItem.index}
                                 use:measureExpandedRow={isExpanded}
@@ -600,9 +659,10 @@
                                         decryptedPartialCredentialData={item}
                                         onCredChangedCallback={onCredChanged}
                                         expanded={isExpanded}
-                                        hydratedCredential={hydratedByGuid.get(item.guid) ?? null}
+                                        hydratedCredential={hydratedByKey.get(item.key) ?? null}
                                         onToggleExpand={toggleExpand}
                                         ensureHydrated={ensureHydrated}
+                                        showVaultName={vaultInfos.length > 1 && selectedVault === 'all'}
                                     />
                                 </div>
                             </div>
