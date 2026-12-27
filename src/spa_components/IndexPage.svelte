@@ -553,15 +553,25 @@
         </OnClickButton>
     </div>
 
-    {#if vaultInfos.length > 1}
-        <div class="shrink-0 flex justify-center pt-2">
-            <VaultSelect
-                id="vault_filter"
-                {vaultInfos}
-                value={selectedVault}
-                onSelect={selectVault}
-                includeAll={true}
-            />
+    {#if vaultInfos.length > 1 || (urlFilter && !pageIsLoading)}
+        <div class="shrink-0 flex items-center justify-center gap-2 px-2 pt-2">
+            {#if vaultInfos.length > 1}
+                <div class="min-w-0">
+                    <VaultSelect
+                        id="vault_filter"
+                        {vaultInfos}
+                        value={selectedVault}
+                        onSelect={selectVault}
+                        includeAll={true}
+                    />
+                </div>
+            {/if}
+            {#if urlFilter && !pageIsLoading}
+                <button class="shrink-0 whitespace-nowrap text-gray-400 hover:text-gray-600 border border-gray-200 rounded-full px-2 cursor-pointer" onclick={clearUrlFilter}>
+                    {i18n.getMessage('clear_tab_url_filter')}
+                    <Icon data={close} scale={0.8}/>
+                </button>
+            {/if}
         </div>
     {/if}
 
@@ -571,14 +581,6 @@
         </div>
     {:else}
         <div class="shrink-0 flex flex-col items-center pt-2">
-            {#if urlFilter}
-                <div class="text-gray-400 mb-1">
-                    <button class="text-gray-400 hover:text-gray-600 border border-gray-200 rounded-full px-2 cursor-pointer" onclick={clearUrlFilter}>
-                        {i18n.getMessage('clear_tab_url_filter')}
-                        <Icon data={close} scale={0.8}/>
-                    </button>
-                </div>
-            {/if}
             {#if errorMessage}
                 <div class="mt-2 text-red-600">
                     {errorMessage}

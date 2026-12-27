@@ -22,7 +22,7 @@
     {disabled}
     aria-label={i18n.getMessage('select_vault')}
     onchange={(event) => onSelect(event.currentTarget.value)}
-    class="select select-bordered max-w-xs !h-8 !min-h-0 dark:bg-neutral disabled:opacity-70"
+    class="select select-bordered max-w-[min(20rem,100%)] !h-8 !min-h-0 dark:bg-neutral disabled:opacity-70 px-1 border border-gray-300 rounded-lg"
 >
     {#if includeAll}
         <option value="all">{i18n.getMessage('all_vaults')}</option>

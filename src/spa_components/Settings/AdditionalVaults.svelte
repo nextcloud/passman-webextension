@@ -134,7 +134,7 @@
                 {i18n.getMessage('vault_scope_label')}
             </label>
             <select id="vault_scope" value={vaultScope} disabled={busy}
-                    class="select select-bordered max-w-xs !h-8 !min-h-0 dark:bg-neutral"
+                    class="select select-bordered max-w-xs !h-8 !min-h-0 dark:bg-neutral border border-gray-300 rounded-lg"
                     onchange={(event) => updateWithNotification({
                         action: 'setScope',
                         scope: event.currentTarget.value as VaultScope
@@ -147,7 +147,7 @@
     {/if}
 
     {#if editedVault || availableVaults.length > 0}
-        <form class="space-y-2" onsubmit={(event) => { event.preventDefault(); void saveVault(); }}>
+        <form class="flex flex-col gap-2" onsubmit={(event) => { event.preventDefault(); void saveVault(); }}>
             {#if editedVault}
                 <p class="text-sm font-medium break-all">{editedVault.name}</p>
             {:else}

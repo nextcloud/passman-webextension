@@ -78,9 +78,12 @@
                     {decryptedPartialCredentialData.label}
                 </span>
                 <span class="flex items-center gap-1 text-gray-400">
-                    <span class="truncate">
-                        {(decryptedPartialCredentialData.username || decryptedPartialCredentialData.email) || ''}
-                    </span>
+                    {const usernameLikeValue = decryptedPartialCredentialData.username || decryptedPartialCredentialData.email}
+                    {#if usernameLikeValue}
+                        <span class="truncate" title={usernameLikeValue}>
+                            {usernameLikeValue}
+                        </span>
+                    {/if}
                     {#if showVaultName}
                         <span class="truncate shrink-0 max-w-[50%] rounded-full border border-gray-200 dark:border-gray-500 px-1.5 text-xs"
                               title={decryptedPartialCredentialData.vaultName}>
