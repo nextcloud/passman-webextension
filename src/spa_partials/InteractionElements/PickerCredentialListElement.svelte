@@ -10,6 +10,7 @@
 
     export let decryptedPartialCredentialData: DecryptedPartialCredentialData;
     export let enableEmailAsUsernameFallbackFilling: boolean;
+    export let showVaultName: boolean = false;
 
     let fakeCredentialObjectForIcon = {
         icon: decryptedPartialCredentialData.icon,
@@ -41,8 +42,16 @@
                 <span class="truncate cursor-pointer" title="{decryptedPartialCredentialData.label}">
                     {decryptedPartialCredentialData.label}
                 </span>
-                <span class="text-gray-400 cursor-pointer">
-                    {decryptedPartialCredentialData.username ?? (decryptedPartialCredentialData.email ?? '')}
+                <span class="flex items-center gap-1 text-gray-400 cursor-pointer">
+                    <span class="truncate">
+                        {decryptedPartialCredentialData.username ?? (decryptedPartialCredentialData.email ?? '')}
+                    </span>
+                    {#if showVaultName}
+                        <span class="truncate shrink-0 max-w-[50%] rounded-full border border-gray-200 px-1.5 text-xs"
+                              title={decryptedPartialCredentialData.vaultName}>
+                            {decryptedPartialCredentialData.vaultName}
+                        </span>
+                    {/if}
                 </span>
             </div>
         </div>

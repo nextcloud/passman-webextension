@@ -4,7 +4,7 @@
 
     type Props = {
         id: string;
-        vaultInfos: SyncedVaultInfo[];
+        vaultInfos: Pick<SyncedVaultInfo, 'guid' | 'name'>[];
         /** Guid of the selected vault, or 'all' if {@link includeAll} is set. */
         value: string;
         onSelect: (value: string) => void;

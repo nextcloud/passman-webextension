@@ -82,6 +82,7 @@ await import("./updateCredentialForDoorhanger");
 await import("./repairVaultRecovery");
 await import("./updateSyncedVaults");
 await import("./setDefaultVault");
+await import("./getSyncedVaults");
 
 const serverInfo: any = { baseUrl: "https://nc.test", user: "u", token: "t", persistence: "", backendAppId: "passman" };
 const connectionId = PassmanServerConnection.buildConnectionId(serverInfo);
@@ -341,6 +342,16 @@ describe("synced vault settings", () => {
         const response = await call<{ status: boolean }>("setDefaultVault", { guid: "vault-b", password: "password-b" });
         expect(response.status).toBe(true);
         expect(await stored()).toEqual([infoB, infoA]);
+    });
+});
+
+test("the vault list for content scripts ignores the scope and never contains passwords", async () => {
+    await ExtensionSettingsService.updatePartialExtensionSettings(ExtensionSettingsOptions.vaultScope, "default");
+    expect(await call<unknown>("getSyncedVaults", undefined)).toEqual({
+        vaults: [
+            { connectionId, guid: "vault-a", name: "Main" },
+            { connectionId, guid: "vault-b", name: "Work" },
+        ],
     });
 });
 

@@ -6,6 +6,7 @@
 
     let searchResponse: GetCredentialsListMessagingResponse | null = null;
     export let enableEmailAsUsernameFallbackFilling: boolean;
+    export let showVaultName: boolean = false;
 
     const searchInputCallback = (event: Event) => {
         const searchInput = (event.target as HTMLInputElement).value;
@@ -25,8 +26,8 @@
         >
         {#if searchResponse}
             {#key searchResponse}
-                {#each searchResponse.decryptedPartialCredentialData as decryptedPartialCredentialData (decryptedPartialCredentialData.guid)}
-                    <PickerCredentialListElement bind:decryptedPartialCredentialData bind:enableEmailAsUsernameFallbackFilling/>
+                {#each searchResponse.decryptedPartialCredentialData as decryptedPartialCredentialData (decryptedPartialCredentialData.key)}
+                    <PickerCredentialListElement bind:decryptedPartialCredentialData bind:enableEmailAsUsernameFallbackFilling {showVaultName}/>
                 {/each}
             {/key}
         {/if}

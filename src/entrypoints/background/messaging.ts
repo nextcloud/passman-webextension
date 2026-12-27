@@ -89,6 +89,7 @@ import {
     RepairVaultRecoveryRequest,
     RepairVaultRecoveryResponse
 } from "@/entrypoints/background/messages/repairVaultRecovery";
+import { GetSyncedVaultsResponse } from "@/entrypoints/background/messages/getSyncedVaults";
 import {
     UpdateSyncedVaultsRequest,
     UpdateSyncedVaultsResponse
@@ -157,6 +158,8 @@ interface ProtocolMap {
     repairVaultRecovery(data: RepairVaultRecoveryRequest): RepairVaultRecoveryResponse;
 
     updateSyncedVaults(data: UpdateSyncedVaultsRequest): UpdateSyncedVaultsResponse;
+
+    getSyncedVaults(): GetSyncedVaultsResponse;
 
     // background -> page push, see vaultRecoveryProgress.ts; no response expected
     vaultRecoveryProgress(data: VaultRecoveryProgressMessage): void;

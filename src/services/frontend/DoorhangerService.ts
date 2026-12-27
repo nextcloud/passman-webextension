@@ -21,11 +21,15 @@ import {
     DEFAULT_DOORHANGER_SETTINGS,
     type DoorhangerSettings
 } from "~/lib/doorhanger/doorhangerSettings";
+import type { SelectableVault } from "~/entrypoints/background/messages/getSyncedVaults";
+import type { CredentialRef, VaultRef } from "~/lib/credentialRef";
 import { logger } from "~/services/ConsoleLoggingService";
 
 export type DoorhangerShowPayload = {
     offer: Extract<DoorhangerOffer, { show: true }>;
     settings: DoorhangerSettings;
+    /** All vaults a new credential can be saved in, default vault first. */
+    vaults: SelectableVault[];
 };
 
 /**
@@ -38,7 +42,7 @@ export class DoorhangerService {
     private static delayedEvaluateTimeouts: number[] = [];
     private static onOfferCallback: ((payload: DoorhangerShowPayload) => void) | null = null;
     private static onUrlMatchedCredentialsCallback: ((credentials: DecryptedPartialCredentialData[]) => void) | null = null;
-    private static onCredentialUpsertCallback: ((credential: DecryptedPartialCredentialData) => void) | null = null;
+    private static onCredentialsChangedCallback: (() => void) | null = null;
 
     /** Delays (ms) after submit to re-check form-gone success without a URL change */
     private static readonly POST_SUBMIT_EVALUATE_DELAYS_MS = [400, 1200, 3000];
@@ -55,10 +59,11 @@ export class DoorhangerService {
 
     public static setCredentialListCallbacks = (callbacks: {
         onUrlMatchedCredentials?: ((credentials: DecryptedPartialCredentialData[]) => void) | null;
-        onCredentialUpsert?: ((credential: DecryptedPartialCredentialData) => void) | null;
+        /** Called after a credential has been added or updated by the doorhanger. */
+        onCredentialsChanged?: (() => void) | null;
     } | null): void => {
         DoorhangerService.onUrlMatchedCredentialsCallback = callbacks?.onUrlMatchedCredentials ?? null;
-        DoorhangerService.onCredentialUpsertCallback = callbacks?.onCredentialUpsert ?? null;
+        DoorhangerService.onCredentialsChangedCallback = callbacks?.onCredentialsChanged ?? null;
     }
 
     /**
@@ -184,6 +189,7 @@ export class DoorhangerService {
 
     /**
      * Resolve add/update offer for a pending credential against URL-matched vault entries.
+     * Always checks all synced vaults, independent of the vault scope setting, to not offer already stored credentials.
      * Returns show:false when locked or when an identical perfect match already exists.
      */
     public static resolveOffer = async (pending: PendingDoorhangerCredential): Promise<DoorhangerOffer> => {
@@ -204,7 +210,8 @@ export class DoorhangerService {
             const credentialsResponse = await sendMessage('getPartiallyDecryptedFilteredCredentialsList', {
                 filterText: window.location.href,
                 filterType: GetCredentialsListMessagingFilterType.SEARCH_BY_URL,
-                getCachedIfPossible: true
+                getCachedIfPossible: true,
+                vaults: 'all'
             });
             if (credentialsResponse.status) {
                 urlMatchedCredentials = credentialsResponse.decryptedPartialCredentialData;
@@ -226,11 +233,22 @@ export class DoorhangerService {
         }
     }
 
+    public static getVaults = async (): Promise<SelectableVault[]> => {
+        try {
+            return (await sendMessage('getSyncedVaults')).vaults;
+        } catch (error) {
+            logger.error('[Doorhanger] getSyncedVaults failed', error);
+            return [];
+        }
+    }
+
     /**
-     * Create a new credential in the default vault from the pending capture (reuses createCredentialForPicker).
+     * Create a new credential from the pending capture (reuses createCredentialForPicker).
+     * @param vaultRef vault to save the credential in, defaults to the default vault
      */
     public static addFromPending = async (
-        pending: PendingDoorhangerCredential
+        pending: PendingDoorhangerCredential,
+        vaultRef?: VaultRef
     ): Promise<CreateCredentialForPickerMessagingResponse> => {
         const response = await sendMessage('createCredentialForPicker', {
             credentialData: {
@@ -239,14 +257,12 @@ export class DoorhangerService {
                 email: pending.email ?? '',
                 password: pending.password,
                 url: pending.url
-            }
+            },
+            vaultRef
         });
 
-        if (response.status && response.decryptedPartialCredentialData) {
-            DoorhangerService.onCredentialUpsertCallback?.(response.decryptedPartialCredentialData);
-        }
-
         if (response.status) {
+            DoorhangerService.onCredentialsChangedCallback?.();
             await DoorhangerService.clearPending();
         }
 
@@ -254,24 +270,22 @@ export class DoorhangerService {
     }
 
     /**
-     * Update an existing credential in the default vault with pending identity/password.
+     * Update an existing credential of any synced vault with pending identity/password.
      */
     public static updateFromPending = async (
         pending: PendingDoorhangerCredential,
-        guid: string
+        { connectionId, vaultGuid, guid }: CredentialRef
     ): Promise<UpdateCredentialForDoorhangerMessagingResponse> => {
         const response = await sendMessage('updateCredentialForDoorhanger', {
             guid,
+            vaultRef: { connectionId, vaultGuid },
             username: pending.username,
             email: pending.email,
             password: pending.password
         });
 
-        if (response.status && response.decryptedPartialCredentialData) {
-            DoorhangerService.onCredentialUpsertCallback?.(response.decryptedPartialCredentialData);
-        }
-
         if (response.status) {
+            DoorhangerService.onCredentialsChangedCallback?.();
             await DoorhangerService.clearPending();
         }
 
@@ -293,7 +307,7 @@ export class DoorhangerService {
         DoorhangerService.successHandledForCaptureAt = null;
         DoorhangerService.onOfferCallback = null;
         DoorhangerService.onUrlMatchedCredentialsCallback = null;
-        DoorhangerService.onCredentialUpsertCallback = null;
+        DoorhangerService.onCredentialsChangedCallback = null;
         DoorhangerService.enabled = true;
     }
 
@@ -324,19 +338,19 @@ export class DoorhangerService {
         logger.debug('[Doorhanger] offer resolved: show', {
             label: offer.pending.label,
             updateCandidates: offer.updateCandidates.length,
-            preselectedGuid: offer.preselectedGuid,
+            preselectedKey: offer.preselectedKey,
         });
 
-        const settings = await DoorhangerService.getSettings();
+        const [settings, vaults] = await Promise.all([DoorhangerService.getSettings(), DoorhangerService.getVaults()]);
         logger.debug('[Doorhanger] using settings:', settings);
 
         if (DoorhangerService.onOfferCallback) {
-            DoorhangerService.onOfferCallback({ offer, settings });
+            DoorhangerService.onOfferCallback({ offer, settings, vaults });
         } else {
             logger.debug('[Doorhanger] offer ready; UI not wired yet', {
                 label: offer.pending.label,
                 updateCandidates: offer.updateCandidates.length,
-                preselectedGuid: offer.preselectedGuid,
+                preselectedKey: offer.preselectedKey,
                 settings
             });
         }

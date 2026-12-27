@@ -18,6 +18,7 @@
         DecryptedPartialCredentialData
     } from "@/entrypoints/background/messages/getPartiallyDecryptedFilteredCredentialsList";
     import { RemoteCallableFunctions } from "@/entrypoints/content/remoteCallableFunctions";
+    import type { SelectableVault } from "@/entrypoints/background/messages/getSyncedVaults";
     import type { GetPickerPageSettingsResponse } from "@/entrypoints/background/messages/getPickerPageSettings";
     import {
         DEFAULT_DOORHANGER_SETTINGS,
@@ -39,14 +40,18 @@
 
     let decryptedPartialCredentialData: DecryptedPartialCredentialData[] = [];
     let enableEmailAsUsernameFallbackFilling: boolean = true;
+    /** All synced vaults, loaded every time the picker opens. */
+    let syncedVaults: SelectableVault[] = [];
 
     let doorhangerOffer: DoorhangerShowPayload['offer'] | null = null;
     let doorhangerSettings: DoorhangerSettings = { ...DEFAULT_DOORHANGER_SETTINGS };
+    let doorhangerVaults: SelectableVault[] = [];
 
     const showPickerCallback = (left: number, top: number, maxZ: any) => {
         decryptedPartialCredentialData = PasswordPickerService.decryptedPartialCredentialData;
         customPickerStyle = 'position: absolute; left: ' + left + 'px; top: ' + top + 'px; z-index: ' + maxZ + 10 + ';';
         pickerPopupIsOpen = true;
+        PasswordPickerService.getSyncedVaults().then((vaults) => syncedVaults = vaults);
     };
 
     const hidePickerCallback = () => {
@@ -56,6 +61,7 @@
 
     const showDoorhanger = (payload: DoorhangerShowPayload) => {
         doorhangerSettings = payload.settings;
+        doorhangerVaults = payload.vaults;
         doorhangerOffer = payload.offer;
     };
 
@@ -138,6 +144,7 @@
         <Doorhanger
             offer={doorhangerOffer}
             settings={doorhangerSettings}
+            vaults={doorhangerVaults}
             onClose={hideDoorhanger}
         />
     {/if}
@@ -183,11 +190,11 @@
         <div class="tab-content p-2">
             {#if pickerPopupIsOpen}
                 {#if selectedSection === PASSWORD_PICKER_SECTIONS.ADD}
-                    <PickerTabAdd bind:selectedSection/>
+                    <PickerTabAdd bind:selectedSection {syncedVaults}/>
                 {:else if selectedSection === PASSWORD_PICKER_SECTIONS.LIST}
-                    <PickerTabList bind:selectedSection bind:enableEmailAsUsernameFallbackFilling/>
+                    <PickerTabList bind:selectedSection bind:enableEmailAsUsernameFallbackFilling showVaultName={syncedVaults.length > 1}/>
                 {:else if selectedSection === PASSWORD_PICKER_SECTIONS.SEARCH}
-                    <PickerTabSearch bind:enableEmailAsUsernameFallbackFilling/>
+                    <PickerTabSearch bind:enableEmailAsUsernameFallbackFilling showVaultName={syncedVaults.length > 1}/>
                 {:else if selectedSection === PASSWORD_PICKER_SECTIONS.GENERATE}
                     <PickerTabGenerate/>
                 {:else if selectedSection === PASSWORD_PICKER_SECTIONS.PAGE_RULES}
