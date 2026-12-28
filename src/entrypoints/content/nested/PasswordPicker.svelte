@@ -14,9 +14,6 @@
     import { DoorhangerService, type DoorhangerShowPayload } from "~/services/frontend/DoorhangerService";
     import { i18n } from "~/lib/i18n";
     import { sendMessage } from "@/entrypoints/background/messaging";
-    import type {
-        DecryptedPartialCredentialData
-    } from "@/entrypoints/background/messages/getPartiallyDecryptedFilteredCredentialsList";
     import { RemoteCallableFunctions } from "@/entrypoints/content/remoteCallableFunctions";
     import type { SelectableVault } from "@/entrypoints/background/messages/getSyncedVaults";
     import type { GetPickerPageSettingsResponse } from "@/entrypoints/background/messages/getPickerPageSettings";
@@ -38,7 +35,6 @@
     let customPickerStyle = "display: none;";
     let selectedSection: PASSWORD_PICKER_SECTIONS = PASSWORD_PICKER_SECTIONS.LIST;
 
-    let decryptedPartialCredentialData: DecryptedPartialCredentialData[] = [];
     let enableEmailAsUsernameFallbackFilling: boolean = true;
     /** All synced vaults, loaded every time the picker opens. */
     let syncedVaults: SelectableVault[] = [];
@@ -48,7 +44,6 @@
     let doorhangerVaults: SelectableVault[] = [];
 
     const showPickerCallback = (left: number, top: number, maxZ: any) => {
-        decryptedPartialCredentialData = PasswordPickerService.decryptedPartialCredentialData;
         customPickerStyle = 'position: absolute; left: ' + left + 'px; top: ' + top + 'px; z-index: ' + maxZ + 10 + ';';
         pickerPopupIsOpen = true;
         PasswordPickerService.getSyncedVaults().then((vaults) => syncedVaults = vaults);

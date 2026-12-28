@@ -23,7 +23,7 @@ const menuClickListeners: ((info: { menuItemId: string }, tab?: unknown) => Prom
 const sentToContentScript = mock(async (_name: string, _data: any, _tabId?: number) => {});
 const setBadgeText = mock(async (_details: { text: string }) => {});
 let client: any = null;
-let openTabs: { id?: number; url: string }[] = [];
+let openTabs: { id?: number; url: string; active?: boolean }[] = [];
 
 mock.module("webextension-polyfill", () => {
     const action = { setBadgeText, setBadgeBackgroundColor: async () => {}, setTitle: async () => {} };
@@ -32,7 +32,7 @@ mock.module("webextension-polyfill", () => {
             action,
             browserAction: action,
             i18n: { getMessage: (key: string) => key },
-            tabs: { get: async (id: number) => ({ id, active: true, url: "https://x.test/login" }), query: async () => openTabs },
+            tabs: { get: async (id: number) => ({ id, active: true, url: "https://x.test/login" }), query: async ({ active }: { active?: boolean }) => openTabs.filter((tab) => !active || tab.active) },
             contextMenus: {
                 create: ({ id, title }: { id: string; title: string }) => menuItems.set(id, title),
                 remove: (id: string) => menuItems.delete(id),
@@ -52,10 +52,14 @@ mock.module("~/entrypoints/content/remoteCallableFunctions", () => ({
     RemoteCallableFunctionNames: { copyText: "copyText", enterLoginDetails: "enterLoginDetails", reloadPicker: "reloadPicker", reloadCredentials: "reloadCredentials" },
 }));
 mock.module("~/services/ConsoleLoggingService", () => ({ default: { refreshLogLevel: async () => {} }, logger: silentLogger }));
-mock.module("~/services/ExtensionAutoUnlockService", () => ({ default: {} }));
-mock.module("~/lib/secure-storage", () => ({ SecureStorage: {} }));
+mock.module("~/services/ExtensionAutoUnlockService", () => ({ default: { disable: async () => {} } }));
+mock.module("~/lib/secure-storage", () => ({ SecureStorage: { exportStorageKeyBase64: async () => "key" } }));
 mock.module("~/services/PassmanClientService", () => ({
-    default: { getBackendPassmanClient: async () => client, getPopupPassmanClient: async () => client },
+    default: {
+        getBackendPassmanClient: async () => client,
+        getPopupPassmanClient: async () => client,
+        invalidatePassmanClients: () => {},
+    },
 }));
 mock.module("~/services/PageRulesService", () => ({
     default: { getCombinedSettingsResponse: async () => ({ mergedPageRules: {} }) },
@@ -66,7 +70,8 @@ mock.module("~/services/CustomStorageService", () => ({
             get: async (key: string) => structuredClone(secureData.get(key)),
             set: async (key: string, value: unknown) => void secureData.set(key, structuredClone(value)),
         }),
-        getSessionStorage: () => ({ get: async () => "unlocked" }),
+        getSessionStorage: () => ({ get: async () => "unlocked", set: async () => {} }),
+        clearSessionStorage: async () => {},
         closeSecureStorage: () => {},
     },
 }));
@@ -75,6 +80,7 @@ const { default: InMemoryModelStore } = await import("~/services/InMemoryModelSt
 const { default: ExtensionSettingsService, ExtensionSettingsOptions } = await import("~/services/ExtensionSettingsService");
 const { default: ServerConnectionDirectoryService } = await import("~/services/ServerConnectionDirectoryService");
 const { default: SyncedVaultService } = await import("~/services/SyncedVaultService");
+const { default: ExtensionUnlockService } = await import("~/services/ExtensionUnlockService");
 const { ExtensionBadgeService } = await import("~/services/backend/ExtensionBadgeService");
 const { default: ContextMenuService } = await import("~/services/backend/ContextMenuService");
 const { GetCredentialsListMessagingFilterType } = await import("./getPartiallyDecryptedFilteredCredentialsList");
@@ -124,6 +130,8 @@ const list = (overrides: Record<string, unknown> = {}) =>
         getCachedIfPossible: true,
         ...overrides,
     });
+const tabsCalledWith = (method: string) =>
+    sentToContentScript.mock.calls.filter(([, data]) => data.method === method).map(([, , tabId]) => tabId);
 const labels = (response: GetCredentialsListMessagingResponse) =>
     response.decryptedPartialCredentialData.map((item) => `${item.vaultName}: ${item.username}`);
 
@@ -343,23 +351,60 @@ describe("synced vault settings", () => {
     test("a successful change reloads the credentials in all tabs, even if some of them have no content script", async () => {
         openTabs = [{ id: 1, url: "chrome://extensions" }, { url: "about:blank" }, { id: 2, url: "https://x.test/login" }];
         sentToContentScript.mockImplementationOnce(async () => { throw new Error("no receiver"); });
-        const reloadedTabs = () => sentToContentScript.mock.calls
-            .filter(([, data]) => data.method === "reloadCredentials")
-            .map(([, , tabId]) => tabId);
 
         await update({ action: "upsert", guid: "vault-b", password: "wrong" });
         await Bun.sleep(5);
-        expect(reloadedTabs()).toEqual([]);
+        expect(tabsCalledWith("reloadCredentials")).toEqual([]);
 
         await update({ action: "remove", guid: "vault-b" });
         await Bun.sleep(5);
-        expect(reloadedTabs()).toEqual([1, 2]);
+        expect(tabsCalledWith("reloadCredentials")).toEqual([1, 2]);
     });
 
     test("selecting an additional vault in the default vault form keeps the previous default vault synced", async () => {
         const response = await call<{ status: boolean }>("setDefaultVault", { guid: "vault-b", password: "password-b" });
         expect(response.status).toBe(true);
         expect(await stored()).toEqual([infoB, infoA]);
+    });
+
+    test("changing the default vault updates the badge and the credentials in all tabs, but only if it succeeds", async () => {
+        await update({ action: "setScope", scope: "default" });
+        await update({ action: "remove", guid: "vault-b" });
+        await Bun.sleep(5);
+        openTabs = [{ id: 1, url: "https://x.test/login", active: true }, { id: 2, url: "https://x.test/other" }];
+        setBadgeText.mockClear();
+
+        await call("setDefaultVault", { guid: "vault-b", password: "wrong" });
+        await Bun.sleep(20);
+        expect(tabsCalledWith("reloadCredentials")).toEqual([]);
+        expect(setBadgeText).not.toHaveBeenCalled();
+
+        await call("setDefaultVault", { guid: "vault-b", password: "password-b" });
+        await Bun.sleep(20);
+        expect(tabsCalledWith("reloadCredentials")).toEqual([1, 2]);
+        expect(setBadgeText).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe("lock state", () => {
+    beforeEach(() => {
+        openTabs = [
+            { id: 1, url: "https://x.test/login", active: true },
+            { id: 2, url: "https://x.test/other" },
+            { id: 3, url: "https://x.test/other-window", active: true },
+        ];
+    });
+
+    test("locking reloads the picker in all tabs, so that none keeps decrypted credentials", async () => {
+        await ExtensionUnlockService.lock();
+        await Bun.sleep(5);
+        expect(tabsCalledWith("reloadPicker")).toEqual([1, 2, 3]);
+    });
+
+    test("unlocking reloads the picker in the active tab of every window", async () => {
+        await ExtensionUnlockService.applyUnlockedStorageKey({} as CryptoKey);
+        await Bun.sleep(5);
+        expect(tabsCalledWith("reloadPicker")).toEqual([1, 3]);
     });
 });
 

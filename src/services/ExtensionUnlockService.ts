@@ -4,9 +4,7 @@ import PassmanClientService from "./PassmanClientService";
 import SyncedVaultService, { type UnlockedVault, type VaultSelection } from "./SyncedVaultService";
 import { ExtensionBadgeService } from "./backend/ExtensionBadgeService";
 import ContextMenuService from "./backend/ContextMenuService";
-import browser from "webextension-polyfill";
-import { sendMessage } from "@/entrypoints/background/messaging";
-import { RemoteCallableFunctionNames, RemoteCallableFunctions } from "@/entrypoints/content/remoteCallableFunctions";
+import ContentScriptService from "./backend/ContentScriptService";
 import { SecureStorage } from "@/lib/secure-storage";
 import ConsoleLoggingService, { logger } from "./ConsoleLoggingService";
 
@@ -45,7 +43,7 @@ export default class ExtensionUnlockService {
             await SecureStorage.exportStorageKeyBase64(storageKey)
         );
         ExtensionBadgeService.updateAllTabsIcon(isFrontendCall);
-        this.notifyReloadContentScriptPicker();
+        void ContentScriptService.reloadPickerInActiveTabs();
         await ConsoleLoggingService.refreshLogLevel().catch(() => {
             // logging should not block unlock
         });
@@ -63,27 +61,7 @@ export default class ExtensionUnlockService {
         PassmanClientService.invalidatePassmanClients();
         ExtensionBadgeService.displayLockIcons();
         ContextMenuService.reCreateContextMenuParentItems(false);
-        this.notifyReloadContentScriptPicker();
-    }
-
-    protected static notifyReloadContentScriptPicker() {
-        // Query the current active tab
-        browser.tabs.query({ active: true, currentWindow: true }).then(async (tabs) => {
-            if (tabs[0]?.id) {
-                try {
-                    await sendMessage(
-                        RemoteCallableFunctions.remoteFunctionCallMessageName,
-                        {
-                            method: RemoteCallableFunctionNames.reloadPicker,
-                        },
-                        tabs[0]?.id
-                    );
-                } catch (e) {
-                    // fails for non-content-injectable tabs like "chrome://extensions/"
-                    logger.warn("notifyReloadContentScriptPicker failed due to an error. This usually fails for non-content-injectable tabs.", e);
-                }
-            }
-        });
+        void ContentScriptService.reloadPickerInAllTabs();
     }
 
     /**
