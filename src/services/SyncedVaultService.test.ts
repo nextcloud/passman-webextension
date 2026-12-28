@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, mock, setSystemTime, test } from "bun:test";
 import type { NextcloudServerInfoInterface } from "@binsky/passman-client-ts/lib/Interfaces/NextcloudServer/NextcloudServerInfoInterface";
 import { PassmanServerConnection } from "@binsky/passman-client-ts/lib/Model/PassmanServerConnection";
 import type { PassmanClient } from "@binsky/passman-client-ts/lib/PassmanClient";
@@ -227,6 +227,79 @@ describe("loading vaults", () => {
         await SyncedVaultService.loadVault(fakeClient(async () => filled).client, syncedVaultInfo("main"), { cached: true, refreshIfEmpty: "network" });
         expect(empty.refresh.mock.calls).toEqual([[true], [false]]);
         expect(filled.refresh).not.toHaveBeenCalled();
+    });
+
+    test("does not refresh a vault that has just been fetched from the server", async () => {
+        const empty = fakeVault("main-password", 1);
+        await SyncedVaultService.loadVault(fakeClient(async () => empty).client, syncedVaultInfo("main"), { cached: false, refreshIfEmpty: "network" });
+        expect(empty.refresh).not.toHaveBeenCalled();
+    });
+
+    describe("with an empty vault next to others", () => {
+        const options = { cached: true, refreshIfEmpty: "network" } as const;
+        const load = (vaults: Record<string, unknown>) =>
+            SyncedVaultService.loadVaults(
+                fakeClient(async (guid) => vaults[guid]).client,
+                Object.keys(vaults).map((guid) => syncedVaultInfo(guid, "pw")),
+                options,
+            );
+        /** Vault whose refresh only finishes when "finish" is called, like with an unreachable server. */
+        const hangingVault = () => {
+            let finish = () => {};
+            const vault = fakeVault("pw", 1);
+            vault.refresh.mockImplementation(() => new Promise<void>((resolve) => (finish = resolve)));
+            return { vault, finish: () => finish() };
+        };
+
+        afterEach(() => {
+            setSystemTime();
+        });
+
+        test("does not hold back the vaults that have credentials", async () => {
+            const { vault } = hangingVault();
+            const results = await load({ main: fakeVault("pw"), work: vault });
+            expect(results.map((result) => result.status)).toEqual(["unlocked", "unlocked"]);
+            expect(vault.refresh).toHaveBeenCalledTimes(1);
+        });
+
+        test("refreshes it in the background once per interval, but never twice in parallel", async () => {
+            const { vault, finish } = hangingVault();
+            const vaults = { main: fakeVault("pw"), work: vault };
+            const start = Date.now();
+            setSystemTime(start);
+            await load(vaults);
+            setSystemTime(start + 61_000);
+            await load(vaults);
+            expect(vault.refresh).toHaveBeenCalledTimes(1);
+
+            finish();
+            await Bun.sleep(1);
+            setSystemTime(start + 30_000);
+            await load(vaults);
+            expect(vault.refresh).toHaveBeenCalledTimes(1);
+            setSystemTime(start + 61_000);
+            await load(vaults);
+            expect(vault.refresh).toHaveBeenCalledTimes(2);
+        });
+
+        test("waits for the refresh if no vault has credentials, and shares it between parallel loads", async () => {
+            const { vault, finish } = hangingVault();
+            let finished = 0;
+            const loads = [load({ work: vault }), load({ work: vault })].map((promise) => promise.then(() => finished++));
+            await Bun.sleep(5);
+            expect(finished).toBe(0);
+            expect(vault.refresh).toHaveBeenCalledTimes(1);
+
+            finish();
+            await Promise.all(loads);
+            expect(finished).toBe(2);
+        });
+
+        test("stays usable if the refresh fails", async () => {
+            const vault = fakeVault("pw", 1);
+            vault.refresh.mockImplementation(async () => { throw new Error("offline"); });
+            expect((await load({ work: vault }))[0].status).toBe("unlocked");
+        });
     });
 
     test("shares parallel cached loads, but never an explicit refresh or a finished load", async () => {

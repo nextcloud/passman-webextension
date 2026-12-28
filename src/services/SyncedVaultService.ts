@@ -20,8 +20,9 @@ export type LoadVaultOptions = {
     /** Prefer the in-memory vault or the model store. False always fetches from the server. */
     cached: boolean;
     /**
-     * Refresh an unlocked vault without custom credentials (it may only contain the internal test credential).
+     * Refresh a cached vault without custom credentials (it may only contain the internal test credential).
      * "cached" allows cached responses for that refresh, "network" does not. Omit to skip it.
+     * See {@link SyncedVaultService.loadVaults} for the behavior with multiple vaults.
      */
     refreshIfEmpty?: "cached" | "network";
 };
@@ -41,6 +42,15 @@ export default class SyncedVaultService {
     private static readonly pendingCachedLoads = new WeakMap<
         PassmanServerConnection,
         Map<string, Promise<Vault | void>>
+    >();
+
+    /** Minimum time between two background refreshes of the same empty vault. */
+    private static readonly BACKGROUND_REFRESH_INTERVAL_MS = 60_000;
+
+    /** Last refresh of each empty vault, "running" is null as soon as it is finished. */
+    private static readonly emptyVaultRefreshes = new WeakMap<
+        Vault,
+        { startedAt: number; running: Promise<void> | null }
     >();
 
     public static async getDefaultVaultInfo(): Promise<SyncedVaultInfo | null> {
@@ -99,15 +109,61 @@ export default class SyncedVaultService {
 
     /**
      * Load a vault from the active connection and unlock it with its stored password. Never rejects.
+     * Waits for the refresh of an empty vault, if requested.
      */
     public static async loadVault(
         client: PassmanClient,
         vaultInfo: SyncedVaultInfo,
         options: LoadVaultOptions,
     ): Promise<LoadVaultResult> {
+        const [loadResult] = await SyncedVaultService.loadVaults(client, [vaultInfo], options);
+        return loadResult;
+    }
+
+    /**
+     * Load multiple vaults in parallel. The results keep the given order and are independent,
+     * so a vault that cannot be loaded does not affect the others.
+     *
+     * Empty vaults are refreshed in the background if another vault has credentials, so that they never hold back
+     * credentials that are already available. The refreshed credentials are part of the next load.
+     * If there is nothing else to return, the refresh is awaited.
+     */
+    public static async loadVaults(
+        client: PassmanClient,
+        vaultInfos: SyncedVaultInfo[],
+        options: LoadVaultOptions,
+    ): Promise<LoadVaultResult[]> {
+        const loadResults = await Promise.all(
+            vaultInfos.map((vaultInfo) => SyncedVaultService.loadAndUnlockVault(client, vaultInfo, options.cached)),
+        );
+
+        // a vault that has just been fetched from the server does not need another refresh
+        if (options.refreshIfEmpty && options.cached) {
+            const allowCachedResponse = options.refreshIfEmpty === "cached";
+            const vaults = loadResults.flatMap((result) => (result.status === "unlocked" ? [result.vault] : []));
+            const emptyVaults = vaults.filter((vault) => vault.credentials.length <= 1);
+
+            if (emptyVaults.length === vaults.length) {
+                await Promise.all(
+                    emptyVaults.map((vault) => SyncedVaultService.refreshEmptyVault(vault, allowCachedResponse)),
+                );
+            } else {
+                for (const vault of emptyVaults) {
+                    SyncedVaultService.refreshEmptyVaultInBackground(vault, allowCachedResponse);
+                }
+            }
+        }
+        return loadResults;
+    }
+
+    private static async loadAndUnlockVault(
+        client: PassmanClient,
+        vaultInfo: SyncedVaultInfo,
+        cached: boolean,
+    ): Promise<LoadVaultResult> {
         try {
             const connection = client.activeConnection;
-            const vault = options.cached
+            const vault = cached
                 ? await SyncedVaultService.getCachedVault(connection, vaultInfo.guid)
                 : await connection.getFullVaultByGuid(vaultInfo.guid, false);
 
@@ -118,10 +174,6 @@ export default class SyncedVaultService {
                 return { status: "wrong_password", vaultInfo };
             }
             vault.vaultKey = vaultInfo.password;
-
-            if (options.refreshIfEmpty && vault.credentials.length <= 1) {
-                await vault.refresh(options.refreshIfEmpty === "cached");
-            }
             return { status: "unlocked", vaultInfo, vault };
         } catch (exception) {
             logger.error(`[SyncedVaultService] failed to load vault ${vaultInfo.guid}`, exception);
@@ -129,16 +181,35 @@ export default class SyncedVaultService {
         }
     }
 
-    /**
-     * Load multiple vaults in parallel. The results keep the given order and are independent,
-     * so a vault that cannot be loaded does not affect the others.
-     */
-    public static loadVaults(
-        client: PassmanClient,
-        vaultInfos: SyncedVaultInfo[],
-        options: LoadVaultOptions,
-    ): Promise<LoadVaultResult[]> {
-        return Promise.all(vaultInfos.map((vaultInfo) => SyncedVaultService.loadVault(client, vaultInfo, options)));
+    /** Joins an already running refresh of the vault. Never rejects, a vault that cannot be refreshed stays usable. */
+    private static refreshEmptyVault(vault: Vault, allowCachedResponse: boolean): Promise<void> {
+        const running = SyncedVaultService.emptyVaultRefreshes.get(vault)?.running;
+        if (running) {
+            return running;
+        }
+
+        const state = { startedAt: Date.now(), running: null as Promise<void> | null };
+        SyncedVaultService.emptyVaultRefreshes.set(vault, state);
+        state.running = (async () => {
+            try {
+                await vault.refresh(allowCachedResponse);
+            } catch (exception) {
+                logger.error(`[SyncedVaultService] failed to refresh empty vault ${vault.guid}`, exception);
+            } finally {
+                state.running = null;
+            }
+        })();
+        return state.running;
+    }
+
+    private static refreshEmptyVaultInBackground(vault: Vault, allowCachedResponse: boolean): void {
+        const lastStartedAt = SyncedVaultService.emptyVaultRefreshes.get(vault)?.startedAt;
+        if (
+            lastStartedAt === undefined ||
+            Date.now() - lastStartedAt >= SyncedVaultService.BACKGROUND_REFRESH_INTERVAL_MS
+        ) {
+            void SyncedVaultService.refreshEmptyVault(vault, allowCachedResponse);
+        }
     }
 
     private static getCachedVault(connection: PassmanServerConnection, guid: string): Promise<Vault | void> {

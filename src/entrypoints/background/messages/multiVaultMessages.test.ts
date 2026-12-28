@@ -221,6 +221,20 @@ describe("credential list", () => {
         expect(onlyBroken.errorMessage).toBe("could_not_decrypt_vault");
     });
 
+    test("an empty additional vault does not delay the list while the server is unreachable", async () => {
+        serverVaults["vault-b"].credentials.pop();
+        await SyncedVaultService.loadVaults(client, await SyncedVaultService.getVaultInfos("all"), { cached: false });
+
+        const requestedPaths: string[] = [];
+        client.server.getJson = (path: string) => {
+            requestedPaths.push(path);
+            return new Promise(() => {});
+        };
+        expect(labels(await list())).toEqual(["Main: Main-user"]);
+        expect(labels(await list({ filterText: "main" }))).toEqual(["Main: Main-user"]);
+        expect(requestedPaths).toEqual(["/vaults/vault-b"]);
+    });
+
     test("rejects vaults that are not configured", async () => {
         const response = await list({ vaults: { connectionId, vaultGuid: "vault-c" } });
         expect(response.status).toBe(false);
