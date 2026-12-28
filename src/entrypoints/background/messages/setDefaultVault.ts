@@ -1,5 +1,7 @@
 import PassmanClientService from "~/services/PassmanClientService";
 import ServerConnectionDirectoryService from "~/services/ServerConnectionDirectoryService";
+import { ExtensionBadgeService } from "~/services/backend/ExtensionBadgeService";
+import ContentScriptService from "~/services/backend/ContentScriptService";
 import { onMessage } from '../messaging';
 import { i18n } from "~/lib/i18n";
 import { logger } from "~/services/ConsoleLoggingService";
@@ -55,6 +57,12 @@ onMessage('setDefaultVault', async (message) => {
             logger.error(errorMessage);
         }
     });
+
+    if (status) {
+        // the badges and the credentials that are already loaded in open tabs depend on the default vault
+        ExtensionBadgeService.updateAllTabsIcon();
+        void ContentScriptService.reloadCredentialsInAllTabs();
+    }
 
     return {
         status,
