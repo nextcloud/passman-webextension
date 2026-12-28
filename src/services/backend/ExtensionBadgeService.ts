@@ -91,9 +91,8 @@ export class ExtensionBadgeService {
             tabId: tab.id
         });
 
-        const plural = (credentialAmount === 1) ? i18n.getMessage('credential') : i18n.getMessage('credentials');
         await browserAction.setTitle({
-            title: i18n.getMessage('browser_action_title_login', [credentialAmount.toString(), plural.toString().toLowerCase()]),
+            title: i18n.getMessage('browser_action_title_credentials_found', [credentialAmount.toString()]),
             tabId: tab.id
         });
     }
