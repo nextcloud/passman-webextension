@@ -229,7 +229,8 @@
         const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, vaultInfo, {
             // Always prefer memory / shared IndexedDB model store with the option to recreate the vault from cached DTOs
             cached: true,
-            refreshIfEmpty: 'network'
+            refreshIfEmpty: 'network',
+            refetchIfLocked: true
         });
         return loadResult.status === 'unlocked' ? loadResult.vault : null;
     };

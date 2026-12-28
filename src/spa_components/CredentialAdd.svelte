@@ -86,7 +86,8 @@
         try {
             const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, vaultInfo, {
                 cached: true,
-                refreshIfEmpty: 'cached'
+                refreshIfEmpty: 'cached',
+                refetchIfLocked: true
             });
             if (loadResult.status !== 'unlocked') {
                 NotyService.notyError(loadResult.status === 'wrong_password'

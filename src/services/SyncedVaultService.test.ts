@@ -229,6 +229,101 @@ describe("loading vaults", () => {
         expect(filled.refresh).not.toHaveBeenCalled();
     });
 
+    describe("if the stored password does not unlock the cached vault", () => {
+        const outdated = () => fakeVault("old-password");
+        const load = (client: PassmanClient, refetchIfLocked?: boolean) =>
+            SyncedVaultService.loadVault(client, syncedVaultInfo("main", "new-password"), { cached: true, refetchIfLocked });
+
+        test("fetches it from the server only on request", async () => {
+            const current = fakeVault("new-password");
+            const { client, get } = fakeClient(async (_guid, cached) => (cached ? outdated() : current));
+            expect((await load(client)).status).toBe("wrong_password");
+            expect(get).toHaveBeenCalledTimes(1);
+
+            const result = await load(client, true);
+            expect(result).toMatchObject({ status: "unlocked", vault: current });
+            expect(current.vaultKey).toBe("new-password");
+        });
+
+        test("does not fetch it if the cached vault can be unlocked", async () => {
+            const { client, get } = fakeClient(async () => fakeVault("new-password"));
+            expect((await load(client, true)).status).toBe("unlocked");
+            expect(get.mock.calls).toEqual([["main", true]]);
+        });
+
+        test("still reports a wrong password if the server does not help", async () => {
+            const wrong = fakeClient(async () => outdated());
+            expect((await load(wrong.client, true)).status).toBe("wrong_password");
+            expect(wrong.get).toHaveBeenCalledTimes(2);
+
+            const offline = fakeClient(async (_guid, cached) => (cached ? outdated() : undefined));
+            expect((await load(offline.client, true)).status).toBe("wrong_password");
+        });
+
+        describe("with multiple loads", () => {
+            /** Like the real connection, a fetched vault replaces the cached one. */
+            const connectionTo = (serverPassword: string) => {
+                const state = { serverPassword, online: true, requests: 0 };
+                let cachedVault = outdated();
+                const { client } = fakeClient(async (_guid, cached) => {
+                    if (cached) {
+                        return cachedVault;
+                    }
+                    state.requests++;
+                    await Bun.sleep(1);
+                    return state.online ? (cachedVault = fakeVault(state.serverPassword)) : undefined;
+                });
+                const loadWith = async (password: string) =>
+                    (await SyncedVaultService.loadVault(client, syncedVaultInfo("main", password), { cached: true, refetchIfLocked: true })).status;
+                return { state, loadWith };
+            };
+
+            afterEach(() => {
+                setSystemTime();
+            });
+
+            test("fetches the vault only once, no matter if they are parallel or not", async () => {
+                const { state, loadWith } = connectionTo("new-password");
+                const parallel = await Promise.all(Array.from({ length: 10 }, () => loadWith("new-password")));
+                expect(new Set(parallel)).toEqual(new Set(["unlocked"]));
+                expect(await loadWith("new-password")).toBe("unlocked");
+                expect(state.requests).toBe(1);
+            });
+
+            test("does not repeat an unsuccessful fetch until the interval is over", async () => {
+                const start = Date.now();
+                setSystemTime(start);
+                const { state, loadWith } = connectionTo("other-password");
+                for (let i = 0; i < 10; i++) {
+                    expect(await loadWith("wrong-password")).toBe("wrong_password");
+                }
+                expect(state.requests).toBe(1);
+
+                state.serverPassword = "wrong-password";
+                setSystemTime(start + 61_000);
+                expect(await loadWith("wrong-password")).toBe("unlocked");
+                expect(state.requests).toBe(2);
+            });
+
+            test("checks a changed password immediately", async () => {
+                const { state, loadWith } = connectionTo("other-password");
+                expect(await loadWith("wrong-password")).toBe("wrong_password");
+                state.serverPassword = "new-password";
+                expect(await loadWith("new-password")).toBe("unlocked");
+                expect(state.requests).toBe(2);
+            });
+
+            test("retries immediately if the server did not return a vault", async () => {
+                const { state, loadWith } = connectionTo("new-password");
+                state.online = false;
+                expect(await loadWith("new-password")).toBe("wrong_password");
+                state.online = true;
+                expect(await loadWith("new-password")).toBe("unlocked");
+                expect(state.requests).toBe(2);
+            });
+        });
+    });
+
     test("does not refresh a vault that has just been fetched from the server", async () => {
         const empty = fakeVault("main-password", 1);
         await SyncedVaultService.loadVault(fakeClient(async () => empty).client, syncedVaultInfo("main"), { cached: false, refreshIfEmpty: "network" });

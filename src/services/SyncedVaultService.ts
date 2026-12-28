@@ -25,6 +25,13 @@ export type LoadVaultOptions = {
      * See {@link SyncedVaultService.loadVaults} for the behavior with multiple vaults.
      */
     refreshIfEmpty?: "cached" | "network";
+    /**
+     * Fetch a cached vault from the server if the stored password does not unlock it. The popup and options pages need this,
+     * since their in-memory vault can be older than the stored password, which is verified and changed by the background only.
+     * Parallel loads share the request. If it does not help, it is not repeated with the same password for a while.
+     * Only use it for explicit user actions, since the load has to wait for the server.
+     */
+    refetchIfLocked?: boolean;
 };
 
 export type UnlockedVault = { status: "unlocked"; vaultInfo: SyncedVaultInfo; vault: Vault };
@@ -51,6 +58,15 @@ export default class SyncedVaultService {
     private static readonly emptyVaultRefreshes = new WeakMap<
         Vault,
         { startedAt: number; running: Promise<void> | null }
+    >();
+
+    /** Minimum time before a vault is fetched again, if the same password did not unlock the fetched vault. */
+    private static readonly LOCKED_REFETCH_INTERVAL_MS = 60_000;
+
+    /** Running and unsuccessful fetches of locked vaults by vault guid. "failedAt" is null while the fetch is running. */
+    private static readonly lockedVaultRefetches = new WeakMap<
+        PassmanServerConnection,
+        Map<string, { password: string; failedAt: number | null; result: Promise<Vault | void> }>
     >();
 
     public static async getDefaultVaultInfo(): Promise<SyncedVaultInfo | null> {
@@ -134,7 +150,7 @@ export default class SyncedVaultService {
         options: LoadVaultOptions,
     ): Promise<LoadVaultResult[]> {
         const loadResults = await Promise.all(
-            vaultInfos.map((vaultInfo) => SyncedVaultService.loadAndUnlockVault(client, vaultInfo, options.cached)),
+            vaultInfos.map((vaultInfo) => SyncedVaultService.loadAndUnlockVault(client, vaultInfo, options)),
         );
 
         // a vault that has just been fetched from the server does not need another refresh
@@ -159,14 +175,17 @@ export default class SyncedVaultService {
     private static async loadAndUnlockVault(
         client: PassmanClient,
         vaultInfo: SyncedVaultInfo,
-        cached: boolean,
+        { cached, refetchIfLocked }: LoadVaultOptions,
     ): Promise<LoadVaultResult> {
         try {
             const connection = client.activeConnection;
-            const vault = cached
+            let vault = cached
                 ? await SyncedVaultService.getCachedVault(connection, vaultInfo.guid)
                 : await connection.getFullVaultByGuid(vaultInfo.guid, false);
 
+            if (vault && cached && refetchIfLocked && !vault.testVaultKey(vaultInfo.password)) {
+                vault = (await SyncedVaultService.refetchLockedVault(connection, vaultInfo)) ?? vault;
+            }
             if (!vault) {
                 return { status: "not_found", vaultInfo };
             }
@@ -179,6 +198,45 @@ export default class SyncedVaultService {
             logger.error(`[SyncedVaultService] failed to load vault ${vaultInfo.guid}`, exception);
             return { status: "failed", vaultInfo };
         }
+    }
+
+    /**
+     * Fetch a vault whose cached version cannot be unlocked with the given password.
+     * Returns the previous result if the same password is already being checked, or did not help recently.
+     * A request that did not return a vault (like without a connection) can be repeated immediately.
+     */
+    private static refetchLockedVault(
+        connection: PassmanServerConnection,
+        { guid, password }: SyncedVaultInfo,
+    ): Promise<Vault | void> {
+        let refetches = SyncedVaultService.lockedVaultRefetches.get(connection);
+        if (!refetches) {
+            refetches = new Map();
+            SyncedVaultService.lockedVaultRefetches.set(connection, refetches);
+        }
+
+        const last = refetches.get(guid);
+        if (
+            last?.password === password &&
+            (last.failedAt === null || Date.now() - last.failedAt < SyncedVaultService.LOCKED_REFETCH_INTERVAL_MS)
+        ) {
+            return last.result;
+        }
+
+        const result = connection.getFullVaultByGuid(guid, false);
+        const refetch = { password, failedAt: null as number | null, result };
+        refetches.set(guid, refetch);
+
+        const finish = (vault: Vault | void) => {
+            if (vault && !vault.testVaultKey(password)) {
+                refetch.failedAt = Date.now();
+            } else if (refetches.get(guid) === refetch) {
+                refetches.delete(guid);
+            }
+        };
+        // errors are handled by the caller, which gets the original promise
+        result.then(finish, () => finish());
+        return result;
     }
 
     /** Joins an already running refresh of the vault. Never rejects, a vault that cannot be refreshed stays usable. */
