@@ -1,0 +1,1986 @@
+{
+    "extDescription": {
+        "message": "Passman - ตัวจัดการรหัสผ่านสำหรับ Nextcloud",
+        "description": "Extension description"
+    },
+    "search_for": {
+        "message": "ค้นหา",
+        "description": "No credentials found for the current site"
+    },
+    "no_credentials_found_for_site": {
+        "message": "ไม่พบข้อมูลประจำตัวสำหรับเว็บไซต์นี้",
+        "description": "No credentials found for the current site"
+    },
+    "no_credentials_found": {
+        "message": "ไม่พบข้อมูลประจำตัว",
+        "description": "No credentials found for the current site"
+    },
+    "description": {
+        "message": "คำอธิบาย",
+        "description": "Credential notes / description"
+    },
+    "invalid_response_from_server": {
+        "message": "การตอบกลับจากเซิร์ฟเวอร์ไม่ถูกต้อง: [$STATUS_CODE$] $STATUS_TEXT$",
+        "description": "No credentials found for the current site"
+    },
+    "please_enter_nextcloud_credentials": {
+        "message": "โปรดป้อนข้อมูลเข้าสู่ระบบ Nextcloud / ownCloud ของคุณ",
+        "description": "No credentials found for the current site"
+    },
+    "save_site": {
+        "message": "บันทึกเว็บไซต์",
+        "description": "Save site"
+    },
+    "generator": {
+        "message": "ตัวสร้าง",
+        "description": "Password generator menu entry"
+    },
+    "password_generator": {
+        "message": "ตัวสร้างรหัสผ่าน",
+        "description": "Password generator"
+    },
+    "password_generation_settings": {
+        "message": "การตั้งค่าการสร้างรหัสผ่าน",
+        "description": "Settings for the password generator"
+    },
+    "toggle_extended_password_settings": {
+        "message": "เปิด/ปิดการตั้งค่ารหัสผ่านเพิ่มเติม",
+        "description": "Toggle extended password settings"
+    },
+    "generate_password": {
+        "message": "สร้างรหัสผ่าน",
+        "description": "Generate password"
+    },
+    "toggle_visibility": {
+        "message": "แสดง/ซ่อน",
+        "description": "Toggle visibility"
+    },
+    "toggle_advanced": {
+        "message": "เปิด/ปิดตัวเลือกขั้นสูง",
+        "description": "Toggle advanced options"
+    },
+    "use_generated_password": {
+        "message": "ใช้รหัสผ่าน",
+        "description": "Use password"
+    },
+    "add_hint": {
+        "message": "หลังจากสร้างแล้ว คุณสามารถแก้ไขข้อมูลประจำตัวได้ใน Passman",
+        "description": "After creating it, you can edit the credential in Passman"
+    },
+    "pw_length": {
+        "message": "ความยาวรหัสผ่าน",
+        "description": "Password length"
+    },
+    "min_digits": {
+        "message": "จำนวนตัวเลขขั้นต่ำ",
+        "description": "Minimum amount of digits"
+    },
+    "avoid_ambiguous": {
+        "message": "หลีกเลี่ยงอักขระที่กำกวม",
+        "description": "Avoid ambiguous characters"
+    },
+    "require_every_character_type": {
+        "message": "ต้องมีอักขระครบทุกประเภท",
+        "description": "Require every character type"
+    },
+    "use_uppercase": {
+        "message": "ใช้ตัวอักษรพิมพ์ใหญ่",
+        "description": "Use uppercase letters"
+    },
+    "use_lowercase": {
+        "message": "ใช้ตัวอักษรพิมพ์เล็ก",
+        "description": "Use lowercase letters"
+    },
+    "use_digits": {
+        "message": "ใช้ตัวเลข",
+        "description": "Use digits"
+    },
+    "use_special_chars": {
+        "message": "ใช้อักขระพิเศษ",
+        "description": "Use special characters"
+    },
+    "add_account": {
+        "message": "เพิ่มบัญชี",
+        "description": "Add account"
+    },
+    "accounts": {
+        "message": "บัญชี",
+        "description": "Accounts"
+    },
+    "label": {
+        "message": "ป้ายชื่อ",
+        "description": "Label"
+    },
+    "username": {
+        "message": "ชื่อผู้ใช้",
+        "description": "Username"
+    },
+    "email": {
+        "message": "อีเมล",
+        "description": "E-mail"
+    },
+    "add": {
+        "message": "เพิ่ม",
+        "description": "Add"
+    },
+    "credential_changed": {
+        "message": "ข้อมูลประจำตัวมีการเปลี่ยนแปลงแล้ว",
+        "description": "Credential changed"
+    },
+    "credential_created": {
+        "message": "สร้างข้อมูลประจำตัวแล้ว",
+        "description": "Credential created"
+    },
+    "credentials_expires": {
+        "message": "ข้อมูลประจำตัวหมดอายุ",
+        "description": "Credential expires"
+    },
+    "expire_date": {
+        "message": "วันหมดอายุ",
+        "description": "Credential password expiration date"
+    },
+    "no_expire_date": {
+        "message": "ไม่ได้ตั้งวันหมดอายุ",
+        "description": "No expiration date set for the credential password"
+    },
+    "url": {
+        "message": "URL",
+        "description": "URL"
+    },
+    "tags": {
+        "message": "แท็ก",
+        "description": "Tags"
+    },
+    "password": {
+        "message": "รหัสผ่าน",
+        "description": "Password"
+    },
+    "password_repeat": {
+        "message": "รหัสผ่าน (ป้อนซ้ำ)",
+        "description": "Password"
+    },
+    "detected_new_login": {
+        "message": "ตรวจพบการเข้าสู่ระบบใหม่",
+        "description": "Detected new login"
+    },
+    "detected_changed_login": {
+        "message": "ตรวจพบรหัสผ่านที่เปลี่ยนไปของผู้ใช้",
+        "description": "Detected changed password for user"
+    },
+    "browser_action_title_login": {
+        "message": "Passman - พบ$PLURAL$ $CREDENTIAL_AMOUNT$ รายการสำหรับหน้านี้",
+        "description": "String for the browser action"
+    },
+    "browser_action_title_locked": {
+        "message": "Passman - ล็อกอยู่",
+        "description": "Browser extension title when the extension is locked"
+    },
+    "detected_changed_url": {
+        "message": "ตรวจพบ URL ที่เปลี่ยนไปของ",
+        "description": "Detected changed URL for"
+    },
+    "edit_credential": {
+        "message": "แก้ไขข้อมูลประจำตัว",
+        "description": "Edit credential button label for the edit credential page"
+    },
+    "create_new_credential": {
+        "message": "สร้างข้อมูลประจำตัวใหม่",
+        "description": "Create new credential button label for the new credential page"
+    },
+    "credential": {
+        "message": "ข้อมูลประจำตัว",
+        "description": "Credential singular form"
+    },
+    "credentials": {
+        "message": "ข้อมูลประจำตัว",
+        "description": "Credentials menu item label"
+    },
+    "compromised_notice": {
+        "message": "รหัสผ่านนี้ถูกเปิดเผย คุณนำคำเตือนนี้ออกได้ด้วยการเปลี่ยนรหัสผ่านเท่านั้น",
+        "description": "Credential compromised notice"
+    },
+    "mark_compromised": {
+        "message": "ทำเครื่องหมายว่าถูกเปิดเผย",
+        "description": "Mark credential password as compromised"
+    },
+    "refresh_timer": {
+        "message": "ตัวจับเวลารีเฟรช [วินาที]",
+        "description": "Password"
+    },
+    "website_credential_filter_options": {
+        "message": "ตัวเลือกการกรองข้อมูลประจำตัวของเว็บไซต์",
+        "description": "Label for the settings section about modifying default credential matching behavior for all websites"
+    },
+    "ignore_protocol": {
+        "message": "ไม่สนใจโปรโตคอลเมื่อจับคู่เว็บไซต์",
+        "description": "Checkbox label for ignoring the url protocol when matching credentials to websites"
+    },
+    "ignore_subdomain": {
+        "message": "ไม่สนใจโดเมนย่อยเมื่อจับคู่เว็บไซต์",
+        "description": "Checkbox label for ignoring the url subdomain when matching credentials to websites"
+    },
+    "ignore_port": {
+        "message": "ไม่สนใจพอร์ตเมื่อจับคู่เว็บไซต์",
+        "description": "Checkbox label for ignoring the url port when matching credentials to websites"
+    },
+    "http_warning": {
+        "message": "คุณกำลังใช้ HTTP! ข้อมูลเข้าสู่ระบบจะถูกส่งเป็นข้อความธรรมดา ส่วนข้อมูลประจำตัวใน Passman ของคุณยังคงถูกเข้ารหัสอยู่",
+        "description": "Warning for http connections"
+    },
+    "ignore_path": {
+        "message": "ไม่สนใจเส้นทางเมื่อจับคู่เว็บไซต์",
+        "description": "Checkbox label for ignoring the url path when matching credentials to websites"
+    },
+    "ignore_page": {
+        "message": "ไม่สนใจหน้านี้เมื่อแนะนำข้อมูลประจำตัว",
+        "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
+    },
+    "enable_autofill": {
+        "message": "เปิดใช้การกรอกแบบฟอร์มอัตโนมัติ (เมื่อมีข้อมูลประจำตัวที่ตรงกันรายการเดียว)",
+        "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
+    },
+    "enable_autosubmit": {
+        "message": "เปิดใช้การส่งแบบฟอร์มอัตโนมัติหลังเลือกบัญชี",
+        "description": "Enable form auto submit"
+    },
+    "enable_update_url": {
+        "message": "ถามเพื่ออัปเดต URL ของข้อมูลประจำตัวหากไม่ตรงกับ URL ปัจจุบัน",
+        "description": "Enable form auto submit"
+    },
+    "disable_browser_autofill": {
+        "message": "ปิดใช้การกรอกอัตโนมัติของเบราว์เซอร์",
+        "description": "Disable auto fill of forms"
+    },
+    "ignore_site_placeholder": {
+        "message": "ป้อนโดเมนหรือ TLD ที่ต้องการละเว้นแล้วกด ↵",
+        "description": "Disable auto fill of forms"
+    },
+    "enable_password_picker": {
+        "message": "เปิดใช้หน้าต่างซ้อนตัวเลือกรหัสผ่านสำหรับเลือกรหัสผ่าน / กรอกแบบฟอร์ม",
+        "description": "Setting label for whether to enable the password picker in-page-overlay for selecting passwords / filling forms"
+    },
+    "password_picker_gotolist": {
+        "message": "เมื่อพบรหัสผ่าน ให้ไปที่รายการแทนแท็บที่ใช้งานล่าสุด",
+        "description": "Disable password picker"
+    },
+    "hide_adv": {
+        "message": "ซ่อนตัวเลือกขั้นสูง",
+        "description": "Disable password picker"
+    },
+    "show_adv": {
+        "message": "แสดงตัวเลือกขั้นสูง",
+        "description": "Disable password picker"
+    },
+    "enable_debug": {
+        "message": "เปิดใช้โหมดดีบัก",
+        "description": "Enable debug mode"
+    },
+    "save": {
+        "message": "บันทึก",
+        "description": "Save"
+    },
+    "saving": {
+        "message": "กำลังบันทึก",
+        "description": "Saving"
+    },
+    "credential_saved": {
+        "message": "บันทึกข้อมูลประจำตัวแล้ว",
+        "description": "saved, lowercase"
+    },
+    "credential_updated": {
+        "message": "อัปเดตข้อมูลประจำตัวแล้ว",
+        "description": "updated, lowercase"
+    },
+    "credential_update_error": {
+        "message": "เกิดข้อผิดพลาดขณะอัปเดตข้อมูลประจำตัว",
+        "description": "An error occurred while updating the credential"
+    },
+    "credential_create_error": {
+        "message": "เกิดข้อผิดพลาดขณะสร้างข้อมูลประจำตัว",
+        "description": "An error occurred while creating the credential"
+    },
+    "open_options_page": {
+        "message": "เปิดหน้าตัวเลือก",
+        "description": "Open options page button label for the browser extension options page"
+    },
+    "site_ignored": {
+        "message": "ละเว้นเว็บไซต์แล้ว",
+        "description": "Site ignored"
+    },
+    "url_ignored": {
+        "message": "ละเว้น URL แล้ว",
+        "description": "URL ignored"
+    },
+    "update": {
+        "message": "อัปเดต",
+        "description": "Update"
+    },
+    "ignore_site": {
+        "message": "ละเว้นเว็บไซต์",
+        "description": "Update"
+    },
+    "btn_save_site": {
+        "message": "บันทึกข้อมูลประจำตัวสำหรับเว็บไซต์นี้",
+        "description": "Save credentials for this site"
+    },
+    "btn_search": {
+        "message": "ค้นหาข้อมูลประจำตัว",
+        "description": "Search credentials"
+    },
+    "welcome_to_passman": {
+        "message": "ยินดีต้อนรับสู่ส่วนขยายเว็บ Passman",
+        "description": "Intro at the setup"
+    },
+    "server_url": {
+        "message": "URL ของเซิร์ฟเวอร์",
+        "description": "Server URL"
+    },
+    "begin": {
+        "message": "มาเริ่มกันเลย!",
+        "description": "Primary CTA on the setup welcome screen"
+    },
+    "intro_text": {
+        "message": "รหัสผ่าน Nextcloud ของคุณพร้อมใช้ในเบราว์เซอร์ การตั้งค่าสั้น ๆ จะเชื่อมต่อส่วนขยายนี้กับตู้นิรภัย Passman ของคุณ",
+        "description": "Supporting sentence under the setup welcome title"
+    },
+    "cancel": {
+        "message": "ยกเลิก",
+        "description": "Cancel"
+    },
+    "default_vault": {
+        "message": "ตู้นิรภัยเริ่มต้น",
+        "description": "Default vault"
+    },
+    "default_vault_desc": {
+        "message": "เลือกตู้นิรภัยที่คุณต้องการให้ซิงค์กับเว็บเบราว์เซอร์",
+        "description": "Select the vault that you want to keep in sync with the web browser."
+    },
+    "enter_master_password": {
+        "message": "ป้อนรหัสผ่านหลัก",
+        "description": "Enter master password"
+    },
+    "enter_master_password_desc": {
+        "message": "รหัสผ่านนี้จะใช้เข้ารหัสการตั้งค่าทั้งหมดของคุณในส่วนขยาย คุณเลือกบันทึกรหัสผ่านนี้ไว้ในเครื่องได้ แต่จะถูกบันทึกเป็นข้อความธรรมดา (PLAINTEXT)",
+        "description": "Enter master password"
+    },
+    "remember_master_password": {
+        "message": "จดจำรหัสผ่านหลัก",
+        "description": "Remember master password"
+    },
+    "master_pw_warning": {
+        "message": "คำเตือน! รหัสผ่านหลักของคุณจะถูกจัดเก็บเป็นข้อความธรรมดา",
+        "description": "Remember master password"
+    },
+    "done": {
+        "message": "เสร็จสิ้น",
+        "description": "Done"
+    },
+    "custom_fields": {
+        "message": "ช่องกำหนดเอง",
+        "description": "Custom fields"
+    },
+    "custom_fields_types_text": {
+        "message": "ข้อความ",
+        "description": "Custom field type text"
+    },
+    "custom_fields_types_password": {
+        "message": "รหัสผ่าน",
+        "description": "Custom field type password"
+    },
+    "custom_fields_types_file": {
+        "message": "ไฟล์",
+        "description": "Custom field type file"
+    },
+    "custom_fields_header_add": {
+        "message": "เพิ่มช่อง",
+        "description": "Custom field add"
+    },
+    "custom_fields_header_label": {
+        "message": "ป้ายชื่อช่อง",
+        "description": "Custom field label"
+    },
+    "custom_fields_header_value": {
+        "message": "ค่าของช่อง",
+        "description": "Custom field value"
+    },
+    "custom_fields_header_type": {
+        "message": "ประเภทช่อง",
+        "description": "Custom field type"
+    },
+    "custom_fields_error_no_file_selected": {
+        "message": "ไม่ได้เลือกไฟล์",
+        "description": "Custom field no file selected"
+    },
+    "general": {
+        "message": "ทั่วไป",
+        "description": "Credential edit general section"
+    },
+    "value": {
+        "message": "ค่า",
+        "description": "Custom fields"
+    },
+    "list": {
+        "message": "รายการ",
+        "description": "List"
+    },
+    "edit": {
+        "message": "แก้ไข",
+        "description": "Edit"
+    },
+    "server_settings": {
+        "message": "การตั้งค่าเซิร์ฟเวอร์",
+        "description": "Server Settings"
+    },
+    "vault_settings": {
+        "message": "การตั้งค่าตู้นิรภัย",
+        "description": "Vault settings"
+    },
+    "master_password": {
+        "message": "ตั้งรหัสผ่านหลัก",
+        "description": "Set a master password"
+    },
+    "finish": {
+        "message": "เสร็จสิ้น",
+        "description": "Finish"
+    },
+    "done_donate": {
+        "message": "หากคุณชอบ อย่าลืมบริจาคนะ",
+        "description": "If you like, don't forget to donate"
+    },
+    "close": {
+        "message": "ปิด",
+        "description": "Close"
+    },
+    "prev": {
+        "message": "ก่อนหน้า",
+        "description": "Previous"
+    },
+    "back": {
+        "message": "ย้อนกลับ",
+        "description": "Back"
+    },
+    "copy": {
+        "message": "คัดลอก",
+        "description": "Copy"
+    },
+    "next": {
+        "message": "ถัดไป",
+        "description": "Next"
+    },
+    "continue": {
+        "message": "ดำเนินการต่อ",
+        "description": "Continue"
+    },
+    "donate": {
+        "message": "บริจาค",
+        "description": "Donate"
+    },
+    "nextcloud_settings": {
+        "message": "การตั้งค่าเซิร์ฟเวอร์ Nextcloud / ownCloud",
+        "description": "Nextcloud / ownCloud server settings"
+    },
+    "select_default_vault": {
+        "message": "เลือกตู้นิรภัยเริ่มต้น",
+        "description": "Select default vault"
+    },
+    "ignored_sites": {
+        "message": "เว็บไซต์ / URL ที่ละเว้น",
+        "description": "Ignored sites"
+    },
+    "disable_page": {
+        "message": "ปิดใช้สำหรับหน้านี้",
+        "description": "Disable page"
+    },
+    "disable_site": {
+        "message": "ปิดใช้สำหรับเว็บไซต์นี้",
+        "description": "Disable site"
+    },
+    "disable_picker_text": {
+        "message": "คุณต้องการปิดใช้ Passman สำหรับหน้าปัจจุบัน หรือทั้งเว็บไซต์",
+        "description": "Would you like to disable Passman for the current page, or for the entire website?"
+    },
+    "no_sites_ignored": {
+        "message": "ไม่มีเว็บไซต์ที่ละเว้น",
+        "description": "No sites ignored"
+    },
+    "vault_password": {
+        "message": "รหัสผ่านตู้นิรภัย",
+        "description": "Vault password"
+    },
+    "label_required": {
+        "message": "โปรดกรอกป้ายชื่อ",
+        "description": "When comparing passwords"
+    },
+    "invalid_host": {
+        "message": "URL ของเซิร์ฟเวอร์ไม่ถูกต้อง",
+        "description": "Invalid server URL"
+    },
+    "ignore_site_tab": {
+        "message": "ละเว้นเว็บไซต์ / หน้า",
+        "description": "Invalid server URL"
+    },
+    "no_password_match": {
+        "message": "รหัสผ่านไม่ตรงกัน",
+        "description": "When comparing passwords"
+    },
+    "invalid_vault_password": {
+        "message": "คีย์ตู้นิรภัยไม่ถูกต้อง!",
+        "description": "Vault password"
+    },
+    "empty_master_key": {
+        "message": "คีย์หลักว่างเปล่า!",
+        "description": "Empty master key!"
+    },
+    "one_time_password": {
+        "message": "OTP",
+        "description": "One time password"
+    },
+    "otp_configuration_invalid": {
+        "message": "การกำหนดค่า OTP ไม่ถูกต้อง",
+        "description": "Invalid one time password configuration"
+    },
+    "otp_secret": {
+        "message": "ข้อมูลลับ OTP",
+        "description": "OTP secret"
+    },
+    "otp_clear_all": {
+        "message": "ล้างการกำหนดค่า OTP",
+        "description": "Clear OTP configuration"
+    },
+    "issuer": {
+        "message": "ผู้ออก",
+        "description": "OTP issuer"
+    },
+    "type": {
+        "message": "ประเภท",
+        "description": "OTP type"
+    },
+    "digits": {
+        "message": "ตัวเลข",
+        "description": "OTP digits"
+    },
+    "period": {
+        "message": "ช่วงเวลา",
+        "description": "OTP period"
+    },
+    "algorithm": {
+        "message": "อัลกอริทึม",
+        "description": "OTP algorithm"
+    },
+    "files": {
+        "message": "ไฟล์",
+        "description": "Credential files"
+    },
+    "settings": {
+        "message": "การตั้งค่า",
+        "description": "Settings"
+    },
+    "extra_accounts": {
+        "message": "หลังจากตั้งค่าเสร็จ คุณสามารถเพิ่มบัญชีได้อีก",
+        "description": "Search"
+    },
+    "account_added": {
+        "message": "เพิ่มบัญชีแล้ว",
+        "description": "Search"
+    },
+    "select_vault": {
+        "message": "เลือกตู้นิรภัย",
+        "description": "Search"
+    },
+    "delete": {
+        "message": "ลบ",
+        "description": "Delete"
+    },
+    "search": {
+        "message": "ค้นหา",
+        "description": "Search"
+    },
+    "type_to_search": {
+        "message": "พิมพ์เพื่อค้นหา",
+        "description": "Type to search placeholder for the search input"
+    },
+    "credential_deleted": {
+        "message": "ลบข้อมูลประจำตัวแล้ว",
+        "description": "Credential deleted"
+    },
+    "mark_credential_deleted": {
+        "message": "ทำเครื่องหมายว่าข้อมูลประจำตัวถูกลบ",
+        "description": "Mark credential as deleted button label"
+    },
+    "select_password_picker_default_tab": {
+        "message": "เมื่อตัวเลือกรหัสผ่านไม่พบข้อมูลประจำตัวใด ๆ จะไปที่:",
+        "description": "Select password picker default tab"
+    },
+    "no_vaults": {
+        "message": "ขออภัย ไม่พบตู้นิรภัย โปรดสร้างตู้นิรภัยผ่านแอป Nextcloud / ownCloud แล้วลองอีกครั้ง",
+        "description": "Search"
+    },
+    "msg_reset_extension": {
+        "message": "คุณสามารถรีเซ็ตรหัสผ่านได้ การดำเนินการนี้จะรีเซ็ตส่วนขยายกลับเป็นสถานะเริ่มต้น",
+        "description": "Search"
+    },
+    "forgot_password": {
+        "message": "ลืมรหัสผ่านใช่หรือไม่",
+        "description": "Search"
+    },
+    "reset_extension": {
+        "message": "รีเซ็ตส่วนขยาย",
+        "description": "Search"
+    },
+    "reset_settings": {
+        "message": "รีเซ็ตการตั้งค่า",
+        "description": "Reset settings button label"
+    },
+    "iam_sure": {
+        "message": "ใช่ ฉันแน่ใจ!",
+        "description": "Search"
+    },
+    "edit_insufficient_permissions": {
+        "message": "คุณไม่มีสิทธิ์แก้ไขข้อมูลประจำตัวนี้",
+        "description": "You don't have permissions to edit this credential."
+    },
+    "invalid_server_settings": {
+        "message": "การตั้งค่าเซิร์ฟเวอร์ไม่ถูกต้อง",
+        "description": "Search"
+    },
+    "refresh_credential_list": {
+        "message": "รีเฟรชรายการข้อมูลประจำตัว",
+        "description": "Refresh the credential list"
+    },
+    "donate_button_title": {
+        "message": "การพัฒนาต้องอาศัยเงินบริจาค โปรดสนับสนุนเรา",
+        "description": "Title on the PayPal button"
+    },
+    "lock_extension": {
+        "message": "ล็อกส่วนขยาย",
+        "description": "Title on the PayPal button"
+    },
+    "extension_locked": {
+        "message": "ส่วนขยาย Passman ถูกล็อกอยู่ ปลดล็อกเพื่อใช้งาน",
+        "description": "When the extension is locked, and requires an unlock to use it"
+    },
+    "invalid_master_password": {
+        "message": "รหัสผ่านหลักไม่ถูกต้อง!",
+        "description": "When the master password is invalid"
+    },
+    "unlock": {
+        "message": "ปลดล็อก",
+        "description": "Unlock button label"
+    },
+    "unlock_without_refresh": {
+        "message": "ปลดล็อกโดยไม่รีเฟรช",
+        "description": "Unlock without refresh button label"
+    },
+    "credentials_found_for_site": {
+        "message": "เราพบข้อมูลประจำตัว $AMOUNT$ รายการสำหรับเว็บไซต์นี้",
+        "description": "Amount of the credentials found for the current site"
+    },
+    "save_to": {
+        "message": "บันทึกลง $VAULT_NAME$",
+        "description": "Amount of the credentials found for the current site"
+    },
+    "saving_to": {
+        "message": "กำลังบันทึกลง $VAULT_NAME$",
+        "description": "Amount of the credentials found for the current site"
+    },
+    "credentials_in_db": {
+        "message": "ข้อมูลประจำตัว $AMOUNT$ รายการในฐานข้อมูล",
+        "description": "Amount of the credentials in the database"
+    },
+    "auto_login": {
+        "message": "Passman กำลังเข้าสู่ระบบให้คุณในชื่อ $USERNAME$",
+        "description": "Amount of the credentials in the database"
+    },
+    "vault": {
+        "message": "ตู้นิรภัย",
+        "description": "Vault"
+    },
+    "add_custom_field": {
+        "message": "เพิ่มช่องกำหนดเอง",
+        "description": "Add a custom field"
+    },
+    "text": {
+        "message": "ข้อความ",
+        "description": "To describe a textual input field"
+    },
+    "copy_to_clipboard": {
+        "message": "คัดลอก $FIELDNAME$ ไปยังคลิปบอร์ด",
+        "description": "Copy to clipboard"
+    },
+    "files_upload_box_text": {
+        "message": "$START_HTML_TAG$คลิกเพื่ออัปโหลด$END_HTML_TAG$ หรือลากแล้ววาง",
+        "description": "Text shown in the drag and drop upload box"
+    },
+    "files_any_type_info": {
+        "message": "ไฟล์ทุกประเภท",
+        "description": "File type info shown in the drag and drop upload box"
+    },
+    "files_upload_succeeded": {
+        "message": "อัปโหลดไฟล์สำเร็จ",
+        "description": "Shown when a file has been successfully uploaded"
+    },
+    "files_upload_failed": {
+        "message": "อัปโหลดไฟล์ไม่สำเร็จ",
+        "description": "Shown when a file upload has failed"
+    },
+    "files_deletion_succeeded": {
+        "message": "ลบไฟล์สำเร็จ",
+        "description": "Shown when a file has been successfully deleted"
+    },
+    "files_deletion_failed": {
+        "message": "ลบไฟล์ไม่สำเร็จ",
+        "description": "Shown when a file deletion has failed"
+    },
+    "files_header_name": {
+        "message": "ชื่อไฟล์",
+        "description": "Column header for file name in files table"
+    },
+    "files_header_created": {
+        "message": "สร้างเมื่อ",
+        "description": "Column header for creation date in files table"
+    },
+    "files_header_size": {
+        "message": "ขนาด",
+        "description": "Column header for file size in files table"
+    },
+    "error_file_upload_popup": {
+        "message": "ขออภัย หน้าต่างป๊อปอัปไม่รองรับการอัปโหลดไฟล์",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "error_file_upload_popup_2": {
+        "message": "โปรดใช้หน้าตัวเลือกของส่วนขยายเว็บหรือไคลเอ็นต์อื่นเพื่อเพิ่มไฟล์",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "clear_tab_url_filter": {
+        "message": "ล้างตัวกรอง URL ของแท็บ",
+        "description": "Clear tab URL filter button label"
+    },
+    "no_matching_credentials": {
+        "message": "ไม่มีข้อมูลประจำตัวที่ตรงกัน",
+        "description": "No matching credentials"
+    },
+    "update_default_settings": {
+        "message": "อัปเดตการตั้งค่าเริ่มต้น",
+        "description": "Update default settings button label"
+    },
+    "save_settings": {
+        "message": "บันทึกการตั้งค่า",
+        "description": "Save settings button label"
+    },
+    "extended_settings": {
+        "message": "การตั้งค่าเพิ่มเติม",
+        "description": "Extended settings"
+    },
+    "extended_settings_description": {
+        "message": "กำหนดการตั้งค่าเพิ่มเติมแบบส่วนกลาง",
+        "description": "Extended settings card description"
+    },
+    "nextcloud_server_setup": {
+        "message": "การตั้งค่าเซิร์ฟเวอร์ Nextcloud",
+        "description": "Nextcloud server setup"
+    },
+    "nextcloud_server_setup_description": {
+        "message": "ตั้งค่าเซิร์ฟเวอร์ Nextcloud และข้อมูลประจำตัวตู้นิรภัยของคุณ",
+        "description": "Nextcloud server setup card description"
+    },
+    "setup_server_step_title": {
+        "message": "เชื่อมต่อเซิร์ฟเวอร์ของคุณ",
+        "description": "Hero title on the initial Nextcloud server setup step"
+    },
+    "setup_server_step_intro": {
+        "message": "เข้าสู่ระบบ Nextcloud แล้วเลือกตู้นิรภัย Passman ที่ต้องการให้เบราว์เซอร์นี้ซิงค์",
+        "description": "Supporting sentence on the initial Nextcloud server setup step"
+    },
+    "page_rules": {
+        "message": "กฎของหน้า",
+        "description": "Page rules"
+    },
+    "page_rules_description": {
+        "message": "ตั้งกฎที่จะแทนที่พฤติกรรมส่วนกลางของส่วนขยายสำหรับหน้าใดหน้าหนึ่ง กฎจะมีผลเฉพาะกับชื่อโฮสต์ (และพอร์ต) ที่ตรงกับที่บันทึกไว้เท่านั้น: กฎสำหรับ www.example.com จะไม่มีผลกับ login.example.com หรือ example.com และไม่แยกตามเส้นทาง",
+        "description": "Page rules card description. Keep the example host names as they are."
+    },
+    "page_rules_ignore_subdomain_description": {
+        "message": "แสดงข้อมูลประจำตัวที่บันทึกไว้สำหรับโดเมนย่อยอื่นของโดเมนเดียวกันบนหน้านี้ด้วย ไม่มีผลต่อโดเมนย่อยอื่น: หากต้องการใช้ที่นั่น ให้ตั้งกฎที่โดเมนย่อยนั้นด้วย",
+        "description": "Hint below the ignore subdomain override of a page rule"
+    },
+    "page_rules_existing_rules": {
+        "message": "กฎของหน้าที่บันทึกไว้",
+        "description": "Heading for the list of saved page rules"
+    },
+    "page_rules_no_rules": {
+        "message": "ยังไม่ได้กำหนดกฎของหน้า",
+        "description": "Shown when there are no page rules"
+    },
+    "page_rules_url_label": {
+        "message": "URL ของหน้า",
+        "description": "Label for page rule URL input"
+    },
+    "page_rules_url_placeholder": {
+        "message": "example.com",
+        "description": "Placeholder for page rule URL input"
+    },
+    "page_rules_new_rule": {
+        "message": "กฎใหม่",
+        "description": "Label for creating a new page rule"
+    },
+    "page_rules_save_rule": {
+        "message": "บันทึกกฎ",
+        "description": "Label for saving a new page rule"
+    },
+    "page_rules_update_rule": {
+        "message": "อัปเดตกฎ",
+        "description": "Label for updating an existing page rule"
+    },
+    "page_rules_delete_rule": {
+        "message": "ลบกฎ",
+        "description": "Label for deleting a page rule"
+    },
+    "page_rules_rule_saved": {
+        "message": "บันทึกกฎของหน้าแล้ว",
+        "description": "Success notification when saving a page rule"
+    },
+    "page_rules_rule_deleted": {
+        "message": "ลบกฎของหน้าแล้ว",
+        "description": "Success notification when deleting a page rule"
+    },
+    "page_rules_override_section": {
+        "message": "แทนที่การตั้งค่าส่วนกลาง",
+        "description": "Heading for page rule override settings"
+    },
+    "page_rules_picker_current_site": {
+        "message": "เว็บไซต์ปัจจุบัน",
+        "description": "Label that shows current origin in picker tab"
+    },
+    "page_rules_picker_intro": {
+        "message": "ปรับพฤติกรรมของ Passman บนหน้านี้",
+        "description": "Intro text for picker page rules tab"
+    },
+    "page_rules_picker_reset": {
+        "message": "รีเซ็ตการเปลี่ยนแปลง",
+        "description": "Reset button label in picker page rules tab"
+    },
+    "page_rules_picker_loading": {
+        "message": "กำลังโหลดการตั้งค่าหน้า...",
+        "description": "Loading label for picker page rules tab"
+    },
+    "page_rules_picker_retry": {
+        "message": "ลองอีกครั้ง",
+        "description": "Retry button label for picker page rules tab"
+    },
+    "page_rules_picker_load_error": {
+        "message": "ไม่สามารถโหลดกฎของหน้าสำหรับเว็บไซต์นี้ได้",
+        "description": "Error shown when picker tab cannot fetch page rules"
+    },
+    "page_rules_picker_save_error": {
+        "message": "บันทึกกฎของหน้าไม่สำเร็จ",
+        "description": "Error shown when picker tab cannot save page rules"
+    },
+    "page_rules_search_label": {
+        "message": "ค้นหากฎ",
+        "description": "Label for the page rules search input"
+    },
+    "page_rules_search_placeholder": {
+        "message": "กรองตาม URL...",
+        "description": "Placeholder for the page rules search input"
+    },
+    "page_rules_no_results": {
+        "message": "ไม่มีกฎของหน้าที่ตรงกับการค้นหา",
+        "description": "Shown when no rules match the applied filter"
+    },
+    "page_rules_cancel_edit": {
+        "message": "ยกเลิกการแก้ไข",
+        "description": "Button label to go back to the page rules list"
+    },
+    "page_rules_use_global": {
+        "message": "ใช้การตั้งค่าส่วนกลาง",
+        "description": "Select option label for inheriting from global settings"
+    },
+    "page_rules_force_enable": {
+        "message": "บังคับเปิดใช้",
+        "description": "Select option label for forcing setting to enabled"
+    },
+    "page_rules_force_disable": {
+        "message": "บังคับปิดใช้",
+        "description": "Select option label for forcing setting to disabled"
+    },
+    "page_rules_selected_rule": {
+        "message": "กำลังแก้ไข: $PAGE_URL$",
+        "description": "Indicator for the page rule that is being edited"
+    },
+    "page_rules_url_required": {
+        "message": "ต้องระบุ URL ของหน้า",
+        "description": "Error message when the page rule URL is missing"
+    },
+    "page_rules_load_failed": {
+        "message": "โหลดกฎของหน้าไม่สำเร็จ",
+        "description": "Error message when page rules fail to load"
+    },
+    "page_rules_save_failed": {
+        "message": "บันทึกกฎของหน้าไม่สำเร็จ",
+        "description": "Error message when page rule save fails"
+    },
+    "page_rules_delete_failed": {
+        "message": "ลบกฎของหน้าไม่สำเร็จ",
+        "description": "Error message when page rule delete fails"
+    },
+    "page_rules_overrides_count": {
+        "message": "การแทนที่: $COUNT$",
+        "description": "Summary text that shows how many overrides a page rule has"
+    },
+    "save_default_vault_settings": {
+        "message": "บันทึกการตั้งค่าตู้นิรภัยเริ่มต้น",
+        "description": "Save default vault settings button label"
+    },
+    "settings_updated_successfully": {
+        "message": "อัปเดตการตั้งค่าเรียบร้อยแล้ว",
+        "description": "Settings updated successfully"
+    },
+    "extension_version": {
+        "message": "เวอร์ชันของส่วนขยาย",
+        "description": "Extension version"
+    },
+    "enable_email_as_username_fallback_filling": {
+        "message": "เปิดใช้การกรอกอีเมลแทนชื่อผู้ใช้เป็นตัวสำรอง (และในทางกลับกัน)",
+        "description": "Enable email as username fallback filling (and vice versa)"
+    },
+    "form_detection_settings": {
+        "message": "การตั้งค่าการตรวจจับแบบฟอร์ม",
+        "description": "Form detection settings"
+    },
+    "enable_user_event_based_form_detection": {
+        "message": "เปิดใช้การตรวจจับแบบฟอร์มตามเหตุการณ์จากผู้ใช้",
+        "description": "Enable user event based form detection"
+    },
+    "enable_user_event_based_form_detection_description": {
+        "message": "คอยรับเหตุการณ์พิเศษบางอย่างจากผู้ใช้ด้วยตรรกะหน่วงเวลาหลังหยุดเหตุการณ์และการจำกัดความถี่",
+        "description": "Description for user event based form detection"
+    },
+    "enable_form_detection_on_url_popstate_events": {
+        "message": "เปิดใช้การตรวจจับแบบฟอร์มเมื่อเกิดเหตุการณ์ popstate ของ URL",
+        "description": "Enable form detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_popstate_events_description": {
+        "message": "มีประโยชน์กับ SPA เป็นหลัก (แต่ไม่จำเป็นเสมอไป)",
+        "description": "Description for detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_changes_by_interval": {
+        "message": "เปิดใช้การตรวจจับแบบฟอร์มเมื่อ URL เปลี่ยน โดยตรวจสอบเป็นช่วง (ทุก 1 วินาที)",
+        "description": "Enable form detection on URL changes by interval"
+    },
+    "enable_form_detection_by_mutation_observer": {
+        "message": "เปิดใช้ MutationObserver เพื่อตรวจจับแบบฟอร์มและช่องป้อนข้อมูลที่ถูกเพิ่มแบบไดนามิกเมื่อ DOM เปลี่ยน",
+        "description": "Enable form detection by mutation observer"
+    },
+    "enable_form_detection_by_mutation_observer_description": {
+        "message": "วิธีที่ได้ผลที่สุด แต่ใช้ทรัพยากรมากที่สุดเช่นกัน ในการตรวจจับแบบฟอร์มและช่องป้อนข้อมูลที่ถูกเพิ่มแบบไดนามิกเมื่อ DOM เปลี่ยน",
+        "description": "Description for detection by mutation observer"
+    },
+    "page_rules_global_value_enabled": {
+        "message": "เปิดใช้อยู่",
+        "description": "Shown when global setting is enabled"
+    },
+    "page_rules_global_value_disabled": {
+        "message": "ปิดใช้อยู่",
+        "description": "Shown when global setting is disabled"
+    },
+    "offline_cache": {
+        "message": "แคชออฟไลน์",
+        "description": "Offline cache section heading in extended settings"
+    },
+    "offline_cache_description": {
+        "message": "ข้อมูลตู้นิรภัยที่เข้ารหัสซึ่งเก็บไว้ในเครื่องสำหรับใช้งานออฟไลน์ แคชที่ถูกล้างจะถูกเติมใหม่โดยอัตโนมัติเมื่อคุณโหลดตู้นิรภัยจากเซิร์ฟเวอร์ครั้งถัดไป",
+        "description": "Explains what the offline model-store cache is"
+    },
+    "offline_cache_size": {
+        "message": "ขนาดโดยประมาณ: $1 (ข้อมูลประจำตัว $2 รายการใน $3 ตู้นิรภัย)",
+        "description": "Shows approximate IndexedDB offline cache size"
+    },
+    "offline_cache_size_loading": {
+        "message": "กำลังวัดขนาดแคชออฟไลน์…",
+        "description": "Shown while estimating IndexedDB size"
+    },
+    "offline_cache_size_unavailable": {
+        "message": "ไม่สามารถวัดขนาดแคชออฟไลน์ได้",
+        "description": "Error measuring IndexedDB size"
+    },
+    "clear_offline_cache": {
+        "message": "ล้างแคชออฟไลน์",
+        "description": "Button to delete the passman-model-store IndexedDB"
+    },
+    "clear_offline_cache_confirm": {
+        "message": "ลบแคชตู้นิรภัยออฟไลน์ในเครื่องหรือไม่ คุณจะต้องเชื่อมต่อเครือข่ายเพื่อโหลดตู้นิรภัยใหม่",
+        "description": "Confirm dialog before clearing offline IndexedDB cache"
+    },
+    "offline_cache_cleared_successfully": {
+        "message": "ล้างแคชออฟไลน์แล้ว",
+        "description": "Success toast after clearing offline cache"
+    },
+    "offline_cache_clear_failed": {
+        "message": "ล้างแคชออฟไลน์ไม่สำเร็จ",
+        "description": "Error toast after failing to clear offline cache"
+    },
+    "offline_cache_storage_backend": {
+        "message": "ที่เก็บแคช",
+        "description": "Label for offline cache backend select (IndexedDB vs in-memory)"
+    },
+    "offline_cache_storage_backend_description": {
+        "message": "ตำแหน่งที่เก็บแคชตู้นิรภัยที่เข้ารหัส IndexedDB คงอยู่แม้เริ่มใหม่ ส่วนแบบในหน่วยความจำจะถูกล้างเมื่อสคริปต์พื้นหลังของส่วนขยายเริ่มใหม่",
+        "description": "Explains the two offline cache storage backends"
+    },
+    "offline_cache_storage_backend_indexeddb": {
+        "message": "IndexedDB (ถาวร)",
+        "description": "Offline cache backend option: native IndexedDB"
+    },
+    "offline_cache_storage_backend_memory": {
+        "message": "ในหน่วยความจำ (จำกัดตามเซสชัน / เวลา)",
+        "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
+    },
+    "offline_cache_memory_mode_notice": {
+        "message": "กำลังใช้แคชในหน่วยความจำ ตู้นิรภัยที่แคชไว้จะหายไปเมื่อสคริปต์พื้นหลังของส่วนขยายเริ่มใหม่ และจะโหลดจากเซิร์ฟเวอร์อีกครั้งเมื่อจำเป็น",
+        "description": "Amber notice when effective offline cache backend is memory"
+    },
+    "offline_cache_forced_fallback_notice": {
+        "message": "โปรไฟล์เบราว์เซอร์นี้ไม่มี IndexedDB ในตัวให้ใช้งาน (เช่น Firefox ที่ตั้งเป็น “ไม่จดจำประวัติเลย”) จึงใช้แคชในหน่วยความจำแทน",
+        "description": "Amber notice when IndexedDB was requested but blocked"
+    },
+    "offline_cache_size_memory_note": {
+        "message": "ขนาดนี้แสดงเฉพาะเซสชันปัจจุบันเท่านั้น",
+        "description": "Footnote under cache size when using in-memory backend"
+    },
+    "offline_cache_indexeddb_unavailable_warning": {
+        "message": "ที่นี่ไม่มี IndexedDB ให้ใช้ แคชในหน่วยความจำจึงยังคงทำงานอยู่",
+        "description": "Warning toast when user chose IndexedDB but probe forced memory"
+    },
+    "offline_cache_quota_notice": {
+        "message": "ที่เก็บแคชออฟไลน์เต็มแล้ว (เกินโควตา) โปรดเพิ่มพื้นที่ว่างหรือล้างแคชออฟไลน์ในการตั้งค่าเพิ่มเติม",
+        "description": "Pinned toast when IndexedDB quota is exceeded"
+    },
+    "setup_offline_cache_fallback_notice": {
+        "message": "โปรไฟล์เบราว์เซอร์นี้ไม่สามารถใช้ IndexedDB ได้ (เช่น Firefox ที่ตั้งเป็น “ไม่จดจำประวัติเลย”) Passman จะใช้แคชในหน่วยความจำ ซึ่งจะถูกล้างเมื่อสคริปต์พื้นหลังของส่วนขยายเริ่มใหม่",
+        "description": "Amber banner during setup when native IndexedDB is unavailable"
+    },
+    "server_connections": {
+        "message": "เซิร์ฟเวอร์ที่บันทึกไว้",
+        "description": "Heading for the Nextcloud connection directory list"
+    },
+    "server_connections_desc": {
+        "message": "ส่วนขยายใช้เซิร์ฟเวอร์ Nextcloud ที่ใช้งานอยู่ครั้งละหนึ่งเครื่อง เพิ่มอินสแตนซ์สำรองไว้ที่นี่เพื่อให้สลับได้อย่างรวดเร็วเมื่อเซิร์ฟเวอร์หลักไม่พร้อมใช้งาน",
+        "description": "Description under the connection directory heading"
+    },
+    "server_connection_active": {
+        "message": "ใช้งานอยู่",
+        "description": "Label marker for the currently active server connection"
+    },
+    "server_connection_switch": {
+        "message": "สลับ",
+        "description": "Button to make another saved server the active connection"
+    },
+    "server_connection_remove": {
+        "message": "นำออก",
+        "description": "Button to remove a saved server connection"
+    },
+    "server_connection_add": {
+        "message": "เพิ่มเซิร์ฟเวอร์",
+        "description": "Button / heading to add another Nextcloud server connection"
+    },
+    "server_connection_edit_active": {
+        "message": "ข้อมูลเข้าสู่ระบบของเซิร์ฟเวอร์ที่ใช้งานอยู่",
+        "description": "Heading for editing the currently active Nextcloud server login"
+    },
+    "server_connection_remove_confirm": {
+        "message": "นำเซิร์ฟเวอร์ที่บันทึกไว้นี้ออกจากส่วนขยายหรือไม่ แคชออฟไลน์ของเซิร์ฟเวอร์นี้อาจยังคงอยู่จนกว่าจะล้าง",
+        "description": "Confirm dialog before removing a server connection"
+    },
+    "server_connection_switched": {
+        "message": "สลับเซิร์ฟเวอร์ที่ใช้งานแล้ว",
+        "description": "Success toast after switching the active Nextcloud connection"
+    },
+    "server_connection_switch_failed": {
+        "message": "ไม่สามารถสลับเซิร์ฟเวอร์ได้",
+        "description": "Error toast when switching the active connection fails"
+    },
+    "server_connection_removed": {
+        "message": "นำเซิร์ฟเวอร์ออกแล้ว",
+        "description": "Success toast after removing a server connection"
+    },
+    "server_connection_remove_failed": {
+        "message": "ไม่สามารถนำเซิร์ฟเวอร์ออกได้",
+        "description": "Error toast when removing a server connection fails"
+    },
+    "setup_dev_warning": {
+        "message": "เวอร์ชันที่เขียนขึ้นใหม่นี้ยังอยู่ระหว่างการพัฒนา อาจมีข้อบกพร่องอยู่บ้าง$BR$พบข้อผิดพลาดหรือไม่ โปรดแจ้งปัญหาบน $LINK_START$GitHub$LINK_END$",
+        "description": "Development warning shown on the setup welcome screen"
+    },
+    "set_extension_unlock_password": {
+        "message": "เลือกรหัสผ่านสำหรับปลดล็อก",
+        "description": "Label for the extension unlock password field during setup"
+    },
+    "setup_unlock_password_hint": {
+        "message": "รหัสผ่านนี้ใช้ล็อกส่วนขยายบนอุปกรณ์นี้ และใช้เข้ารหัสการตั้งค่าในเครื่อง ไม่ใช่รหัสผ่านตู้นิรภัยของคุณ",
+        "description": "Helper text under the unlock password field on the setup welcome screen"
+    },
+    "save_password_and_unlock": {
+        "message": "บันทึกและดำเนินการต่อ",
+        "description": "Button to save the extension unlock password and continue setup"
+    },
+    "change_unlock_password": {
+        "message": "เปลี่ยนรหัสผ่านปลดล็อก",
+        "description": "Section title for changing the extension unlock password in extended settings"
+    },
+    "current_unlock_password": {
+        "message": "รหัสผ่านปลดล็อกปัจจุบัน",
+        "description": "Label for the current extension unlock password field"
+    },
+    "new_unlock_password": {
+        "message": "รหัสผ่านปลดล็อกใหม่",
+        "description": "Label for the new extension unlock password field"
+    },
+    "change_unlock_password_button": {
+        "message": "เปลี่ยนรหัสผ่าน",
+        "description": "Button to submit a change of the extension unlock password"
+    },
+    "unlock_password_changed_successfully": {
+        "message": "เปลี่ยนรหัสผ่านปลดล็อกเรียบร้อยแล้ว",
+        "description": "Success toast after changing the extension unlock password"
+    },
+    "unlock_password_change_failed": {
+        "message": "ไม่สามารถเปลี่ยนรหัสผ่านปลดล็อกได้ โปรดตรวจสอบรหัสผ่านปัจจุบันแล้วลองอีกครั้ง",
+        "description": "Error when changing the extension unlock password fails"
+    },
+    "enable_auto_unlock": {
+        "message": "ปลดล็อกอัตโนมัติเมื่อเปิดเบราว์เซอร์",
+        "description": "Checkbox label to enable unlocking the extension without entering the password automatically when the browser starts"
+    },
+    "enable_auto_unlock_description": {
+        "message": "ให้ส่วนขยายปลดล็อกอยู่แม้เปิดเบราว์เซอร์ใหม่ โดยไม่จัดเก็บรหัสผ่านปลดล็อกของคุณ แต่ผู้ที่เรียกใช้โค้ดในส่วนขยายนี้ได้ หรืออ่านโปรไฟล์เบราว์เซอร์นี้จากดิสก์ได้ จะเข้าถึงข้อมูลตู้นิรภัยของคุณได้โดยไม่ต้องใช้รหัสผ่าน คล้ายกับตัวเลือก “ให้ฉันอยู่ในระบบต่อไป” ของระบบปฏิบัติการ",
+        "description": "Trade-off hint under the auto-unlock checkbox"
+    },
+    "enable_auto_unlock_lock_note": {
+        "message": "การล็อกส่วนขยายจะปิดการปลดล็อกอัตโนมัติ เปิดใช้อีกครั้งได้ที่นี่ในภายหลัง",
+        "description": "Note that an explicit lock permanently disables auto-unlock until the user re-enables it"
+    },
+    "enable_auto_unlock_local_fallback_notice": {
+        "message": "โปรไฟล์เบราว์เซอร์นี้ใช้ IndexedDB ไม่ได้ คีย์ปลดล็อกอัตโนมัติจึงถูกเก็บในที่เก็บข้อมูลภายในของส่วนขยาย ซึ่งปลอดภัยน้อยกว่า: ผู้ที่อ่านที่เก็บข้อมูลของส่วนขยายได้สามารถปลดล็อกได้โดยไม่ต้องใช้รหัสผ่านของคุณ",
+        "description": "Amber notice when auto-unlock falls back from IndexedDB to browser.storage.local"
+    },
+    "auto_unlock_enable_failed": {
+        "message": "ไม่สามารถเปิดใช้การปลดล็อกอัตโนมัติได้ โปรดปลดล็อกหรือเริ่มส่วนขยายใหม่แล้วลองอีกครั้ง",
+        "description": "Error toast when enabling auto-unlock fails"
+    },
+    "auto_unlock_disable_failed": {
+        "message": "ไม่สามารถปิดใช้การปลดล็อกอัตโนมัติได้",
+        "description": "Error toast when disabling auto-unlock fails"
+    },
+    "migrate_legacy_title": {
+        "message": "นำเข้าการตั้งค่าเดิม",
+        "description": "Title for the legacy MV2 settings import block on the setup screen"
+    },
+    "migrate_legacy_hint": {
+        "message": "ป้อนรหัสผ่านหลักจากส่วนขยาย Passman เดิมของคุณ รหัสนี้จะกลายเป็นรหัสผ่านปลดล็อกใหม่หลังจากคุณยืนยันการนำเข้า",
+        "description": "Explanation under the legacy master password field on the migrate page"
+    },
+    "migrate_legacy_setup_teaser": {
+        "message": "พบการตั้งค่าจากส่วนขยาย Passman เดิม โปรดตรวจดูและแก้ไขก่อนนำเข้า",
+        "description": "Teaser on the setup welcome screen linking to /setup/migrate"
+    },
+    "migrate_legacy_password": {
+        "message": "รหัสผ่านหลักเดิม",
+        "description": "Label for the legacy master password field used during import"
+    },
+    "migrate_legacy_button": {
+        "message": "นำเข้าการตั้งค่าเดิม",
+        "description": "Button/link from setup welcome to the legacy migrate review page"
+    },
+    "migrate_legacy_page_title": {
+        "message": "นำเข้าการติดตั้งเดิม",
+        "description": "Title on the /setup/migrate review page"
+    },
+    "migrate_legacy_page_intro_unlock": {
+        "message": "ปลดล็อกการตั้งค่าเดิมด้วยรหัสผ่านหลักเก่าของคุณ เพื่อตรวจดูสิ่งที่จะนำเข้า",
+        "description": "Intro on migrate page before decrypt"
+    },
+    "migrate_legacy_page_intro_review": {
+        "message": "แก้ไขการเชื่อมต่อและค่ากำหนดตามต้องการ สถานะการเชื่อมต่อและตู้นิรภัยจะถูกตรวจสอบกับเซิร์ฟเวอร์ของคุณ",
+        "description": "Intro on migrate page after decrypt, during review"
+    },
+    "migrate_legacy_continue_review": {
+        "message": "ดำเนินการต่อเพื่อตรวจดู",
+        "description": "Button to decrypt legacy settings and open the editable review"
+    },
+    "migrate_legacy_confirm": {
+        "message": "นำเข้าและตั้งค่าให้เสร็จ",
+        "description": "Confirm button on the migrate review page"
+    },
+    "migrate_legacy_test_connection": {
+        "message": "ทดสอบการเชื่อมต่อ",
+        "description": "Button to probe one legacy connection during migrate review"
+    },
+    "migrate_legacy_recheck_all": {
+        "message": "ตรวจสอบทั้งหมดอีกครั้ง",
+        "description": "Button to probe every connection on the migrate review page"
+    },
+    "migrate_legacy_set_active": {
+        "message": "ใช้เป็นการเชื่อมต่อที่ใช้งาน",
+        "description": "Radio label to mark which imported connection becomes active"
+    },
+    "migrate_legacy_prefs_title": {
+        "message": "ค่ากำหนดการจับคู่และการกรอกอัตโนมัติ",
+        "description": "Section title for global prefs on the migrate review page"
+    },
+    "migrate_legacy_ignored_sites_hint": {
+        "message": "หนึ่งเว็บไซต์ต่อบรรทัด รายการเหล่านี้จะกลายเป็นกฎของหน้าที่เปิดใช้ “ละเว้นหน้า”",
+        "description": "Hint under ignored sites textarea on migrate review"
+    },
+    "migrate_legacy_status_idle": {
+        "message": "ยังไม่ได้ตรวจสอบ",
+        "description": "Probe status: idle"
+    },
+    "migrate_legacy_status_checking": {
+        "message": "กำลังตรวจสอบ…",
+        "description": "Probe status: in progress"
+    },
+    "server": {
+        "message": "เซิร์ฟเวอร์",
+        "description": "Label for a server connection"
+    },
+    "experimental": {
+        "message": "ทดลอง",
+        "description": "Label for an experimental feature"
+    },
+    "migrate_legacy_error_password": {
+        "message": "ไม่สามารถถอดรหัสการตั้งค่าเดิมได้ โปรดตรวจสอบรหัสผ่านหลักแล้วลองอีกครั้ง",
+        "description": "Error when the legacy master password is wrong"
+    },
+    "migrate_legacy_error_no_accounts": {
+        "message": "การตั้งค่าเดิมไม่มีบัญชีเซิร์ฟเวอร์ให้นำเข้า",
+        "description": "Error when decrypted legacy settings have an empty accounts list"
+    },
+    "migrate_legacy_error_generic": {
+        "message": "ไม่สามารถนำเข้าการตั้งค่าเดิมได้",
+        "description": "Fallback error when legacy settings import fails for another reason"
+    },
+    "migrate_legacy_success_count": {
+        "message": "การเชื่อมต่อเซิร์ฟเวอร์ที่นำเข้าจากการติดตั้งเดิม: $COUNT$",
+        "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections"
+    },
+    "passman_app_required": {
+        "message": "ส่วนขยายนี้ต้องติดตั้ง $LINK_START$แอป Passman$LINK_END$ บนเซิร์ฟเวอร์ Nextcloud ของคุณ",
+        "description": "Notice that the Passman Nextcloud app must be installed"
+    },
+    "no_data_transferred_elsewhere": {
+        "message": "ไม่มีการถ่ายโอนข้อมูลไปยังแหล่งอื่นนอกจากเซิร์ฟเวอร์ Nextcloud ที่ระบุ",
+        "description": "Privacy notice on the server settings card"
+    },
+    "no_selected_vault_info_found": {
+        "message": "ไม่พบข้อมูลตู้นิรภัยที่เลือก",
+        "description": "Error when selected vault metadata is missing"
+    },
+    "could_not_decrypt_vault": {
+        "message": "ไม่สามารถถอดรหัสตู้นิรภัยได้",
+        "description": "Error when vault decryption fails"
+    },
+    "no_default_vault_info_found": {
+        "message": "ไม่พบข้อมูลตู้นิรภัยเริ่มต้น",
+        "description": "Error when metadata about the default vault is missing"
+    },
+    "could_not_get_or_decrypt_vault": {
+        "message": "ไม่สามารถดึงหรือถอดรหัสตู้นิรภัยได้",
+        "description": "Error when loading or decrypting the vault fails"
+    },
+    "unknown_error_refresh_credential_list": {
+        "message": "ข้อผิดพลาดที่ไม่ทราบสาเหตุใน refreshCredentialList",
+        "description": "Fallback error when refreshing the credential list fails without a message"
+    },
+    "expected_extension_page_not_found": {
+        "message": "ไม่พบหน้าของส่วนขยายที่คาดไว้",
+        "description": "Shown when a routed extension page does not exist"
+    },
+    "report_an_issue": {
+        "message": "รายงานปัญหา",
+        "description": "Title / tooltip for the issues button in the bottom navigation"
+    },
+    "issues": {
+        "message": "ปัญหา",
+        "description": "Short label for the issues button in the bottom navigation"
+    },
+    "github": {
+        "message": "GitHub",
+        "description": "GitHub product / platform name"
+    },
+    "click_to_auto_fill": {
+        "message": "คลิกเพื่อกรอกอัตโนมัติ",
+        "description": "Tooltip on a password picker credential to auto-fill the form"
+    },
+    "add_a_tag": {
+        "message": "เพิ่มแท็ก",
+        "description": "Placeholder for the credential tags input"
+    },
+    "remove_tag": {
+        "message": "นำแท็ก $TAG$ ออก",
+        "description": "Accessible label for removing a credential tag"
+    },
+    "click_to_add": {
+        "message": "-- คลิกเพื่อเพิ่ม --",
+        "description": "Placeholder shown for empty in-place editable fields"
+    },
+    "no_field_to_copy": {
+        "message": "ไม่มี $FIELDNAME$ ให้คัดลอก",
+        "description": "Tooltip when a credential field has no value to copy"
+    },
+    "could_not_find_selected_credential": {
+        "message": "ไม่พบข้อมูลประจำตัวที่เลือก",
+        "description": "Error when the selected credential cannot be loaded for editing"
+    },
+    "credential_delete_unknown_error": {
+        "message": "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุขณะลบข้อมูลประจำตัว",
+        "description": "Fallback error when credential deletion fails without details"
+    },
+    "credential_delete_error": {
+        "message": "เกิดข้อผิดพลาดขณะลบข้อมูลประจำตัว",
+        "description": "Error when credential deletion fails"
+    },
+    "password_strength_poor": {
+        "message": "แย่",
+        "description": "Password strength meter label"
+    },
+    "password_strength_weak": {
+        "message": "อ่อน",
+        "description": "Password strength meter label"
+    },
+    "password_strength_good": {
+        "message": "ดี",
+        "description": "Password strength meter label"
+    },
+    "password_strength_strong": {
+        "message": "แข็งแรง",
+        "description": "Password strength meter label"
+    },
+    "dismiss_alert": {
+        "message": "ปิดการเตือน",
+        "description": "Accessible label for dismissing a toast / alert"
+    },
+    "credential_icon": {
+        "message": "ไอคอนข้อมูลประจำตัว",
+        "description": "Alt text for a credential favicon / icon"
+    },
+    "otp_qr_code": {
+        "message": "คิวอาร์โค้ด OTP",
+        "description": "Alt text for the OTP configuration QR code image"
+    },
+    "context_menu_auto_fill": {
+        "message": "กรอกอัตโนมัติ",
+        "description": "Browser context menu item to auto-fill credentials"
+    },
+    "context_menu_copy_username": {
+        "message": "คัดลอกชื่อผู้ใช้",
+        "description": "Browser context menu item to copy username"
+    },
+    "context_menu_copy_email": {
+        "message": "คัดลอกอีเมล",
+        "description": "Browser context menu item to copy email"
+    },
+    "context_menu_copy_password": {
+        "message": "คัดลอกรหัสผ่าน",
+        "description": "Browser context menu item to copy password"
+    },
+    "context_menu_copy_url": {
+        "message": "คัดลอก URL",
+        "description": "Browser context menu item to copy URL"
+    },
+    "context_menu_copy_otp": {
+        "message": "คัดลอก OTP",
+        "description": "Browser context menu item to copy one-time password"
+    },
+    "context_menu_reload_password_picker": {
+        "message": "โหลดตัวเลือกรหัสผ่านใหม่",
+        "description": "Browser context menu item to reload the password picker"
+    },
+    "context_menu_and_copy_to_clipboard": {
+        "message": "และคัดลอกไปยังคลิปบอร์ด",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "context_menu_and_fill_fields": {
+        "message": "และกรอกลงช่อง",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "field_copied_to_clipboard": {
+        "message": "คัดลอก $FIELDNAME$ ไปยังคลิปบอร์ดแล้ว",
+        "description": "Success toast after copying a field to the clipboard"
+    },
+    "failed_to_copy_field": {
+        "message": "คัดลอก $FIELDNAME$ ไม่สำเร็จ",
+        "description": "Error toast when copying a field to the clipboard fails"
+    },
+    "unknown_error_checking_lock_state": {
+        "message": "ข้อผิดพลาดที่ไม่ทราบสาเหตุขณะตรวจสอบสถานะการล็อกของส่วนขยาย!",
+        "description": "Alert when extension lock-state check fails unexpectedly"
+    },
+    "login_succeeded": {
+        "message": "เข้าสู่ระบบสำเร็จ",
+        "description": "Success message after Nextcloud login"
+    },
+    "server_connection_add_failed": {
+        "message": "ไม่สามารถเพิ่มการเชื่อมต่อเซิร์ฟเวอร์ได้",
+        "description": "Error message when adding a Nextcloud server connection failed without a more specific reason"
+    },
+    "login_failed": {
+        "message": "เข้าสู่ระบบไม่สำเร็จ",
+        "description": "Error message after Nextcloud login failure"
+    },
+    "no_server_info_provided": {
+        "message": "ไม่ได้ให้ข้อมูลเซิร์ฟเวอร์",
+        "description": "Error when server connection details are missing"
+    },
+    "unknown_error": {
+        "message": "ข้อผิดพลาดที่ไม่รู้จัก",
+        "description": "Generic unknown error fallback"
+    },
+    "no_credential_data_provided": {
+        "message": "ไม่ได้ให้ข้อมูลของข้อมูลประจำตัว",
+        "description": "Error when creating a credential without payload data"
+    },
+    "no_source_tab_found": {
+        "message": "ไม่พบแท็บต้นทาง",
+        "description": "Error when the originating browser tab cannot be resolved"
+    },
+    "failed_to_save_credential": {
+        "message": "บันทึกข้อมูลประจำตัวไม่สำเร็จ",
+        "description": "Error when saving a new credential fails"
+    },
+    "could_not_get_backend_passman_client": {
+        "message": "ไม่สามารถรับไคลเอ็นต์ passman ฝั่งแบ็กเอนด์ได้",
+        "description": "Error when the backend Passman client is unavailable"
+    },
+    "invalid_request_check_body": {
+        "message": "คำขอไม่ถูกต้อง (ตรวจสอบเนื้อหาคำขอ)",
+        "description": "Error for an invalid extension message request body"
+    },
+    "could_not_get_default_vault_info": {
+        "message": "ไม่สามารถรับข้อมูลตู้นิรภัยเริ่มต้นได้",
+        "description": "Error when default vault info cannot be loaded"
+    },
+    "no_connection_id_provided": {
+        "message": "ไม่ได้ระบุรหัสการเชื่อมต่อ",
+        "description": "Error when a server connection id is missing from the request"
+    },
+    "could_not_get_passman_client": {
+        "message": "ไม่สามารถรับไคลเอ็นต์ passman ได้",
+        "description": "Error when the Passman client instance is unavailable"
+    },
+    "no_managed_connection_with_id": {
+        "message": "ไม่มีการเชื่อมต่อที่จัดการซึ่งมีรหัส $CONNECTION_ID$",
+        "description": "Error when a saved server connection id cannot be found"
+    },
+    "vault_decrypt_failed_with_password": {
+        "message": "ไม่สามารถถอดรหัสตู้นิรภัยที่เลือกด้วยรหัสผ่านที่ให้มาได้",
+        "description": "Error when the provided vault password is wrong"
+    },
+    "could_not_get_selected_vault_by_guid": {
+        "message": "ไม่สามารถรับตู้นิรภัยที่เลือกตาม guid ได้",
+        "description": "Error when the selected vault cannot be resolved by GUID"
+    },
+    "no_vault_info_in_extension_settings": {
+        "message": "การตั้งค่าส่วนขยายไม่มีข้อมูลตู้นิรภัย",
+        "description": "Error when vault info is missing from extension settings"
+    },
+    "could_not_get_password_generator_configuration": {
+        "message": "ไม่สามารถรับการกำหนดค่าตัวสร้างรหัสผ่านแบบกำหนดเองได้",
+        "description": "Error when loading password generator settings fails"
+    },
+    "enable_doorhanger": {
+        "message": "เปิดใช้การเก็บรหัสผ่านใหม่และที่อัปเดตด้วยหน้าต่างแจ้งแบบซ้อน (doorhanger)",
+        "description": "Setting label for whether to enable the doorhanger overlay for collecting passwords"
+    },
+    "doorhanger_save_title": {
+        "message": "บันทึกการเข้าสู่ระบบลง Passman หรือไม่",
+        "description": "Doorhanger title when offering to add a new credential"
+    },
+    "doorhanger_update_title": {
+        "message": "อัปเดตการเข้าสู่ระบบใน Passman หรือไม่",
+        "description": "Doorhanger title when offering to update a matched credential"
+    },
+    "doorhanger_dismiss": {
+        "message": "ยังไม่ใช่ตอนนี้",
+        "description": "Doorhanger button to dismiss the prompt for this attempt"
+    },
+    "doorhanger_select_credential": {
+        "message": "ข้อมูลประจำตัวที่จะอัปเดต",
+        "description": "Label for selecting which matched credential to update"
+    },
+    "doorhanger_unnamed_credential": {
+        "message": "ข้อมูลประจำตัวไม่มีชื่อ",
+        "description": "Fallback label when a doorhanger update candidate has no label"
+    },
+    "doorhanger_settings": {
+        "message": "หน้าต่างแจ้งแบบซ้อน (Doorhanger)",
+        "description": "Extended settings section title for doorhanger appearance"
+    },
+    "doorhanger_settings_description": {
+        "message": "เลือกวิธีแสดงข้อความถามให้บันทึก/อัปเดตบนเว็บไซต์หลังเข้าสู่ระบบ",
+        "description": "Description under the doorhanger settings section"
+    },
+    "doorhanger_layout": {
+        "message": "เลย์เอาต์",
+        "description": "Label for doorhanger layout dropdown"
+    },
+    "doorhanger_layout_description": {
+        "message": "แบบการ์ดจะลอยอยู่ที่มุม แบบแถวบนเป็นแบนเนอร์เต็มความกว้างที่ด้านบนของหน้า",
+        "description": "Help text for doorhanger layout setting"
+    },
+    "doorhanger_layout_card": {
+        "message": "การ์ด",
+        "description": "Doorhanger layout option: floating card"
+    },
+    "doorhanger_layout_top_row": {
+        "message": "แถวบน",
+        "description": "Doorhanger layout option: full-width top banner"
+    },
+    "doorhanger_gravity": {
+        "message": "ตำแหน่ง",
+        "description": "Label for doorhanger gravity/position dropdown"
+    },
+    "doorhanger_gravity_description": {
+        "message": "มุมสำหรับการจัดวางแบบการ์ด หรือการจัดแนวเนื้อหาสำหรับการจัดวางแบบแถวบน",
+        "description": "Help text for doorhanger gravity setting"
+    },
+    "doorhanger_gravity_top_right": {
+        "message": "บนขวา",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_top_left": {
+        "message": "บนซ้าย",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_right": {
+        "message": "ล่างขวา",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_left": {
+        "message": "ล่างซ้าย",
+        "description": "Doorhanger gravity option"
+    },
+    "logging_settings": {
+        "message": "การบันทึกข้อมูลระบบ",
+        "description": "Extended settings section title for console log level"
+    },
+    "logging_settings_description": {
+        "message": "ระดับบันทึกคอนโซลขั้นต่ำของส่วนขยายนี้ ระดับที่ต่ำกว่าจะมีรายละเอียดมากกว่า ค่าเริ่มต้นสำหรับการใช้งานจริงคือ error",
+        "description": "Description under the logging settings section"
+    },
+    "log_level": {
+        "message": "ระดับบันทึก",
+        "description": "Label for extension console log level dropdown"
+    },
+    "log_level_debug": {
+        "message": "ดีบัก",
+        "description": "Log level option: debug"
+    },
+    "log_level_log": {
+        "message": "บันทึก (log)",
+        "description": "Log level option: log"
+    },
+    "log_level_info": {
+        "message": "ข้อมูล",
+        "description": "Log level option: info"
+    },
+    "log_level_warn": {
+        "message": "คำเตือน",
+        "description": "Log level option: warn"
+    },
+    "log_level_error": {
+        "message": "ข้อผิดพลาด",
+        "description": "Log level option: error"
+    },
+    "vault_recovery": {
+        "message": "การกู้คืนตู้นิรภัย",
+        "description": "Title of the vault recovery tool"
+    },
+    "vault_recovery_description": {
+        "message": "วินิจฉัยและซ่อมแซมข้อมูลประจำตัวที่ยังค้างอยู่กับคีย์ตู้นิรภัยที่ผิด หลังการเปลี่ยนรหัสผ่านตู้นิรภัยถูกขัดจังหวะ หรือเมื่อคีย์ของข้อมูลประจำตัวที่แชร์ไม่ตรงกัน เครื่องมือนี้จะไม่อัปโหลดสิ่งใดจนกว่าคุณจะสั่งเริ่มซ่อมแซมอย่างชัดเจน",
+        "description": "Explanation shown at the top of the vault recovery tool"
+    },
+    "vault_recovery_keys_section": {
+        "message": "คีย์ตู้นิรภัย",
+        "description": "Section title for entering candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_label": {
+        "message": "รหัสผ่านตู้นิรภัยที่ต้องการ (ปัจจุบัน)",
+        "description": "Label for the preferred/target vault password field in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_hint": {
+        "message": "ข้อมูลประจำตัวที่ซ่อมแซมทั้งหมดจะถูกเข้ารหัสใหม่ด้วยรหัสผ่านนี้ กรอกไว้ล่วงหน้าด้วยรหัสผ่านตู้นิรภัยเริ่มต้นปัจจุบันของคุณ",
+        "description": "Hint below the preferred vault password field in the vault recovery tool"
+    },
+    "vault_recovery_alternate_passwords_label": {
+        "message": "รหัสผ่านตู้นิรภัยอื่น / รหัสเก่า",
+        "description": "Label for the list of alternate candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_add_alternate_password": {
+        "message": "เพิ่มรหัสผ่าน",
+        "description": "Button to add another alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_remove_alternate_password": {
+        "message": "นำออก",
+        "description": "Button to remove an alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_scan_button": {
+        "message": "สแกนตู้นิรภัย",
+        "description": "Button to start a read-only vault recovery scan"
+    },
+    "vault_recovery_preferred_password_required": {
+        "message": "ป้อนรหัสผ่านตู้นิรภัยที่ต้องการก่อนสแกน",
+        "description": "Validation error when scanning without a preferred vault password"
+    },
+    "vault_recovery_scan_failed": {
+        "message": "สแกนตู้นิรภัยไม่สำเร็จ โปรดลองอีกครั้ง",
+        "description": "Error toast when the vault recovery scan fails"
+    },
+    "vault_recovery_scan_results_section": {
+        "message": "ผลการสแกน",
+        "description": "Section title for the vault recovery scan results"
+    },
+    "vault_recovery_scan_summary": {
+        "message": "ปกติ $OK_COUNT$ รายการ ซ่อมแซมได้ $ACTIONABLE_COUNT$ รายการ เสียหาย $BROKEN_COUNT$ รายการ ข้าม $SKIPPED_COUNT$ รายการ",
+        "description": "Summary counts of a vault recovery scan report"
+    },
+    "vault_recovery_broken_hint": {
+        "message": "ข้อมูลประจำตัวที่เสียหายไม่สามารถถอดรหัสด้วยรหัสผ่านใดที่ให้มาได้ และเครื่องมือนี้จะไม่ซ่อมแซม อาจต้องกู้คืนด้วยตนเองจากรุ่นแก้ไขก่อนหน้า หรือขอความช่วยเหลือจากผู้ดูแลเซิร์ฟเวอร์ Passman",
+        "description": "Explanation shown next to broken/unrecoverable credentials in the vault recovery tool"
+    },
+    "vault_recovery_broken_fields": {
+        "message": "ช่องที่ถอดรหัสไม่ได้: $FIELDS$",
+        "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
+    },
+    "vault_recovery_malformed_hint": {
+        "message": "ข้อมูลประจำตัวที่มีค่าในช่องไม่ถูกต้อง เช่น เป็น \"false\" แทนข้อความ: $COUNT$ รายการ ค่าลักษณะนี้อาจทำให้การค้นหาและการจับคู่ URL เสียได้ การซ่อมแซมจะจัดเก็บเป็นข้อความหรือเป็นช่องว่าง ข้อมูลประจำตัวที่แชร์กับคุณจะซ่อมแซมได้โดยเจ้าของเท่านั้น",
+        "description": "Explanation shown in the vault recovery scan results, if credentials with malformed (non-text) field values were found. The count is placed as a value after a label on purpose, since browser i18n does not support plural forms."
+    },
+    "vault_recovery_malformed_fields": {
+        "message": "ช่องที่มีค่าไม่ถูกต้อง: $FIELDS$",
+        "description": "Lists payload field names that decrypt fine, but contain an invalid (non-text) value, in the vault recovery scan details"
+    },
+    "vault_recovery_preview_title": {
+        "message": "รายละเอียดที่กู้คืนได้",
+        "description": "Heading of the expanded recovered-credential preview in the vault recovery scan results"
+    },
+    "vault_recovery_preview_empty": {
+        "message": "ไม่มีช่องที่ถอดรหัสแล้วให้ดูตัวอย่าง",
+        "description": "Shown in an expanded vault recovery scan row when no decrypted credential fields are available"
+    },
+    "vault_recovery_readonly_notice": {
+        "message": "ตัวอย่างแบบอ่านอย่างเดียว ไม่มีการดาวน์โหลดเนื้อหาไฟล์",
+        "description": "Notice above the recovered credential field preview in the vault recovery tool"
+    },
+    "vault_recovery_ok_detail": {
+        "message": "ข้อมูลประจำตัวนี้ถอดรหัสด้วยรหัสผ่านที่ต้องการได้อยู่แล้ว จึงไม่มีตัวอย่างการกู้คืน",
+        "description": "Shown when expanding a healthy credential in the vault recovery scan results"
+    },
+    "vault_recovery_file_hits_title": {
+        "message": "ไฟล์แนบ",
+        "description": "Heading for per-file decrypt status inside an expanded vault recovery scan row"
+    },
+    "vault_recovery_original_json_title": {
+        "message": "JSON ต้นฉบับของข้อมูลประจำตัว",
+        "description": "Heading for the encrypted credential snapshot shown in an expanded vault recovery scan row"
+    },
+    "vault_recovery_show_original_json": {
+        "message": "แสดง JSON ต้นฉบับ",
+        "description": "Toggle that reveals the encrypted credential snapshot under a recovered preview"
+    },
+    "vault_recovery_copy_json": {
+        "message": "คัดลอก JSON",
+        "description": "Copies the original encrypted credential JSON from an expanded vault recovery scan row"
+    },
+    "vault_recovery_select_all": {
+        "message": "เลือกข้อมูลประจำตัวที่ซ่อมแซมได้ทั้งหมด",
+        "description": "Checkbox label to select all actionable hits in the vault recovery tool"
+    },
+    "vault_recovery_selected_count": {
+        "message": "เลือกแล้ว $SELECTED$ จาก $TOTAL$",
+        "description": "Shows how many repairable credentials are currently selected in the vault recovery tool"
+    },
+    "vault_recovery_status_ok": {
+        "message": "ปกติ",
+        "description": "Vault recovery credential status: already encrypted with the preferred key"
+    },
+    "vault_recovery_status_needs_rewrap": {
+        "message": "ต้องเข้ารหัสใหม่",
+        "description": "Vault recovery credential status: decrypts with a non-preferred candidate key"
+    },
+    "vault_recovery_status_shared_key_mismatch": {
+        "message": "คีย์ที่แชร์ไม่ตรงกัน",
+        "description": "Vault recovery credential status: shared_key is set but the payload decrypts with a vault key instead"
+    },
+    "vault_recovery_status_partially_broken": {
+        "message": "เสียหายบางส่วน",
+        "description": "Vault recovery credential status: some fields decrypt with a candidate, others decrypt with none"
+    },
+    "vault_recovery_status_broken": {
+        "message": "เสียหาย",
+        "description": "Vault recovery credential status: no candidate key decrypts the credential"
+    },
+    "vault_recovery_status_skipped": {
+        "message": "ข้ามแล้ว",
+        "description": "Vault recovery credential status: not evaluated (e.g. deleted or without probeable fields)"
+    },
+    "vault_recovery_kind_owned": {
+        "message": "เป็นเจ้าของ",
+        "description": "Vault recovery credential kind: owned by the current user"
+    },
+    "vault_recovery_kind_shared_by_us": {
+        "message": "คุณเป็นผู้แชร์",
+        "description": "Vault recovery credential kind: shared by the current user with others"
+    },
+    "vault_recovery_kind_shared_with_us": {
+        "message": "แชร์กับคุณ",
+        "description": "Vault recovery credential kind: shared with the current user by someone else"
+    },
+    "vault_recovery_strategy_rewrap_owned": {
+        "message": "เข้ารหัสใหม่ด้วยรหัสผ่านที่ต้องการ",
+        "description": "Vault recovery repair strategy: rewrap_owned"
+    },
+    "vault_recovery_strategy_rewrap_shared_by_us_wrapper": {
+        "message": "เข้ารหัสคีย์ที่แชร์ใหม่ด้วยรหัสผ่านที่ต้องการ",
+        "description": "Vault recovery repair strategy: rewrap_shared_by_us_wrapper"
+    },
+    "vault_recovery_strategy_fix_shared_key_mismatch": {
+        "message": "กู้คืนรูปแบบการเข้ารหัสด้วยคีย์ที่แชร์",
+        "description": "Vault recovery repair strategy: fix_shared_key_mismatch"
+    },
+    "vault_recovery_strategy_clear_undecryptable_shared_key": {
+        "message": "นำคีย์ที่แชร์ซึ่งอ่านไม่ได้ออก แล้วเข้ารหัสใหม่ด้วยรหัสผ่านที่ต้องการ",
+        "description": "Vault recovery repair strategy: clear_undecryptable_shared_key"
+    },
+    "vault_recovery_strategy_rewrap_acl_shared_with_us": {
+        "message": "เข้ารหัสคีย์เข้าถึงของคุณใหม่ด้วยรหัสผ่านที่ต้องการ",
+        "description": "Vault recovery repair strategy: rewrap_acl_shared_with_us"
+    },
+    "vault_recovery_write_warning": {
+        "message": "การซ่อมแซมจะเขียนข้อมูลประจำตัวที่เข้ารหัสใหม่ลงในเซิร์ฟเวอร์ Passman ของคุณ ไม่สามารถยกเลิกได้",
+        "description": "Pinned safety warning shown before repairing in the vault recovery tool"
+    },
+    "vault_recovery_dry_run_label": {
+        "message": "ทดลองรัน (แสดงตัวอย่างเท่านั้น ไม่มีการอัปโหลด)",
+        "description": "Checkbox label to run the vault recovery repair without uploading changes"
+    },
+    "vault_recovery_dry_run_hint": {
+        "message": "ใช้ตัวเลือกนี้เพื่อตรวจว่ารหัสผ่านที่เลือกทั้งหมดถอดรหัสได้ถูกต้อง ก่อนเขียนการเปลี่ยนแปลงใด ๆ ลงเซิร์ฟเวอร์",
+        "description": "Hint below the vault recovery dry run checkbox"
+    },
+    "vault_recovery_repair_button": {
+        "message": "ซ่อมแซมรายการที่เลือก",
+        "description": "Button to start repairing the selected credentials in the vault recovery tool"
+    },
+    "vault_recovery_repair_confirm": {
+        "message": "ข้อมูลประจำตัวที่เลือกจะถูกเข้ารหัสใหม่และอัปโหลดไปยังเซิร์ฟเวอร์ Passman ของคุณ ต้องการดำเนินการต่อหรือไม่",
+        "description": "Confirmation dialog before a non-dry-run vault recovery repair"
+    },
+    "vault_recovery_repair_failed": {
+        "message": "ซ่อมแซมตู้นิรภัยไม่สำเร็จ โปรดลองอีกครั้ง",
+        "description": "Error toast when the vault recovery repair request fails"
+    },
+    "vault_recovery_repair_succeeded": {
+        "message": "ซ่อมแซมข้อมูลประจำตัวที่เลือกทั้งหมดเรียบร้อยแล้ว",
+        "description": "Success toast after a vault recovery repair with no failures"
+    },
+    "vault_recovery_repair_partial": {
+        "message": "ข้อมูลประจำตัวบางรายการซ่อมแซมไม่ได้ ดูรายละเอียดด้านล่าง",
+        "description": "Warning toast after a vault recovery repair with partial success"
+    },
+    "vault_recovery_repair_item_success": {
+        "message": "ซ่อมแซมเรียบร้อยแล้ว",
+        "description": "Per-credential success note in the vault recovery repair results"
+    },
+    "vault_recovery_repair_item_failed": {
+        "message": "ซ่อมแซมไม่สำเร็จ: $ERROR$",
+        "description": "Per-credential error note in the vault recovery repair results"
+    },
+    "vault_recovery_done_section": {
+        "message": "สรุปการซ่อมแซม",
+        "description": "Section title for the vault recovery repair summary"
+    },
+    "vault_recovery_repair_summary": {
+        "message": "ซ่อมแซมแล้ว $SUCCEEDED$ รายการ ไม่สำเร็จ $FAILED$ รายการ",
+        "description": "Summary counts after a vault recovery repair"
+    },
+    "vault_recovery_preferred_password_updated": {
+        "message": "อัปเดตรหัสผ่านตู้นิรภัยเริ่มต้นของคุณเป็นรหัสผ่านที่ต้องการแล้ว",
+        "description": "Shown after the stored default vault password was migrated to the preferred candidate"
+    },
+    "vault_recovery_back_home": {
+        "message": "กลับไปหน้าภาพรวม",
+        "description": "Link back to the credential list from the vault recovery tool"
+    },
+    "vault_recovery_open_tool": {
+        "message": "เปิดการกู้คืนตู้นิรภัย",
+        "description": "Button on the credential list to open the vault recovery tool after a decrypt failure"
+    },
+    "vault_recovery_entry_hint": {
+        "message": "หากการเปลี่ยนรหัสผ่านตู้นิรภัยถูกขัดจังหวะ หรือข้อมูลประจำตัวที่แชร์บางรายการใช้คีย์ผิด เครื่องมือกู้คืนตู้นิรภัยสามารถวินิจฉัยและซ่อมแซมรายการที่ได้รับผลกระทบได้",
+        "description": "Explanation shown next to the vault recovery entry point on the credential list decrypt-failure error"
+    },
+    "vault_recovery_skipped_encryption_hint": {
+        "message": "ตรวจพบข้อมูลประจำตัว $COUNT$ รายการที่มีข้อผิดพลาดในการถอดรหัส และไม่ได้แสดงในรายการนี้ การกู้คืนตู้นิรภัยสามารถวินิจฉัยตู้นิรภัยได้",
+        "description": "Notice on the credential list when some credentials were skipped after an encryption error"
+    },
+    "vault_recovery_malformed_list_hint": {
+        "message": "ตรวจพบข้อมูลประจำตัวที่มีค่าในช่องไม่ถูกต้อง: $COUNT$ รายการ ค่าลักษณะนี้อาจทำให้การค้นหาและการจับคู่ URL เสียได้ การกู้คืนตู้นิรภัยสามารถซ่อมแซมได้",
+        "description": "Notice on the credential list when credentials with malformed (non-text) field values, like \"false\" instead of a username, have been detected."
+    },
+    "vault_recovery_destination_section": {
+        "message": "ปลายทาง",
+        "description": "Section title for choosing where recovered credentials are written to in the vault recovery tool"
+    },
+    "vault_recovery_destination_new_vault_label": {
+        "message": "สร้างตู้นิรภัยใหม่ (แนะนำ)",
+        "description": "Radio option label: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_new_vault_hint": {
+        "message": "คัดลอกข้อมูลประจำตัวที่กู้คืนได้และที่ปกติเป็นข้อมูลประจำตัวใหม่ที่คุณเป็นเจ้าของ ไปยังตู้นิรภัยใหม่ ตู้นิรภัยเดิมจะไม่ถูกแตะต้อง",
+        "description": "Radio option hint: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_json_label": {
+        "message": "ดาวน์โหลดไฟล์ส่งออก JSON ของ Passman",
+        "description": "Radio option label: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_json_hint": {
+        "message": "สร้างไฟล์ส่งออก JSON แบบดั้งเดิมของ Passman จากข้อมูลประจำตัวที่กู้คืนได้และที่ปกติเพื่อให้ดาวน์โหลด ไม่มีการอัปโหลด และตู้นิรภัยเดิมจะไม่ถูกแตะต้อง",
+        "description": "Radio option hint: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_in_place_label": {
+        "message": "ซ่อมแซมในตู้เดิม",
+        "description": "Radio option label: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_destination_in_place_hint": {
+        "message": "เข้ารหัสใหม่และเขียนทับข้อมูลประจำตัวที่เลือกในตู้นิรภัยเดิมโดยตรง การดำเนินการนี้จะเปลี่ยนข้อมูลที่มีอยู่และไม่สามารถยกเลิกได้",
+        "description": "Radio option hint: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_in_place_nothing_to_repair": {
+        "message": "ไม่มีข้อมูลประจำตัวที่สแกนแล้วรายการใดซ่อมแซมในตู้เดิมได้ เลือกปลายทางอื่นเพื่อคัดลอกหรือส่งออก หรือสแกนอีกครั้งด้วยรหัสผ่านอื่น",
+        "description": "Shown when in-place repair is selected but the scan found no repairable credentials, while the destination radios stay available"
+    },
+    "vault_recovery_new_vault_name_label": {
+        "message": "ชื่อตู้นิรภัยใหม่",
+        "description": "Label for the name field of the vault created by the new-vault recovery destination"
+    },
+    "vault_recovery_new_vault_name_required": {
+        "message": "ป้อนชื่อสำหรับตู้นิรภัยใหม่",
+        "description": "Validation error when the new vault name is empty"
+    },
+    "vault_recovery_include_healthy_label": {
+        "message": "รวมข้อมูลประจำตัวที่ปกติอยู่แล้วด้วย",
+        "description": "Checkbox label to also copy/export credentials that are already fine, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_include_healthy_hint": {
+        "message": "เมื่อเปิดใช้ ข้อมูลประจำตัวที่ถอดรหัสได้ถูกต้องอยู่แล้วจะถูกคัดลอกด้วย ผลลัพธ์จึงเป็นชุดทดแทนที่ครบถ้วนใช้งานได้ ไม่ใช่เฉพาะส่วนที่เสียหาย",
+        "description": "Hint below the include-healthy-credentials checkbox"
+    },
+    "vault_recovery_write_warning_new_vault": {
+        "message": "การดำเนินการนี้จะสร้างตู้นิรภัยใหม่บนเซิร์ฟเวอร์ Passman ของคุณ และอัปโหลดข้อมูลประจำตัวที่คัดลอกไปไว้ในตู้นั้น ไม่สามารถยกเลิกได้",
+        "description": "Pinned safety warning shown before creating a new vault in the vault recovery tool"
+    },
+    "vault_recovery_write_warning_json": {
+        "message": "การดำเนินการนี้สร้างเฉพาะไฟล์ให้ดาวน์โหลดในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลด และตู้นิรภัยเดิมไม่เปลี่ยนแปลง",
+        "description": "Pinned safety warning shown before downloading a Passman JSON export in the vault recovery tool"
+    },
+    "vault_recovery_create_vault_button": {
+        "message": "สร้างตู้นิรภัยใหม่",
+        "description": "Button to create a new vault and copy the selected credentials into it"
+    },
+    "vault_recovery_download_json_button": {
+        "message": "ดาวน์โหลดไฟล์ส่งออก JSON",
+        "description": "Button to build and download a Passman JSON export of the selected credentials"
+    },
+    "vault_recovery_repair_confirm_new_vault": {
+        "message": "การดำเนินการนี้จะสร้างตู้นิรภัยใหม่ชื่อ \"$NAME$\" บนเซิร์ฟเวอร์ Passman ของคุณ และอัปโหลดข้อมูลประจำตัวที่คัดลอกไปไว้ในตู้นั้น ต้องการดำเนินการต่อหรือไม่",
+        "description": "Confirmation dialog before a non-dry-run new-vault copy"
+    },
+    "vault_recovery_created_vault_success": {
+        "message": "สร้างตู้นิรภัยใหม่ \"$NAME$\" แล้ว คุณเลือกเป็นตู้นิรภัยเริ่มต้นได้จากการตั้งค่าส่วนขยาย",
+        "description": "Shown after a successful new-vault copy in the vault recovery tool"
+    },
+    "vault_recovery_json_downloaded_hint": {
+        "message": "ดาวน์โหลดไฟล์ส่งออก JSON ของ Passman แล้ว",
+        "description": "Shown after a successful Passman JSON export download in the vault recovery tool"
+    },
+    "vault_recovery_shared_with_us_hint": {
+        "message": "หากเลือกรายการนี้ จะคัดลอกเป็นข้อมูลประจำตัวใหม่ที่คุณเป็นเจ้าของไปยังปลายทาง การแชร์เดิมจะไม่ถูกแตะต้อง",
+        "description": "Hint next to a shared-with-us credential explaining that selecting it copies it as owned, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_file_status_ok": {
+        "message": "ปกติ",
+        "description": "Vault recovery file blob status: already on the preferred key"
+    },
+    "vault_recovery_file_status_needs_rewrap": {
+        "message": "ต้องเข้ารหัสใหม่",
+        "description": "Vault recovery file blob status: decrypts with a non-preferred key"
+    },
+    "vault_recovery_file_status_broken": {
+        "message": "เสียหาย",
+        "description": "Vault recovery file blob status: no candidate key decrypts this file"
+    },
+    "vault_recovery_skip_deleted": {
+        "message": "ข้ามข้อมูลประจำตัวที่ถูกลบ",
+        "description": "Checkbox label to skip deleted credentials during the vault recovery scan"
+    },
+    "vault_recovery_config_changed_hint": {
+        "message": "รหัสผ่านตู้นิรภัยหรือตัวเลือกมีการเปลี่ยนแปลงหลังการสแกนครั้งนี้ กด 'สแกนตู้นิรภัย' อีกครั้งก่อนซ่อมแซมหรือคัดลอก",
+        "description": "Shown when the scanned report no longer matches the current password/skip-deleted configuration, in the vault recovery tool"
+    },
+    "vault_recovery_apply_disabled_hint": {
+        "message": "สแกนตู้นิรภัยด้วยรหัสผ่านปัจจุบันก่อนซ่อมแซมหรือคัดลอก",
+        "description": "Shown under the destination controls while no dry run matching the current configuration exists yet"
+    },
+    "vault_recovery_dry_run_item_failed": {
+        "message": "การทดลองรันไม่ผ่าน: $ERROR$",
+        "description": "Per-credential error note from the dry-run preview in the vault recovery tool"
+    },
+    "vault_recovery_scan_results_collapsed_hint": {
+        "message": "ซ่อนผลการสแกนเพื่อประหยัดพื้นที่ สแกนตู้นิรภัยอีกครั้งเพื่อดู หรือเลือกแสดงด้วยตนเอง",
+        "description": "Shown instead of the scan results card after a repair/copy was applied, in the vault recovery tool"
+    },
+    "vault_recovery_show_scan_results": {
+        "message": "แสดงผลการสแกน",
+        "description": "Button to manually re-expand the collapsed scan results card in the vault recovery tool"
+    },
+    "vault_recovery_hide_scan_results": {
+        "message": "ซ่อน",
+        "description": "Button to manually collapse the scan results card in the vault recovery tool"
+    },
+    "vault_recovery_working_on_vault": {
+        "message": "กำลังทำงานกับตู้นิรภัย: $NAME$",
+        "description": "Shown at the top of the vault recovery tool to indicate which vault is being scanned/repaired"
+    },
+    "vault_recovery_progress_working": {
+        "message": "กำลังดำเนินการ…",
+        "description": "Fallback progress label in the vault recovery tool while a scan/repair step has not reported a stage yet"
+    },
+    "vault_recovery_stage_loading": {
+        "message": "กำลังโหลดตู้นิรภัยจากเซิร์ฟเวอร์",
+        "description": "Vault recovery progress stage: fetching the full vault, before any decrypt/probe step starts"
+    },
+    "vault_recovery_stage_credentials": {
+        "message": "กำลังสแกนข้อมูลประจำตัว",
+        "description": "Vault recovery progress stage: scanning credential ciphertext"
+    },
+    "vault_recovery_stage_files": {
+        "message": "กำลังตรวจสอบไฟล์",
+        "description": "Vault recovery progress stage: probing file blobs"
+    },
+    "vault_recovery_stage_repair": {
+        "message": "กำลังซ่อมแซม",
+        "description": "Vault recovery progress stage: applying in-place repairs"
+    },
+    "vault_recovery_stage_materialize": {
+        "message": "กำลังเตรียมข้อมูลประจำตัว",
+        "description": "Vault recovery progress stage: decrypting credentials/files for a copy destination"
+    },
+    "vault_recovery_stage_write": {
+        "message": "การเขียนข้อมูล",
+        "description": "Vault recovery progress stage: creating the new vault / uploading copied credentials"
+    },
+    "extName": {
+        "message": "Passman",
+        "description": "Extension name"
+    }
+}
