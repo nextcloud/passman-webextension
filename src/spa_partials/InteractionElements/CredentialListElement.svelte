@@ -44,6 +44,9 @@
         acl: decryptedPartialCredentialData.is_shared_with_others ?? false,
         shared_key: decryptedPartialCredentialData.is_shared_with_me ?? false
     } as unknown as Credential);
+    const usernameLikeValue = $derived(
+        decryptedPartialCredentialData.username || decryptedPartialCredentialData.email
+    );
     const hasOtp = $derived(
         decryptedPartialCredentialData.otp != null && decryptedPartialCredentialData.otp !== ''
     );
@@ -78,7 +81,6 @@
                     {decryptedPartialCredentialData.label}
                 </span>
                 <span class="flex items-center gap-1 text-gray-400">
-                    {const usernameLikeValue = decryptedPartialCredentialData.username || decryptedPartialCredentialData.email}
                     {#if usernameLikeValue}
                         <span class="truncate" title={usernameLikeValue}>
                             {usernameLikeValue}
