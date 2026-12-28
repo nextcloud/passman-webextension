@@ -190,6 +190,7 @@ export class DoorhangerService {
     /**
      * Resolve add/update offer for a pending credential against URL-matched vault entries.
      * Always checks all synced vaults, independent of the vault scope setting, to not offer already stored credentials.
+     * Vaults that could not be loaded are part of the offer, since they may contain the login as well.
      * Returns show:false when locked or when an identical perfect match already exists.
      */
     public static resolveOffer = async (pending: PendingDoorhangerCredential): Promise<DoorhangerOffer> => {
@@ -205,6 +206,7 @@ export class DoorhangerService {
         }
 
         let urlMatchedCredentials: DecryptedPartialCredentialData[] = [];
+        let uncheckedVaultNames: string[] = [];
 
         try {
             const credentialsResponse = await sendMessage('getPartiallyDecryptedFilteredCredentialsList', {
@@ -213,6 +215,8 @@ export class DoorhangerService {
                 getCachedIfPossible: true,
                 vaults: 'all'
             });
+            // also set if no vault could be loaded at all
+            uncheckedVaultNames = credentialsResponse.failedVaults.map((failedVault) => failedVault.vaultName);
             if (credentialsResponse.status) {
                 urlMatchedCredentials = credentialsResponse.decryptedPartialCredentialData;
                 DoorhangerService.onUrlMatchedCredentialsCallback?.(urlMatchedCredentials);
@@ -221,7 +225,7 @@ export class DoorhangerService {
             logger.error('[Doorhanger] getPartiallyDecryptedFilteredCredentialsList failed', error);
         }
 
-        return DoorhangerMatchService.resolveOffer(pending, urlMatchedCredentials);
+        return DoorhangerMatchService.resolveOffer(pending, urlMatchedCredentials, uncheckedVaultNames);
     }
 
     public static getSettings = async (): Promise<DoorhangerSettings> => {

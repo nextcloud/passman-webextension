@@ -63,6 +63,18 @@
     const hasUpdateCandidates = $derived(offer.updateCandidates.length > 0);
     const isUpdateMode = $derived(hasUpdateCandidates && !saveAsNew);
     const showVaultSelect = $derived(!isUpdateMode && vaults.length > 1);
+    /** Only relevant for saving a new credential, an update always targets an existing one. */
+    const uncheckedVaultsWarning = $derived(
+        !isUpdateMode && offer.uncheckedVaultNames.length > 0
+            ? i18n.getMessage("doorhanger_unchecked_vaults", [offer.uncheckedVaultNames.join(", ")])
+            : ""
+    );
+    /** Vaults that are not in the uncheckedVaultNames list, when being in insert mode; contains all vaults when being in update mode. */
+    const vaultsWithoutUnchecked = $derived(
+        isUpdateMode
+            ? vaults
+            : vaults.filter((vault) => !offer.uncheckedVaultNames.includes(vault.name))
+    );
     const title = $derived(
         isUpdateMode
             ? i18n.getMessage("doorhanger_update_title")
@@ -184,10 +196,14 @@
                     aria-label={i18n.getMessage("select_vault")}
                     title={i18n.getMessage("select_vault")}
                 >
-                    {#each vaults as vault (vault.guid)}
+                    {#each vaultsWithoutUnchecked as vault (vault.guid)}
                         <option value={vault.guid}>{vault.name}</option>
                     {/each}
                 </select>
+            {/if}
+
+            {#if uncheckedVaultsWarning}
+                <p class="doorhanger-warning" title={uncheckedVaultsWarning}>{uncheckedVaultsWarning}</p>
             {/if}
 
             {#if errorMessage}
@@ -295,10 +311,14 @@
                         bind:value={selectedVaultGuid}
                         disabled={isBusy}
                     >
-                        {#each vaults as vault (vault.guid)}
+                        {#each vaultsWithoutUnchecked as vault (vault.guid)}
                             <option value={vault.guid}>{vault.name}</option>
                         {/each}
                     </select>
+                {/if}
+
+                {#if uncheckedVaultsWarning}
+                    <p class="doorhanger-warning">{uncheckedVaultsWarning}</p>
                 {/if}
 
                 {#if errorMessage}

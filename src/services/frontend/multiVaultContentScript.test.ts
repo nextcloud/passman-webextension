@@ -168,6 +168,20 @@ describe("doorhanger", () => {
         }]);
     });
 
+    test("names the vaults that could not be checked, since they may already contain the login", async () => {
+        const failedVaults = [{ connectionId: "c", vaultGuid: "vault-Work", vaultName: "Work", reason: "wrong_password" }];
+        const uncheckedVaultNames = async (response: unknown) => {
+            responses.getPartiallyDecryptedFilteredCredentialsList = () => response;
+            const offer = await DoorhangerService.resolveOffer(pending);
+            return offer.show ? offer.uncheckedVaultNames : offer.reason;
+        };
+        expect(await uncheckedVaultNames(listResponse([], failedVaults))).toEqual(["Work"]);
+        expect(await uncheckedVaultNames({ ...listResponse([], failedVaults), status: false })).toEqual(["Work"]);
+        expect(await uncheckedVaultNames(listResponse([]))).toEqual([]);
+        // already stored in a vault that could be checked
+        expect(await uncheckedVaultNames(listResponse([credential("Main", "new")], failedVaults))).toBe("no_changes");
+    });
+
     test("adds to the selected vault, or to the default vault without a selection", async () => {
         const vaultRef = { connectionId: "c", vaultGuid: "vault-Work" };
         await DoorhangerService.addFromPending(pending, vaultRef);

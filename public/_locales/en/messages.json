@@ -1731,6 +1731,16 @@
     "message": "Untitled credential",
     "description": "Fallback label when a doorhanger update candidate has no label"
   },
+  "doorhanger_unchecked_vaults": {
+    "message": "This login may already be stored in vaults that could not be checked: $VAULT_NAMES$",
+    "description": "Doorhanger warning when offering to add a new credential while some vaults could not be loaded",
+    "placeholders": {
+      "vault_names": {
+        "content": "$1",
+        "example": "Work, Family"
+      }
+    }
+  },
   "doorhanger_settings": {
     "message": "Doorhanger",
     "description": "Extended settings section title for doorhanger appearance"
