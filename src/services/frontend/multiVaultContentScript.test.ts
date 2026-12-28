@@ -46,8 +46,8 @@ const pending: PendingDoorhangerCredential = {
     username: "me", password: "new", url: "https://x.test/login", label: "x.test", capturedAt: 1, originUrl: "https://x.test/login",
 };
 const requestsOf = (name: string) => requests.filter((request) => request.name === name).map((request) => request.data);
-const openPage = async () => {
-    PasswordPickerService.initPickerForPage(() => {}, () => {}, {
+const openPage = async (hidePicker = () => {}) => {
+    PasswordPickerService.initPickerForPage(() => {}, hidePicker, {
         enableDoorhanger: false, enablePasswordPicker: false, mergedPageRules: { autofillEnabled: true },
     } as any);
     await Bun.sleep(5);
@@ -107,6 +107,42 @@ describe("picker list", () => {
         await Bun.sleep(5);
         expect(PasswordPickerService.decryptedPartialCredentialData).toEqual([]);
         expect(fillFields).not.toHaveBeenCalled();
+    });
+});
+
+describe("reload after a change of the synced vaults", () => {
+    const vaultNames = () => PasswordPickerService.decryptedPartialCredentialData.map((item) => item.vaultName);
+
+    test("replaces the list and closes the picker, without filling in the form again", async () => {
+        const hidePicker = mock(() => {});
+        responses.getPartiallyDecryptedFilteredCredentialsList = () => listResponse([credential("Main"), credential("Work")]);
+        await openPage(hidePicker);
+        expect(vaultNames()).toEqual(["Main", "Work"]);
+
+        responses.getPartiallyDecryptedFilteredCredentialsList = () => listResponse([credential("Main")]);
+        await PasswordPickerService.reloadCredentials();
+        expect(vaultNames()).toEqual(["Main"]);
+        expect(hidePicker).toHaveBeenCalledTimes(1);
+        expect(fillFields).not.toHaveBeenCalled();
+    });
+
+    test("drops the old credentials even if they cannot be requested again", async () => {
+        await openPage();
+        expect(vaultNames()).toEqual(["Main"]);
+        responses.getPartiallyDecryptedFilteredCredentialsList = () => { throw new Error("no connection"); };
+        await PasswordPickerService.reloadCredentials();
+        expect(vaultNames()).toEqual([]);
+    });
+
+    test("also reloads an empty list, but requests nothing on pages that never needed it", async () => {
+        await PasswordPickerService.reloadCredentials();
+        expect(requestsOf("getPartiallyDecryptedFilteredCredentialsList")).toHaveLength(0);
+
+        responses.getPartiallyDecryptedFilteredCredentialsList = () => listResponse([]);
+        await openPage();
+        responses.getPartiallyDecryptedFilteredCredentialsList = () => listResponse([credential("Work")]);
+        await PasswordPickerService.reloadCredentials();
+        expect(vaultNames()).toEqual(["Work"]);
     });
 });
 

@@ -36,6 +36,8 @@ export class PasswordPickerService {
     private static credentialListIsIncomplete = false;
     /** Increased by every (re)load and reset of the credential list, to ignore outdated responses. */
     private static credentialListGeneration = 0;
+    /** True if the credential list has been requested for the current page, so not for pages without a login form. */
+    private static credentialListIsRequested = false;
     protected static modifiedInputElementsIconRemovalCallbacks: (() => void)[] = [];
 
     /**
@@ -142,6 +144,7 @@ export class PasswordPickerService {
      */
     private static loadCredentialsForPage = async (): Promise<boolean> => {
         const generation = ++PasswordPickerService.credentialListGeneration;
+        PasswordPickerService.credentialListIsRequested = true;
         try {
             const response = await sendMessage('getPartiallyDecryptedFilteredCredentialsList', {
                 filterText: window.location.href,
@@ -165,6 +168,23 @@ export class PasswordPickerService {
         PasswordPickerService.credentialListGeneration++;
         PasswordPickerService.decryptedPartialCredentialData = [];
         PasswordPickerService.credentialListIsIncomplete = false;
+        PasswordPickerService.credentialListIsRequested = false;
+    }
+
+    /**
+     * Drop the credentials of the current page and request them again (if they have been requested before),
+     * after the synced vaults or the vault scope have been changed.
+     * The old list is dropped first, so that removed credentials are gone even if the request fails.
+     * Does not autofill, since this also runs in tabs where the user may already have typed something into the form.
+     */
+    public static readonly reloadCredentials = async (): Promise<void> => {
+        const wasRequested = PasswordPickerService.credentialListIsRequested;
+        PasswordPickerService.resetCredentials();
+        // an open picker keeps its own copy of the credentials until it is opened again
+        PasswordPickerService.hidePicker();
+        if (wasRequested) {
+            await PasswordPickerService.loadCredentialsForPage();
+        }
     }
 
     /**

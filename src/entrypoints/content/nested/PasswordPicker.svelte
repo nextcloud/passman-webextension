@@ -127,6 +127,7 @@
     // this is injected and executed on every page / tab load
     onMount(() => {
         RemoteCallableFunctions.setReloadPickerCallback(loadPickerForCurrentTab);
+        RemoteCallableFunctions.setReloadCredentialsCallback(PasswordPickerService.reloadCredentials);
 
         document.addEventListener('visibilitychange', function (event) {
             if (!document.hidden && !extensionIsUnlocked) {

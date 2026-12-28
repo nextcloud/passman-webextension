@@ -23,6 +23,7 @@ const menuClickListeners: ((info: { menuItemId: string }, tab?: unknown) => Prom
 const sentToContentScript = mock(async (_name: string, _data: any, _tabId?: number) => {});
 const setBadgeText = mock(async (_details: { text: string }) => {});
 let client: any = null;
+let openTabs: { id?: number; url: string }[] = [];
 
 mock.module("webextension-polyfill", () => {
     const action = { setBadgeText, setBadgeBackgroundColor: async () => {}, setTitle: async () => {} };
@@ -31,7 +32,7 @@ mock.module("webextension-polyfill", () => {
             action,
             browserAction: action,
             i18n: { getMessage: (key: string) => key },
-            tabs: { get: async (id: number) => ({ id, active: true, url: "https://x.test/login" }), query: async () => [] },
+            tabs: { get: async (id: number) => ({ id, active: true, url: "https://x.test/login" }), query: async () => openTabs },
             contextMenus: {
                 create: ({ id, title }: { id: string; title: string }) => menuItems.set(id, title),
                 remove: (id: string) => menuItems.delete(id),
@@ -48,7 +49,7 @@ mock.module("~/entrypoints/background/messaging", () => ({
 }));
 mock.module("~/entrypoints/content/remoteCallableFunctions", () => ({
     RemoteCallableFunctions: { remoteFunctionCallMessageName: "remoteFunctionCall" },
-    RemoteCallableFunctionNames: { copyText: "copyText", enterLoginDetails: "enterLoginDetails", reloadPicker: "reloadPicker" },
+    RemoteCallableFunctionNames: { copyText: "copyText", enterLoginDetails: "enterLoginDetails", reloadPicker: "reloadPicker", reloadCredentials: "reloadCredentials" },
 }));
 mock.module("~/services/ConsoleLoggingService", () => ({ default: { refreshLogLevel: async () => {} }, logger: silentLogger }));
 mock.module("~/services/ExtensionAutoUnlockService", () => ({ default: {} }));
@@ -129,6 +130,7 @@ const labels = (response: GetCredentialsListMessagingResponse) =>
 beforeEach(async () => {
     secureData.clear();
     menuItems.clear();
+    openTabs = [];
     sentToContentScript.mockClear();
     setBadgeText.mockClear();
     patchedCredentials = [];
@@ -336,6 +338,22 @@ describe("synced vault settings", () => {
 
         expect((await update({ action: "setScope", scope: "default" })).status).toBe(true);
         expect(labels(await list())).toEqual(["Work: Work-user"]);
+    });
+
+    test("a successful change reloads the credentials in all tabs, even if some of them have no content script", async () => {
+        openTabs = [{ id: 1, url: "chrome://extensions" }, { url: "about:blank" }, { id: 2, url: "https://x.test/login" }];
+        sentToContentScript.mockImplementationOnce(async () => { throw new Error("no receiver"); });
+        const reloadedTabs = () => sentToContentScript.mock.calls
+            .filter(([, data]) => data.method === "reloadCredentials")
+            .map(([, , tabId]) => tabId);
+
+        await update({ action: "upsert", guid: "vault-b", password: "wrong" });
+        await Bun.sleep(5);
+        expect(reloadedTabs()).toEqual([]);
+
+        await update({ action: "remove", guid: "vault-b" });
+        await Bun.sleep(5);
+        expect(reloadedTabs()).toEqual([1, 2]);
     });
 
     test("selecting an additional vault in the default vault form keeps the previous default vault synced", async () => {

@@ -3,6 +3,7 @@ import ServerConnectionDirectoryService from "~/services/ServerConnectionDirecto
 import SyncedVaultService from "~/services/SyncedVaultService";
 import ExtensionSettingsService, { ExtensionSettingsOptions, type VaultScope } from "~/services/ExtensionSettingsService";
 import { ExtensionBadgeService } from "~/services/backend/ExtensionBadgeService";
+import ContentScriptService from "~/services/backend/ContentScriptService";
 import { onMessage } from '../messaging';
 import { i18n } from "~/lib/i18n";
 import { logger } from "~/services/ConsoleLoggingService";
@@ -82,6 +83,8 @@ onMessage('updateSyncedVaults', async (message) => {
     if (errorMessage === null) {
         // the amount of matching credentials depends on the vaults in scope
         ExtensionBadgeService.updateAllTabsIcon();
+        // and so do the credentials that are already loaded in open tabs
+        void ContentScriptService.reloadCredentialsInAllTabs();
     }
     return { status: errorMessage === null, errorMessage };
 });
