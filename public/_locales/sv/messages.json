@@ -164,7 +164,7 @@
         "description": "Detected new login"
     },
     "detected_changed_login": {
-        "message": "Ändrat lösenord upptäckt för användaren",
+        "message": "Ändrat lösenord identifierades för användaren",
         "description": "Detected changed password for user"
     },
     "browser_action_title_login": {
@@ -176,7 +176,7 @@
         "description": "Browser extension title when the extension is locked"
     },
     "detected_changed_url": {
-        "message": "Ändrad URL upptäcktes för",
+        "message": "Ändrad URL identifierades för",
         "description": "Detected changed URL for"
     },
     "edit_credential": {
@@ -236,7 +236,7 @@
         "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
-        "message": "Aktivera automatisk ifyllning av formulär (vid en enda tydlig matchning)",
+        "message": "Aktivera automatisk ifyllning av formulär (vid en enda matchande inloggningsuppgift)",
         "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
     },
     "enable_autosubmit": {
@@ -896,11 +896,11 @@
         "description": "Select option label for inheriting from global settings"
     },
     "page_rules_force_enable": {
-        "message": "Tvinga till aktivering",
+        "message": "Tvinga aktivering",
         "description": "Select option label for forcing setting to enabled"
     },
     "page_rules_force_disable": {
-        "message": "Tvinga till inaktivering",
+        "message": "Tvinga inaktivering",
         "description": "Select option label for forcing setting to disabled"
     },
     "page_rules_selected_rule": {
@@ -1108,7 +1108,7 @@
         "description": "Error toast when removing a server connection fails"
     },
     "setup_dev_warning": {
-        "message": "Den här versionen är fortfarande under aktiv utveckling, så allt är inte helt polerat.$BR$Hittat ett fel? Öppna gärna ett ärende på $LINK_START$GitHub$LINK_END$.",
+        "message": "Den här omskrivningen är fortfarande under aktiv utveckling. Räkna med vissa problem.$BR$Hittat ett fel? Öppna gärna ett ärende på $LINK_START$GitHub$LINK_END$.",
         "description": "Development warning shown on the setup welcome screen"
     },
     "set_extension_unlock_password": {
@@ -1340,7 +1340,7 @@
         "description": "Error when credential deletion fails"
     },
     "password_strength_poor": {
-        "message": "mycket svagt",
+        "message": "svagt",
         "description": "Password strength meter label"
     },
     "password_strength_weak": {
@@ -1524,7 +1524,7 @@
         "description": "Label for doorhanger layout dropdown"
     },
     "doorhanger_layout_description": {
-        "message": "Kortet visas i ett hörn. Översta raden är en banderoll som täcker hela sidans bredd.",
+        "message": "Kortet flyter i ett hörn. Översta raden är en banner som täcker hela sidans bredd.",
         "description": "Help text for doorhanger layout setting"
     },
     "doorhanger_layout_card": {
@@ -1720,7 +1720,7 @@
         "description": "Vault recovery credential status: no candidate key decrypts the credential"
     },
     "vault_recovery_status_skipped": {
-        "message": "Ej kontrollerad",
+        "message": "Överhoppad",
         "description": "Vault recovery credential status: not evaluated (e.g. deleted or without probeable fields)"
     },
     "vault_recovery_kind_owned": {
@@ -1820,7 +1820,7 @@
         "description": "Explanation shown next to the vault recovery entry point on the credential list decrypt-failure error"
     },
     "vault_recovery_skipped_encryption_hint": {
-        "message": "$COUNT$ inloggningsuppgifter med dekrypteringsfel har hittats och utelämnats från listan. Valvåterställningen kan undersöka valvet.",
+        "message": "$COUNT$ inloggningsuppgifter med dekrypteringsfel har hittats och utelämnats från listan. Verktyget för valvåterställning kan undersöka valvet.",
         "description": "Notice on the credential list when some credentials were skipped after an encryption error"
     },
     "vault_recovery_malformed_list_hint": {
