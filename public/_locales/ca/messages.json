@@ -1,6 +1,6 @@
 {
     "extDescription": {
-        "message": "Passman - El gestor de contrasenyes per a NextCloud / ownCloud",
+        "message": "Passman: el gestor de contrasenyes per al Nextcloud",
         "description": "Extension description"
     },
     "search_for": {
@@ -15,9 +15,9 @@
         "message": "No s'han trobat credencials",
         "description": "No credentials found for the current site"
     },
-    "notes": {
-        "message": "Notes",
-        "description": "No credentials found for the current site"
+    "description": {
+        "message": "Descripció",
+        "description": "Credential notes / description"
     },
     "invalid_response_from_server": {
         "message": "Resposta no vàlida del servidor: [$STATUS_CODE$] $STATUS_TEXT$",
@@ -31,9 +31,21 @@
         "message": "Desa el lloc",
         "description": "Save site"
     },
+    "generator": {
+        "message": "Generador",
+        "description": "Password generator menu entry"
+    },
     "password_generator": {
         "message": "Generador de contrasenyes",
         "description": "Password generator"
+    },
+    "password_generation_settings": {
+        "message": "Paràmetres de generació de contrasenyes",
+        "description": "Settings for the password generator"
+    },
+    "toggle_extended_password_settings": {
+        "message": "Mostra o amaga els paràmetres avançats de la contrasenya",
+        "description": "Toggle extended password settings"
     },
     "generate_password": {
         "message": "Genera contrasenya",
@@ -71,6 +83,22 @@
         "message": "Requereix cada tipus de caràcter",
         "description": "Require every character type"
     },
+    "use_uppercase": {
+        "message": "Utilitza lletres majúscules",
+        "description": "Use uppercase letters"
+    },
+    "use_lowercase": {
+        "message": "Utilitza lletres minúscules",
+        "description": "Use lowercase letters"
+    },
+    "use_digits": {
+        "message": "Utilitza dígits",
+        "description": "Use digits"
+    },
+    "use_special_chars": {
+        "message": "Utilitza caràcters especials",
+        "description": "Use special characters"
+    },
     "add_account": {
         "message": "Afegeix compte",
         "description": "Add account"
@@ -95,13 +123,33 @@
         "message": "Afegeix",
         "description": "Add"
     },
+    "credential_changed": {
+        "message": "Credencial modificada",
+        "description": "Credential changed"
+    },
     "credential_created": {
         "message": "S'ha creat una credencial",
         "description": "Credential created"
     },
+    "credentials_expires": {
+        "message": "Caducitat de la credencial",
+        "description": "Credential expires"
+    },
+    "expire_date": {
+        "message": "Data de caducitat",
+        "description": "Credential password expiration date"
+    },
+    "no_expire_date": {
+        "message": "No s'ha definit cap data de caducitat",
+        "description": "No expiration date set for the credential password"
+    },
     "url": {
         "message": "URL",
         "description": "URL"
+    },
+    "tags": {
+        "message": "Etiquetes",
+        "description": "Tags"
     },
     "password": {
         "message": "Contrasenya",
@@ -131,41 +179,65 @@
         "message": "S'ha detectat l'URL canviat per a",
         "description": "Detected changed URL for"
     },
+    "edit_credential": {
+        "message": "Edita la credencial",
+        "description": "Edit credential button label for the edit credential page"
+    },
+    "create_new_credential": {
+        "message": "Crea una credencial nova",
+        "description": "Create new credential button label for the new credential page"
+    },
     "credential": {
-        "message": "credencial",
-        "description": "credential"
+        "message": "Credencial",
+        "description": "Credential singular form"
     },
     "credentials": {
-        "message": "credencials",
-        "description": "credentials"
+        "message": "Credencials",
+        "description": "Credentials menu item label"
+    },
+    "compromised_notice": {
+        "message": "Aquesta contrasenya està compromesa. Només podeu treure aquest avís canviant la contrasenya.",
+        "description": "Credential compromised notice"
+    },
+    "mark_compromised": {
+        "message": "Marca com a compromesa",
+        "description": "Mark credential password as compromised"
     },
     "refresh_timer": {
-        "message": "Actualitza el temporitzador [s]",
+        "message": "Temporitzador d'actualització [s]",
         "description": "Password"
+    },
+    "website_credential_filter_options": {
+        "message": "Opcions del filtre de credencials per lloc web",
+        "description": "Label for the settings section about modifying default credential matching behavior for all websites"
     },
     "ignore_protocol": {
         "message": "Ignora el protocol per a la concordança de llocs",
-        "description": "Ignore protocol for site matching"
+        "description": "Checkbox label for ignoring the url protocol when matching credentials to websites"
     },
     "ignore_subdomain": {
         "message": "Ignora el subdomini per a la concordança de lloc",
-        "description": "Password"
+        "description": "Checkbox label for ignoring the url subdomain when matching credentials to websites"
     },
     "ignore_port": {
         "message": "Ignora el port per a la concordança de llocs",
-        "description": "Ignore port for site matching"
+        "description": "Checkbox label for ignoring the url port when matching credentials to websites"
     },
     "http_warning": {
-        "message": "Esteu fent servir HTTP! Les credencials d'inici de sessió es publicaran en text pla. Les vostres credencials de Passman segueixen xifrades.",
+        "message": "Esteu fent servir HTTP! Les credencials d'inici de sessió s'enviaran en text pla. Les vostres credencials de Passman segueixen xifrades.",
         "description": "Warning for http connections"
     },
     "ignore_path": {
         "message": "Ignora la ruta d'accés per a la concordança de lloc",
-        "description": "Ignore path for site matching"
+        "description": "Checkbox label for ignoring the url path when matching credentials to websites"
+    },
+    "ignore_page": {
+        "message": "Ignora aquesta pàgina en suggerir credencials",
+        "description": "Checkbox label for ignoring a specific page when suggesting credentials in the password picker"
     },
     "enable_autofill": {
-        "message": "Activa l'emplenament automàtic del formulari",
-        "description": "Disable auto fill of forms"
+        "message": "Activa l'emplenament automàtic de formularis (quan només coincideix una credencial)",
+        "description": "Enable auto fill of forms, but only if it is a clear credential match for the current page"
     },
     "enable_autosubmit": {
         "message": "Activa l'enviament automàtic del formulari després de seleccionar el compte",
@@ -184,8 +256,8 @@
         "description": "Disable auto fill of forms"
     },
     "enable_password_picker": {
-        "message": "Activa el selector de contrasenya",
-        "description": "Disable password picker"
+        "message": "Activa la capa superposada del selector de contrasenyes per seleccionar contrasenyes i emplenar formularis",
+        "description": "Setting label for whether to enable the password picker in-page-overlay for selecting passwords / filling forms"
     },
     "password_picker_gotolist": {
         "message": "Quan es troba una contrasenya, ves a la llista en lloc d'anar a la darrera pestanya activa",
@@ -219,6 +291,18 @@
         "message": "Credencial actualitzada",
         "description": "updated, lowercase"
     },
+    "credential_update_error": {
+        "message": "S'ha produït un error en actualitzar la credencial",
+        "description": "An error occurred while updating the credential"
+    },
+    "credential_create_error": {
+        "message": "S'ha produït un error en crear la credencial",
+        "description": "An error occurred while creating the credential"
+    },
+    "open_options_page": {
+        "message": "Obre la pàgina d'opcions",
+        "description": "Open options page button label for the browser extension options page"
+    },
     "site_ignored": {
         "message": "S'ha ignorat el lloc",
         "description": "Site ignored"
@@ -244,7 +328,7 @@
         "description": "Search credentials"
     },
     "welcome_to_passman": {
-        "message": "Benvingut a l'extensió web del Passman",
+        "message": "Us donem la benvinguda a l'extensió web de Passman",
         "description": "Intro at the setup"
     },
     "server_url": {
@@ -253,11 +337,11 @@
     },
     "begin": {
         "message": "Comencem!",
-        "description": "Let's begin!"
+        "description": "Primary CTA on the setup welcome screen"
     },
     "intro_text": {
-        "message": "Aquest assistent us guiarà a través de les passes per configurar l'extensió i mantenir totes les contrasenyes sincronitzades.",
-        "description": "Cancel"
+        "message": "Les vostres contrasenyes del Nextcloud, a punt al navegador. Una configuració breu connecta aquesta extensió amb la vostra cripta de Passman.",
+        "description": "Supporting sentence under the setup welcome title"
     },
     "cancel": {
         "message": "Cancel·la",
@@ -268,15 +352,15 @@
         "description": "Default vault"
     },
     "default_vault_desc": {
-        "message": "Selecciona la cripta que voleu mantenir sincronitzada amb el navegador web.",
-        "description": "Select the vault that you want to keep in sync with the webbrowser."
+        "message": "Seleccioneu la cripta que voleu mantenir sincronitzada amb el navegador web.",
+        "description": "Select the vault that you want to keep in sync with the web browser."
     },
     "enter_master_password": {
         "message": "Introduïu la contrasenya mestra",
         "description": "Enter master password"
     },
     "enter_master_password_desc": {
-        "message": "Aquesta contrasenya es farà servir per xifrar tota la vostra configuració a l'extensió. Podeu triar desar aquesta contrasenya localment, però es desarà en TEXT PLA.",
+        "message": "Aquesta contrasenya es farà servir per a xifrar tota la configuració de l'extensió. Podeu desar-la localment, però es desarà en TEXT PLA.",
         "description": "Enter master password"
     },
     "remember_master_password": {
@@ -295,9 +379,41 @@
         "message": "Camps personalitzats",
         "description": "Custom fields"
     },
+    "custom_fields_types_text": {
+        "message": "Text",
+        "description": "Custom field type text"
+    },
+    "custom_fields_types_password": {
+        "message": "Password",
+        "description": "Custom field type password"
+    },
+    "custom_fields_types_file": {
+        "message": "File",
+        "description": "Custom field type file"
+    },
+    "custom_fields_header_add": {
+        "message": "Afegeix un camp",
+        "description": "Custom field add"
+    },
+    "custom_fields_header_label": {
+        "message": "Etiqueta del camp",
+        "description": "Custom field label"
+    },
+    "custom_fields_header_value": {
+        "message": "Valor del camp",
+        "description": "Custom field value"
+    },
+    "custom_fields_header_type": {
+        "message": "Tipus de camp",
+        "description": "Custom field type"
+    },
+    "custom_fields_error_no_file_selected": {
+        "message": "No s'ha seleccionat cap fitxer",
+        "description": "Custom field no file selected"
+    },
     "general": {
         "message": "General",
-        "description": "Custom fields"
+        "description": "Credential edit general section"
     },
     "value": {
         "message": "Valor",
@@ -419,6 +535,42 @@
         "message": "OTP",
         "description": "One time password"
     },
+    "otp_configuration_invalid": {
+        "message": "La configuració de l'OTP no és vàlida",
+        "description": "Invalid one time password configuration"
+    },
+    "otp_secret": {
+        "message": "Secret de l'OTP",
+        "description": "OTP secret"
+    },
+    "otp_clear_all": {
+        "message": "Esborra la configuració de l'OTP",
+        "description": "Clear OTP configuration"
+    },
+    "issuer": {
+        "message": "Emissor",
+        "description": "OTP issuer"
+    },
+    "type": {
+        "message": "Type",
+        "description": "OTP type"
+    },
+    "digits": {
+        "message": "Dígits",
+        "description": "OTP digits"
+    },
+    "period": {
+        "message": "Període",
+        "description": "OTP period"
+    },
+    "algorithm": {
+        "message": "Algorisme",
+        "description": "OTP algorithm"
+    },
+    "files": {
+        "message": "Fitxers",
+        "description": "Credential files"
+    },
     "settings": {
         "message": "Paràmetres",
         "description": "Settings"
@@ -443,9 +595,17 @@
         "message": "Cerca",
         "description": "Search"
     },
+    "type_to_search": {
+        "message": "Escriviu per a cercar",
+        "description": "Type to search placeholder for the search input"
+    },
     "credential_deleted": {
         "message": "Credencial suprimida",
         "description": "Credential deleted"
+    },
+    "mark_credential_deleted": {
+        "message": "Marca la credencial com a suprimida",
+        "description": "Mark credential as deleted button label"
     },
     "select_password_picker_default_tab": {
         "message": "Quan el selector de contrasenyes no pugui trobar cap credencial, anirà a:",
@@ -467,12 +627,16 @@
         "message": "Reinicia l'extensió",
         "description": "Search"
     },
+    "reset_settings": {
+        "message": "Restableix els paràmetres",
+        "description": "Reset settings button label"
+    },
     "iam_sure": {
         "message": "Sí, n'estic segur!",
         "description": "Search"
     },
     "edit_insufficient_permissions": {
-        "message": "No teniu permisos per editar aquesta credencial.",
+        "message": "No teniu permisos per a editar aquesta credencial.",
         "description": "You don't have permissions to edit this credential."
     },
     "invalid_server_settings": {
@@ -484,7 +648,7 @@
         "description": "Refresh the credential list"
     },
     "donate_button_title": {
-        "message": "El desenvolupament depèn de les donacions, si us plau, doneu-nos suport",
+        "message": "El desenvolupament depèn de les donacions. Doneu-nos suport",
         "description": "Title on the PayPal button"
     },
     "lock_extension": {
@@ -501,7 +665,11 @@
     },
     "unlock": {
         "message": "Desbloca",
-        "description": "Unlock"
+        "description": "Unlock button label"
+    },
+    "unlock_without_refresh": {
+        "message": "Desbloca sense actualitzar",
+        "description": "Unlock without refresh button label"
     },
     "credentials_found_for_site": {
         "message": "Hem trobat $AMOUNT$ credencials per a aquest lloc",
@@ -534,6 +702,1282 @@
     "text": {
         "message": "text",
         "description": "To describe a textual input field"
+    },
+    "copy_to_clipboard": {
+        "message": "Copia $FIELDNAME$ al porta-retalls",
+        "description": "Copy to clipboard"
+    },
+    "files_upload_box_text": {
+        "message": "$START_HTML_TAG$Feu clic per pujar$END_HTML_TAG$ o arrossegueu i deixeu anar",
+        "description": "Text shown in the drag and drop upload box"
+    },
+    "files_any_type_info": {
+        "message": "Qualsevol tipus de fitxer",
+        "description": "File type info shown in the drag and drop upload box"
+    },
+    "files_upload_succeeded": {
+        "message": "S'ha pujat el fitxer",
+        "description": "Shown when a file has been successfully uploaded"
+    },
+    "files_upload_failed": {
+        "message": "No s'ha pogut pujar el fitxer",
+        "description": "Shown when a file upload has failed"
+    },
+    "files_deletion_succeeded": {
+        "message": "S'ha suprimit el fitxer",
+        "description": "Shown when a file has been successfully deleted"
+    },
+    "files_deletion_failed": {
+        "message": "No s'ha pogut suprimir el fitxer",
+        "description": "Shown when a file deletion has failed"
+    },
+    "files_header_name": {
+        "message": "Nom de l'arxiu",
+        "description": "Column header for file name in files table"
+    },
+    "files_header_created": {
+        "message": "Data de creació",
+        "description": "Column header for creation date in files table"
+    },
+    "files_header_size": {
+        "message": "Mida",
+        "description": "Column header for file size in files table"
+    },
+    "error_file_upload_popup": {
+        "message": "La finestra emergent no permet pujar fitxers.",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "error_file_upload_popup_2": {
+        "message": "Per afegir fitxers, utilitzeu la pàgina d'opcions de l'extensió o un altre client.",
+        "description": "Error message when trying to upload a file in the popup"
+    },
+    "clear_tab_url_filter": {
+        "message": "Esborra el filtre d'URL de la pestanya",
+        "description": "Clear tab URL filter button label"
+    },
+    "no_matching_credentials": {
+        "message": "No hi ha cap credencial coincident",
+        "description": "No matching credentials"
+    },
+    "update_default_settings": {
+        "message": "Actualitza els paràmetres per defecte",
+        "description": "Update default settings button label"
+    },
+    "save_settings": {
+        "message": "Desa els paràmetres",
+        "description": "Save settings button label"
+    },
+    "extended_settings": {
+        "message": "Paràmetres avançats",
+        "description": "Extended settings"
+    },
+    "extended_settings_description": {
+        "message": "Configureu els paràmetres avançats globals",
+        "description": "Extended settings card description"
+    },
+    "nextcloud_server_setup": {
+        "message": "Configuració del servidor del Nextcloud",
+        "description": "Nextcloud server setup"
+    },
+    "nextcloud_server_setup_description": {
+        "message": "Configureu el servidor del Nextcloud i les credencials de la cripta",
+        "description": "Nextcloud server setup card description"
+    },
+    "setup_server_step_title": {
+        "message": "Connecteu el vostre servidor",
+        "description": "Hero title on the initial Nextcloud server setup step"
+    },
+    "setup_server_step_intro": {
+        "message": "Inicieu la sessió al Nextcloud i després trieu la cripta de Passman que aquest navegador ha de mantenir sincronitzada.",
+        "description": "Supporting sentence on the initial Nextcloud server setup step"
+    },
+    "page_rules": {
+        "message": "Regles de pàgina",
+        "description": "Page rules"
+    },
+    "page_rules_description": {
+        "message": "Definiu regles que substitueixin el comportament global de l'extensió en una pàgina concreta. Una regla només s'aplica al nom de servidor (i port) exacte per al qual s'ha desat: una regla per a www.example.com no s'aplica a login.example.com ni a example.com. No es distingeixen els camins.",
+        "description": "Page rules card description. Keep the example host names as they are."
+    },
+    "page_rules_ignore_subdomain_description": {
+        "message": "En aquesta pàgina també mostra les credencials desades per a altres subdominis del mateix domini. No té cap efecte en els altres subdominis: definiu-hi també la regla per utilitzar-la allà.",
+        "description": "Hint below the ignore subdomain override of a page rule"
+    },
+    "page_rules_existing_rules": {
+        "message": "Regles de pàgina desades",
+        "description": "Heading for the list of saved page rules"
+    },
+    "page_rules_no_rules": {
+        "message": "Encara no s'ha definit cap regla de pàgina",
+        "description": "Shown when there are no page rules"
+    },
+    "page_rules_url_label": {
+        "message": "URL de la pàgina",
+        "description": "Label for page rule URL input"
+    },
+    "page_rules_url_placeholder": {
+        "message": "example.com",
+        "description": "Placeholder for page rule URL input"
+    },
+    "page_rules_new_rule": {
+        "message": "Regla nova",
+        "description": "Label for creating a new page rule"
+    },
+    "page_rules_save_rule": {
+        "message": "Desa la regla",
+        "description": "Label for saving a new page rule"
+    },
+    "page_rules_update_rule": {
+        "message": "Actualitza la regla",
+        "description": "Label for updating an existing page rule"
+    },
+    "page_rules_delete_rule": {
+        "message": "Suprimeix la regla",
+        "description": "Label for deleting a page rule"
+    },
+    "page_rules_rule_saved": {
+        "message": "S'ha desat la regla de pàgina",
+        "description": "Success notification when saving a page rule"
+    },
+    "page_rules_rule_deleted": {
+        "message": "S'ha suprimit la regla de pàgina",
+        "description": "Success notification when deleting a page rule"
+    },
+    "page_rules_override_section": {
+        "message": "Substitució dels paràmetres globals",
+        "description": "Heading for page rule override settings"
+    },
+    "page_rules_picker_current_site": {
+        "message": "Lloc actual",
+        "description": "Label that shows current origin in picker tab"
+    },
+    "page_rules_picker_intro": {
+        "message": "Ajusteu el comportament de Passman en aquesta pàgina.",
+        "description": "Intro text for picker page rules tab"
+    },
+    "page_rules_picker_reset": {
+        "message": "Descarta els canvis",
+        "description": "Reset button label in picker page rules tab"
+    },
+    "page_rules_picker_loading": {
+        "message": "S'estan carregant els paràmetres de la pàgina...",
+        "description": "Loading label for picker page rules tab"
+    },
+    "page_rules_picker_retry": {
+        "message": "Torna-ho a provar",
+        "description": "Retry button label for picker page rules tab"
+    },
+    "page_rules_picker_load_error": {
+        "message": "No s'han pogut carregar les regles de pàgina d'aquest lloc",
+        "description": "Error shown when picker tab cannot fetch page rules"
+    },
+    "page_rules_picker_save_error": {
+        "message": "No s'han pogut desar les regles de pàgina",
+        "description": "Error shown when picker tab cannot save page rules"
+    },
+    "page_rules_search_label": {
+        "message": "Cerca regles",
+        "description": "Label for the page rules search input"
+    },
+    "page_rules_search_placeholder": {
+        "message": "Filtra per URL...",
+        "description": "Placeholder for the page rules search input"
+    },
+    "page_rules_no_results": {
+        "message": "Cap regla de pàgina no coincideix amb la cerca",
+        "description": "Shown when no rules match the applied filter"
+    },
+    "page_rules_cancel_edit": {
+        "message": "Cancel·la",
+        "description": "Button label to go back to the page rules list"
+    },
+    "page_rules_use_global": {
+        "message": "Utilitza el paràmetre global",
+        "description": "Select option label for inheriting from global settings"
+    },
+    "page_rules_force_enable": {
+        "message": "Força l'activació",
+        "description": "Select option label for forcing setting to enabled"
+    },
+    "page_rules_force_disable": {
+        "message": "Força la desactivació",
+        "description": "Select option label for forcing setting to disabled"
+    },
+    "page_rules_selected_rule": {
+        "message": "S'està editant: $PAGE_URL$",
+        "description": "Indicator for the page rule that is being edited"
+    },
+    "page_rules_url_required": {
+        "message": "L'URL de la pàgina és obligatòria",
+        "description": "Error message when the page rule URL is missing"
+    },
+    "page_rules_load_failed": {
+        "message": "No s'han pogut carregar les regles de pàgina",
+        "description": "Error message when page rules fail to load"
+    },
+    "page_rules_save_failed": {
+        "message": "No s'ha pogut desar la regla de pàgina",
+        "description": "Error message when page rule save fails"
+    },
+    "page_rules_delete_failed": {
+        "message": "No s'ha pogut suprimir la regla de pàgina",
+        "description": "Error message when page rule delete fails"
+    },
+    "page_rules_overrides_count": {
+        "message": "Substitucions: $COUNT$",
+        "description": "Summary text that shows how many overrides a page rule has"
+    },
+    "save_default_vault_settings": {
+        "message": "Desa els paràmetres de la cripta per defecte",
+        "description": "Save default vault settings button label"
+    },
+    "settings_updated_successfully": {
+        "message": "S'han actualitzat els paràmetres",
+        "description": "Settings updated successfully"
+    },
+    "extension_version": {
+        "message": "Versió de l'extensió",
+        "description": "Extension version"
+    },
+    "enable_email_as_username_fallback_filling": {
+        "message": "Si falta el nom d'usuari, emplena'l amb el correu electrònic (i a la inversa)",
+        "description": "Enable email as username fallback filling (and vice versa)"
+    },
+    "form_detection_settings": {
+        "message": "Paràmetres de detecció de formularis",
+        "description": "Form detection settings"
+    },
+    "enable_user_event_based_form_detection": {
+        "message": "Activa la detecció de formularis basada en esdeveniments de l'usuari",
+        "description": "Enable user event based form detection"
+    },
+    "enable_user_event_based_form_detection_description": {
+        "message": "Escolta alguns esdeveniments especials de l'usuari amb una lògica d'agrupació (debouncing) i de limitació de freqüència (throttling)",
+        "description": "Description for user event based form detection"
+    },
+    "enable_form_detection_on_url_popstate_events": {
+        "message": "Activa la detecció de formularis en els esdeveniments popstate de l'URL",
+        "description": "Enable form detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_popstate_events_description": {
+        "message": "Útil sobretot per a les SPA (però no exclusivament)",
+        "description": "Description for detection on URL popstate events"
+    },
+    "enable_form_detection_on_url_changes_by_interval": {
+        "message": "Activa la detecció de formularis en els canvis d'URL, comprovats a intervals (d'1 s)",
+        "description": "Enable form detection on URL changes by interval"
+    },
+    "enable_form_detection_by_mutation_observer": {
+        "message": "Activa MutationObserver per detectar els formularis i camps d'entrada que s'afegeixen dinàmicament quan canvia el DOM",
+        "description": "Enable form detection by mutation observer"
+    },
+    "enable_form_detection_by_mutation_observer_description": {
+        "message": "La manera més eficaç, però també la que consumeix més recursos, de detectar els formularis i camps d'entrada que s'afegeixen dinàmicament quan canvia el DOM",
+        "description": "Description for detection by mutation observer"
+    },
+    "page_rules_global_value_enabled": {
+        "message": "activat",
+        "description": "Shown when global setting is enabled"
+    },
+    "page_rules_global_value_disabled": {
+        "message": "desactivat",
+        "description": "Shown when global setting is disabled"
+    },
+    "offline_cache": {
+        "message": "Memòria cau fora de línia",
+        "description": "Offline cache section heading in extended settings"
+    },
+    "offline_cache_description": {
+        "message": "Dades xifrades de les criptes que es conserven localment per utilitzar-les fora de línia. Si esborreu la memòria cau, es torna a omplir automàticament la propera vegada que carregueu les criptes des del servidor.",
+        "description": "Explains what the offline model-store cache is"
+    },
+    "offline_cache_size": {
+        "message": "Mida estimada: $1 ($2 credencials en $3 criptes)",
+        "description": "Shows approximate IndexedDB offline cache size"
+    },
+    "offline_cache_size_loading": {
+        "message": "S'està calculant la mida de la memòria cau fora de línia…",
+        "description": "Shown while estimating IndexedDB size"
+    },
+    "offline_cache_size_unavailable": {
+        "message": "No s'ha pogut calcular la mida de la memòria cau fora de línia",
+        "description": "Error measuring IndexedDB size"
+    },
+    "clear_offline_cache": {
+        "message": "Esborra la memòria cau fora de línia",
+        "description": "Button to delete the passman-model-store IndexedDB"
+    },
+    "clear_offline_cache_confirm": {
+        "message": "Voleu suprimir la memòria cau local fora de línia de les criptes? Us caldrà una connexió de xarxa per tornar a carregar les criptes.",
+        "description": "Confirm dialog before clearing offline IndexedDB cache"
+    },
+    "offline_cache_cleared_successfully": {
+        "message": "S'ha esborrat la memòria cau fora de línia",
+        "description": "Success toast after clearing offline cache"
+    },
+    "offline_cache_clear_failed": {
+        "message": "No s'ha pogut esborrar la memòria cau fora de línia",
+        "description": "Error toast after failing to clear offline cache"
+    },
+    "offline_cache_storage_backend": {
+        "message": "Emmagatzematge de la memòria cau",
+        "description": "Label for offline cache backend select (IndexedDB vs in-memory)"
+    },
+    "offline_cache_storage_backend_description": {
+        "message": "On es desa la memòria cau xifrada de les criptes. IndexedDB es conserva entre reinicis; el contingut en memòria s'esborra quan es reinicia l'script de fons de l'extensió.",
+        "description": "Explains the two offline cache storage backends"
+    },
+    "offline_cache_storage_backend_indexeddb": {
+        "message": "IndexedDB (persistent)",
+        "description": "Offline cache backend option: native IndexedDB"
+    },
+    "offline_cache_storage_backend_memory": {
+        "message": "En memòria (limitat a la sessió o en el temps)",
+        "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
+    },
+    "offline_cache_memory_mode_notice": {
+        "message": "S'està utilitzant la memòria cau en memòria. Les criptes que conté es perden quan es reinicia l'script de fons de l'extensió i es tornen a carregar des del servidor quan cal.",
+        "description": "Amber notice when effective offline cache backend is memory"
+    },
+    "offline_cache_forced_fallback_notice": {
+        "message": "IndexedDB nativa no està disponible en aquest perfil del navegador (per exemple, el Firefox amb «No recordarà mai l'historial»). En lloc seu, s'utilitza la memòria cau en memòria.",
+        "description": "Amber notice when IndexedDB was requested but blocked"
+    },
+    "offline_cache_size_memory_note": {
+        "message": "La mida només reflecteix la sessió actual.",
+        "description": "Footnote under cache size when using in-memory backend"
+    },
+    "offline_cache_indexeddb_unavailable_warning": {
+        "message": "IndexedDB no està disponible aquí i, per tant, la memòria cau en memòria continua activa.",
+        "description": "Warning toast when user chose IndexedDB but probe forced memory"
+    },
+    "offline_cache_quota_notice": {
+        "message": "L'emmagatzematge de la memòria cau fora de línia és ple (s'ha superat la quota). Allibereu espai o esborreu la memòria cau fora de línia als Paràmetres avançats.",
+        "description": "Pinned toast when IndexedDB quota is exceeded"
+    },
+    "setup_offline_cache_fallback_notice": {
+        "message": "Aquest perfil del navegador no pot utilitzar IndexedDB (per exemple, el Firefox amb «No recordarà mai l'historial»). Passman utilitzarà una memòria cau en memòria que s'esborra quan es reinicia l'script de fons de l'extensió.",
+        "description": "Amber banner during setup when native IndexedDB is unavailable"
+    },
+    "server_connections": {
+        "message": "Servidors desats",
+        "description": "Heading for the Nextcloud connection directory list"
+    },
+    "server_connections_desc": {
+        "message": "L'extensió utilitza un sol servidor del Nextcloud actiu alhora. Afegiu aquí una instància de reserva per poder canviar-hi ràpidament si el servidor principal no està disponible.",
+        "description": "Description under the connection directory heading"
+    },
+    "server_connection_active": {
+        "message": "actiu",
+        "description": "Label marker for the currently active server connection"
+    },
+    "server_connection_switch": {
+        "message": "Canvia",
+        "description": "Button to make another saved server the active connection"
+    },
+    "server_connection_remove": {
+        "message": "Esborrar",
+        "description": "Button to remove a saved server connection"
+    },
+    "server_connection_add": {
+        "message": "Afegeix un servidor",
+        "description": "Button / heading to add another Nextcloud server connection"
+    },
+    "server_connection_edit_active": {
+        "message": "Credencials del servidor actiu",
+        "description": "Heading for editing the currently active Nextcloud server login"
+    },
+    "server_connection_remove_confirm": {
+        "message": "Voleu eliminar aquest servidor desat de l'extensió? És possible que la seva memòria cau fora de línia es conservi fins que l'esborreu.",
+        "description": "Confirm dialog before removing a server connection"
+    },
+    "server_connection_switched": {
+        "message": "S'ha canviat el servidor actiu",
+        "description": "Success toast after switching the active Nextcloud connection"
+    },
+    "server_connection_switch_failed": {
+        "message": "No s'ha pogut canviar de servidor",
+        "description": "Error toast when switching the active connection fails"
+    },
+    "server_connection_removed": {
+        "message": "S'ha eliminat el servidor",
+        "description": "Success toast after removing a server connection"
+    },
+    "server_connection_remove_failed": {
+        "message": "No s'ha pogut eliminar el servidor",
+        "description": "Error toast when removing a server connection fails"
+    },
+    "setup_dev_warning": {
+        "message": "Aquesta reescriptura encara està en desenvolupament actiu i pot tenir imperfeccions.$BR$Heu trobat un error? Obriu una incidència a $LINK_START$GitHub$LINK_END$.",
+        "description": "Development warning shown on the setup welcome screen"
+    },
+    "set_extension_unlock_password": {
+        "message": "Trieu una contrasenya de desblocatge",
+        "description": "Label for the extension unlock password field during setup"
+    },
+    "setup_unlock_password_hint": {
+        "message": "Aquesta contrasenya bloca l'extensió en aquest dispositiu i s'utilitza per xifrar els paràmetres locals. No és la contrasenya de la vostra cripta.",
+        "description": "Helper text under the unlock password field on the setup welcome screen"
+    },
+    "save_password_and_unlock": {
+        "message": "Desa i continua",
+        "description": "Button to save the extension unlock password and continue setup"
+    },
+    "change_unlock_password": {
+        "message": "Canvia la contrasenya de desblocatge",
+        "description": "Section title for changing the extension unlock password in extended settings"
+    },
+    "current_unlock_password": {
+        "message": "Contrasenya de desblocatge actual",
+        "description": "Label for the current extension unlock password field"
+    },
+    "new_unlock_password": {
+        "message": "Contrasenya de desblocatge nova",
+        "description": "Label for the new extension unlock password field"
+    },
+    "change_unlock_password_button": {
+        "message": "Canvia la contrasenya",
+        "description": "Button to submit a change of the extension unlock password"
+    },
+    "unlock_password_changed_successfully": {
+        "message": "S'ha canviat la contrasenya de desblocatge",
+        "description": "Success toast after changing the extension unlock password"
+    },
+    "unlock_password_change_failed": {
+        "message": "No s'ha pogut canviar la contrasenya de desblocatge. Comproveu la contrasenya actual i torneu-ho a provar.",
+        "description": "Error when changing the extension unlock password fails"
+    },
+    "enable_auto_unlock": {
+        "message": "Desblocatge automàtic en iniciar el navegador",
+        "description": "Checkbox label to enable unlocking the extension without entering the password automatically when the browser starts"
+    },
+    "enable_auto_unlock_description": {
+        "message": "Manté l'extensió desblocada quan es reinicia el navegador sense desar la contrasenya de desblocatge. Aleshores, qualsevol persona que pugui executar codi en aquesta extensió, o llegir aquest perfil del navegador des del disc, podrà accedir a les dades de la vostra cripta sense la contrasenya. És com l'opció de mantenir la sessió iniciada d'un sistema operatiu.",
+        "description": "Trade-off hint under the auto-unlock checkbox"
+    },
+    "enable_auto_unlock_lock_note": {
+        "message": "Si bloqueu l'extensió, es desactiva el desblocatge automàtic. Després, torneu-lo a activar aquí.",
+        "description": "Note that an explicit lock permanently disables auto-unlock until the user re-enables it"
+    },
+    "enable_auto_unlock_local_fallback_notice": {
+        "message": "IndexedDB no es pot utilitzar en aquest perfil del navegador i, per tant, la clau de desblocatge automàtic es desa a l'emmagatzematge local de l'extensió. Això és menys segur: qualsevol persona que pugui llegir l'emmagatzematge de l'extensió la pot desblocar sense la vostra contrasenya.",
+        "description": "Amber notice when auto-unlock falls back from IndexedDB to browser.storage.local"
+    },
+    "auto_unlock_enable_failed": {
+        "message": "No s'ha pogut activar el desblocatge automàtic. Desbloqueu o reinicieu l'extensió i torneu-ho a provar.",
+        "description": "Error toast when enabling auto-unlock fails"
+    },
+    "auto_unlock_disable_failed": {
+        "message": "No s'ha pogut desactivar el desblocatge automàtic.",
+        "description": "Error toast when disabling auto-unlock fails"
+    },
+    "migrate_legacy_title": {
+        "message": "Importa els paràmetres anteriors",
+        "description": "Title for the legacy MV2 settings import block on the setup screen"
+    },
+    "migrate_legacy_hint": {
+        "message": "Introduïu la contrasenya mestra de l'extensió de Passman anterior. També serà la nova contrasenya de desblocatge quan confirmeu la importació.",
+        "description": "Explanation under the legacy master password field on the migrate page"
+    },
+    "migrate_legacy_setup_teaser": {
+        "message": "S'han trobat paràmetres d'una extensió de Passman anterior. Reviseu-los i editeu-los abans d'importar-los.",
+        "description": "Teaser on the setup welcome screen linking to /setup/migrate"
+    },
+    "migrate_legacy_password": {
+        "message": "Contrasenya mestra anterior",
+        "description": "Label for the legacy master password field used during import"
+    },
+    "migrate_legacy_button": {
+        "message": "Importa els paràmetres anteriors",
+        "description": "Button/link from setup welcome to the legacy migrate review page"
+    },
+    "migrate_legacy_page_title": {
+        "message": "Importa la instal·lació anterior",
+        "description": "Title on the /setup/migrate review page"
+    },
+    "migrate_legacy_page_intro_unlock": {
+        "message": "Desbloqueu els paràmetres anteriors amb la contrasenya mestra antiga per revisar què s'importarà.",
+        "description": "Intro on migrate page before decrypt"
+    },
+    "migrate_legacy_page_intro_review": {
+        "message": "Editeu les connexions i les preferències segons calgui. L'estat de les connexions i de les criptes es comprova amb els vostres servidors.",
+        "description": "Intro on migrate page after decrypt, during review"
+    },
+    "migrate_legacy_continue_review": {
+        "message": "Continua a la revisió",
+        "description": "Button to decrypt legacy settings and open the editable review"
+    },
+    "migrate_legacy_confirm": {
+        "message": "Importa i acaba la configuració",
+        "description": "Confirm button on the migrate review page"
+    },
+    "migrate_legacy_test_connection": {
+        "message": "Prova la connexió",
+        "description": "Button to probe one legacy connection during migrate review"
+    },
+    "migrate_legacy_recheck_all": {
+        "message": "Torna a comprovar-ho tot",
+        "description": "Button to probe every connection on the migrate review page"
+    },
+    "migrate_legacy_set_active": {
+        "message": "Utilitza com a connexió activa",
+        "description": "Radio label to mark which imported connection becomes active"
+    },
+    "migrate_legacy_prefs_title": {
+        "message": "Preferències de coincidència i emplenament automàtic",
+        "description": "Section title for global prefs on the migrate review page"
+    },
+    "migrate_legacy_ignored_sites_hint": {
+        "message": "Un lloc per línia. Es converteixen en regles de pàgina amb l'opció d'ignorar la pàgina activada.",
+        "description": "Hint under ignored sites textarea on migrate review"
+    },
+    "migrate_legacy_status_idle": {
+        "message": "sense comprovar",
+        "description": "Probe status: idle"
+    },
+    "migrate_legacy_status_checking": {
+        "message": "s'està comprovant…",
+        "description": "Probe status: in progress"
+    },
+    "server": {
+        "message": "Servidor",
+        "description": "Label for a server connection"
+    },
+    "experimental": {
+        "message": "Experimental",
+        "description": "Label for an experimental feature"
+    },
+    "migrate_legacy_error_password": {
+        "message": "No s'han pogut desxifrar els paràmetres anteriors. Comproveu la contrasenya mestra i torneu-ho a provar.",
+        "description": "Error when the legacy master password is wrong"
+    },
+    "migrate_legacy_error_no_accounts": {
+        "message": "Els paràmetres anteriors no contenen cap compte de servidor per importar.",
+        "description": "Error when decrypted legacy settings have an empty accounts list"
+    },
+    "migrate_legacy_error_generic": {
+        "message": "No s'han pogut importar els paràmetres anteriors.",
+        "description": "Fallback error when legacy settings import fails for another reason"
+    },
+    "migrate_legacy_success_count": {
+        "message": "Connexions de servidor importades de la instal·lació anterior: $COUNT$",
+        "description": "Success toast after importing legacy settings. $COUNT$ is the number of imported server connections"
+    },
+    "passman_app_required": {
+        "message": "Aquesta extensió necessita que l'$LINK_START$aplicació Passman$LINK_END$ estigui instal·lada al vostre servidor del Nextcloud.",
+        "description": "Notice that the Passman Nextcloud app must be installed"
+    },
+    "no_data_transferred_elsewhere": {
+        "message": "No es transfereix cap dada a cap altre lloc que no sigui el servidor del Nextcloud especificat.",
+        "description": "Privacy notice on the server settings card"
+    },
+    "no_selected_vault_info_found": {
+        "message": "No s'ha trobat informació de la cripta seleccionada",
+        "description": "Error when selected vault metadata is missing"
+    },
+    "could_not_decrypt_vault": {
+        "message": "No s'ha pogut desxifrar la cripta",
+        "description": "Error when vault decryption fails"
+    },
+    "no_default_vault_info_found": {
+        "message": "No s'ha trobat informació de la cripta per defecte",
+        "description": "Error when metadata about the default vault is missing"
+    },
+    "could_not_get_or_decrypt_vault": {
+        "message": "No s'ha pogut obtenir o desxifrar la cripta",
+        "description": "Error when loading or decrypting the vault fails"
+    },
+    "unknown_error_refresh_credential_list": {
+        "message": "S'ha produït un error desconegut a refreshCredentialList",
+        "description": "Fallback error when refreshing the credential list fails without a message"
+    },
+    "expected_extension_page_not_found": {
+        "message": "No s'ha trobat la pàgina esperada de l'extensió",
+        "description": "Shown when a routed extension page does not exist"
+    },
+    "report_an_issue": {
+        "message": "Informa d'una incidència",
+        "description": "Title / tooltip for the issues button in the bottom navigation"
+    },
+    "issues": {
+        "message": "Incidències",
+        "description": "Short label for the issues button in the bottom navigation"
+    },
+    "github": {
+        "message": "GitHub",
+        "description": "GitHub product / platform name"
+    },
+    "click_to_auto_fill": {
+        "message": "Feu clic per emplenar automàticament",
+        "description": "Tooltip on a password picker credential to auto-fill the form"
+    },
+    "add_a_tag": {
+        "message": "Afegeix una etiqueta",
+        "description": "Placeholder for the credential tags input"
+    },
+    "remove_tag": {
+        "message": "Treu l'etiqueta $TAG$",
+        "description": "Accessible label for removing a credential tag"
+    },
+    "click_to_add": {
+        "message": "-- Feu clic per afegir --",
+        "description": "Placeholder shown for empty in-place editable fields"
+    },
+    "no_field_to_copy": {
+        "message": "No hi ha res per copiar al camp «$FIELDNAME$»",
+        "description": "Tooltip when a credential field has no value to copy"
+    },
+    "could_not_find_selected_credential": {
+        "message": "No s'ha pogut trobar la credencial seleccionada",
+        "description": "Error when the selected credential cannot be loaded for editing"
+    },
+    "credential_delete_unknown_error": {
+        "message": "S'ha produït un error desconegut en suprimir una credencial",
+        "description": "Fallback error when credential deletion fails without details"
+    },
+    "credential_delete_error": {
+        "message": "S'ha produït un error en suprimir una credencial",
+        "description": "Error when credential deletion fails"
+    },
+    "password_strength_poor": {
+        "message": "molt feble",
+        "description": "Password strength meter label"
+    },
+    "password_strength_weak": {
+        "message": "feble",
+        "description": "Password strength meter label"
+    },
+    "password_strength_good": {
+        "message": "bona",
+        "description": "Password strength meter label"
+    },
+    "password_strength_strong": {
+        "message": "forta",
+        "description": "Password strength meter label"
+    },
+    "dismiss_alert": {
+        "message": "Descarta l'alerta",
+        "description": "Accessible label for dismissing a toast / alert"
+    },
+    "credential_icon": {
+        "message": "Icona de la credencial",
+        "description": "Alt text for a credential favicon / icon"
+    },
+    "otp_qr_code": {
+        "message": "Codi QR de l'OTP",
+        "description": "Alt text for the OTP configuration QR code image"
+    },
+    "context_menu_auto_fill": {
+        "message": "Emplena automàticament",
+        "description": "Browser context menu item to auto-fill credentials"
+    },
+    "context_menu_copy_username": {
+        "message": "Copia el nom d'usuari",
+        "description": "Browser context menu item to copy username"
+    },
+    "context_menu_copy_email": {
+        "message": "Copia el correu electrònic",
+        "description": "Browser context menu item to copy email"
+    },
+    "context_menu_copy_password": {
+        "message": "Copia la contrasenya",
+        "description": "Browser context menu item to copy password"
+    },
+    "context_menu_copy_url": {
+        "message": "Copia la URL",
+        "description": "Browser context menu item to copy URL"
+    },
+    "context_menu_copy_otp": {
+        "message": "Copia l'OTP",
+        "description": "Browser context menu item to copy one-time password"
+    },
+    "context_menu_reload_password_picker": {
+        "message": "Torna a carregar el selector de contrasenyes",
+        "description": "Browser context menu item to reload the password picker"
+    },
+    "context_menu_and_copy_to_clipboard": {
+        "message": "I copia al porta-retalls",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "context_menu_and_fill_fields": {
+        "message": "I emplena els camps",
+        "description": "Browser context menu submenu item under Generate password"
+    },
+    "field_copied_to_clipboard": {
+        "message": "S'ha copiat $FIELDNAME$ al porta-retalls",
+        "description": "Success toast after copying a field to the clipboard"
+    },
+    "failed_to_copy_field": {
+        "message": "No s'ha pogut copiar $FIELDNAME$",
+        "description": "Error toast when copying a field to the clipboard fails"
+    },
+    "unknown_error_checking_lock_state": {
+        "message": "S'ha produït un error desconegut en comprovar l'estat de blocatge de l'extensió!",
+        "description": "Alert when extension lock-state check fails unexpectedly"
+    },
+    "login_succeeded": {
+        "message": "S'ha iniciat la sessió",
+        "description": "Success message after Nextcloud login"
+    },
+    "server_connection_add_failed": {
+        "message": "No s'ha pogut afegir la connexió al servidor.",
+        "description": "Error message when adding a Nextcloud server connection failed without a more specific reason"
+    },
+    "login_failed": {
+        "message": "No s'ha pogut iniciar la sessió",
+        "description": "Error message after Nextcloud login failure"
+    },
+    "no_server_info_provided": {
+        "message": "No s'ha proporcionat cap informació del servidor",
+        "description": "Error when server connection details are missing"
+    },
+    "unknown_error": {
+        "message": "Error desconegut",
+        "description": "Generic unknown error fallback"
+    },
+    "no_credential_data_provided": {
+        "message": "No s'ha proporcionat cap dada de credencials",
+        "description": "Error when creating a credential without payload data"
+    },
+    "no_source_tab_found": {
+        "message": "No s'ha trobat la pestanya d'origen",
+        "description": "Error when the originating browser tab cannot be resolved"
+    },
+    "failed_to_save_credential": {
+        "message": "No s'ha pogut desar la credencial",
+        "description": "Error when saving a new credential fails"
+    },
+    "could_not_get_backend_passman_client": {
+        "message": "No s'ha pogut obtenir el client de Passman del rerefons",
+        "description": "Error when the backend Passman client is unavailable"
+    },
+    "invalid_request_check_body": {
+        "message": "La petició no és vàlida (comproveu-ne el cos)",
+        "description": "Error for an invalid extension message request body"
+    },
+    "could_not_get_default_vault_info": {
+        "message": "No s'ha pogut obtenir la informació de la cripta per defecte",
+        "description": "Error when default vault info cannot be loaded"
+    },
+    "no_connection_id_provided": {
+        "message": "No s'ha proporcionat cap ID de connexió",
+        "description": "Error when a server connection id is missing from the request"
+    },
+    "could_not_get_passman_client": {
+        "message": "No s'ha pogut obtenir el client de Passman",
+        "description": "Error when the Passman client instance is unavailable"
+    },
+    "no_managed_connection_with_id": {
+        "message": "No hi ha cap connexió gestionada amb l'ID $CONNECTION_ID$",
+        "description": "Error when a saved server connection id cannot be found"
+    },
+    "vault_decrypt_failed_with_password": {
+        "message": "No s'ha pogut desxifrar la cripta seleccionada amb la contrasenya indicada",
+        "description": "Error when the provided vault password is wrong"
+    },
+    "could_not_get_selected_vault_by_guid": {
+        "message": "No s'ha pogut obtenir la cripta seleccionada pel GUID",
+        "description": "Error when the selected vault cannot be resolved by GUID"
+    },
+    "no_vault_info_in_extension_settings": {
+        "message": "Els paràmetres de l'extensió no han proporcionat cap informació de la cripta",
+        "description": "Error when vault info is missing from extension settings"
+    },
+    "could_not_get_password_generator_configuration": {
+        "message": "No s'ha pogut obtenir la configuració personalitzada del generador de contrasenyes",
+        "description": "Error when loading password generator settings fails"
+    },
+    "enable_doorhanger": {
+        "message": "Activa la recollida de contrasenyes noves i actualitzades amb l'avís emergent",
+        "description": "Setting label for whether to enable the doorhanger overlay for collecting passwords"
+    },
+    "doorhanger_save_title": {
+        "message": "Voleu desar l'inici de sessió a Passman?",
+        "description": "Doorhanger title when offering to add a new credential"
+    },
+    "doorhanger_update_title": {
+        "message": "Voleu actualitzar l'inici de sessió a Passman?",
+        "description": "Doorhanger title when offering to update a matched credential"
+    },
+    "doorhanger_dismiss": {
+        "message": "Ara no",
+        "description": "Doorhanger button to dismiss the prompt for this attempt"
+    },
+    "doorhanger_select_credential": {
+        "message": "Credencial per actualitzar",
+        "description": "Label for selecting which matched credential to update"
+    },
+    "doorhanger_unnamed_credential": {
+        "message": "Credencial sense títol",
+        "description": "Fallback label when a doorhanger update candidate has no label"
+    },
+    "doorhanger_settings": {
+        "message": "Avís emergent",
+        "description": "Extended settings section title for doorhanger appearance"
+    },
+    "doorhanger_settings_description": {
+        "message": "Trieu com es mostra als llocs web la proposta de desar o actualitzar després d'iniciar la sessió.",
+        "description": "Description under the doorhanger settings section"
+    },
+    "doorhanger_layout": {
+        "message": "Disposició",
+        "description": "Label for doorhanger layout dropdown"
+    },
+    "doorhanger_layout_description": {
+        "message": "La targeta flota en un racó. La fila superior és una franja d'amplada completa a la part superior de la pàgina.",
+        "description": "Help text for doorhanger layout setting"
+    },
+    "doorhanger_layout_card": {
+        "message": "Targeta",
+        "description": "Doorhanger layout option: floating card"
+    },
+    "doorhanger_layout_top_row": {
+        "message": "Fila superior",
+        "description": "Doorhanger layout option: full-width top banner"
+    },
+    "doorhanger_gravity": {
+        "message": "Posició",
+        "description": "Label for doorhanger gravity/position dropdown"
+    },
+    "doorhanger_gravity_description": {
+        "message": "Racó per a la disposició de targeta, o alineació del contingut per a la disposició de fila superior.",
+        "description": "Help text for doorhanger gravity setting"
+    },
+    "doorhanger_gravity_top_right": {
+        "message": "A dalt a la dreta",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_top_left": {
+        "message": "A dalt a l'esquerra",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_right": {
+        "message": "A baix a la dreta",
+        "description": "Doorhanger gravity option"
+    },
+    "doorhanger_gravity_bottom_left": {
+        "message": "A baix a l'esquerra",
+        "description": "Doorhanger gravity option"
+    },
+    "logging_settings": {
+        "message": "Registre",
+        "description": "Extended settings section title for console log level"
+    },
+    "logging_settings_description": {
+        "message": "Nivell mínim del registre de la consola per a aquesta extensió. Els nivells més baixos inclouen més detalls. El valor per defecte en producció és error.",
+        "description": "Description under the logging settings section"
+    },
+    "log_level": {
+        "message": "Nivell de registre",
+        "description": "Label for extension console log level dropdown"
+    },
+    "log_level_debug": {
+        "message": "Depuració",
+        "description": "Log level option: debug"
+    },
+    "log_level_log": {
+        "message": "Registre",
+        "description": "Log level option: log"
+    },
+    "log_level_info": {
+        "message": "Informació",
+        "description": "Log level option: info"
+    },
+    "log_level_warn": {
+        "message": "Avís",
+        "description": "Log level option: warn"
+    },
+    "log_level_error": {
+        "message": "Error",
+        "description": "Log level option: error"
+    },
+    "vault_recovery": {
+        "message": "Recuperació de la cripta",
+        "description": "Title of the vault recovery tool"
+    },
+    "vault_recovery_description": {
+        "message": "Diagnostiqueu i repareu les credencials que han quedat amb una clau de cripta incorrecta després d'un canvi interromput de la contrasenya de la cripta, o amb una discrepància de la clau d'una credencial compartida. Aquesta eina no puja mai res fins que inicieu explícitament una reparació.",
+        "description": "Explanation shown at the top of the vault recovery tool"
+    },
+    "vault_recovery_keys_section": {
+        "message": "Claus de la cripta",
+        "description": "Section title for entering candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_label": {
+        "message": "Contrasenya preferida (actual) de la cripta",
+        "description": "Label for the preferred/target vault password field in the vault recovery tool"
+    },
+    "vault_recovery_preferred_password_hint": {
+        "message": "Totes les credencials reparades es tornaran a xifrar amb aquesta contrasenya. S'emplena prèviament amb la contrasenya actual de la cripta per defecte.",
+        "description": "Hint below the preferred vault password field in the vault recovery tool"
+    },
+    "vault_recovery_alternate_passwords_label": {
+        "message": "Contrasenyes alternatives o antigues de la cripta",
+        "description": "Label for the list of alternate candidate vault passwords in the vault recovery tool"
+    },
+    "vault_recovery_add_alternate_password": {
+        "message": "Afegeix una contrasenya",
+        "description": "Button to add another alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_remove_alternate_password": {
+        "message": "Esborrar",
+        "description": "Button to remove an alternate vault password candidate in the vault recovery tool"
+    },
+    "vault_recovery_scan_button": {
+        "message": "Escaneja la cripta",
+        "description": "Button to start a read-only vault recovery scan"
+    },
+    "vault_recovery_preferred_password_required": {
+        "message": "Introduïu la contrasenya preferida de la cripta abans d'escanejar.",
+        "description": "Validation error when scanning without a preferred vault password"
+    },
+    "vault_recovery_scan_failed": {
+        "message": "No s'ha pogut escanejar la cripta. Torneu-ho a provar.",
+        "description": "Error toast when the vault recovery scan fails"
+    },
+    "vault_recovery_scan_results_section": {
+        "message": "Resultats de l'escaneig",
+        "description": "Section title for the vault recovery scan results"
+    },
+    "vault_recovery_scan_summary": {
+        "message": "$OK_COUNT$ correctes, $ACTIONABLE_COUNT$ que es poden reparar, $BROKEN_COUNT$ malmeses, $SKIPPED_COUNT$ omeses.",
+        "description": "Summary counts of a vault recovery scan report"
+    },
+    "vault_recovery_broken_hint": {
+        "message": "Les credencials malmeses no s'han pogut desxifrar amb cap de les contrasenyes proporcionades i aquesta eina no les repara. És possible que calgui recuperar-les manualment des d'una revisió o amb l'ajuda de l'administrador del servidor de Passman.",
+        "description": "Explanation shown next to broken/unrecoverable credentials in the vault recovery tool"
+    },
+    "vault_recovery_broken_fields": {
+        "message": "Camps que no es poden desxifrar: $FIELDS$",
+        "description": "Lists payload field names that no candidate password could decrypt, in the vault recovery scan details"
+    },
+    "vault_recovery_malformed_hint": {
+        "message": "Credencials amb valors de camp no vàlids, com ara «false» en lloc d'un text: $COUNT$. Aquests valors poden fer fallar la cerca i la coincidència d'URL. La reparació els desa com a text o com a camp buit. Les credencials que us han compartit només les pot reparar el seu propietari.",
+        "description": "Explanation shown in the vault recovery scan results, if credentials with malformed (non-text) field values were found. The count is placed as a value after a label on purpose, since browser i18n does not support plural forms."
+    },
+    "vault_recovery_malformed_fields": {
+        "message": "Camps amb valors no vàlids: $FIELDS$",
+        "description": "Lists payload field names that decrypt fine, but contain an invalid (non-text) value, in the vault recovery scan details"
+    },
+    "vault_recovery_preview_title": {
+        "message": "Detalls recuperats",
+        "description": "Heading of the expanded recovered-credential preview in the vault recovery scan results"
+    },
+    "vault_recovery_preview_empty": {
+        "message": "No hi ha cap camp desxifrat disponible per previsualitzar.",
+        "description": "Shown in an expanded vault recovery scan row when no decrypted credential fields are available"
+    },
+    "vault_recovery_readonly_notice": {
+        "message": "Previsualització només de lectura. No es baixa el contingut dels fitxers.",
+        "description": "Notice above the recovered credential field preview in the vault recovery tool"
+    },
+    "vault_recovery_ok_detail": {
+        "message": "Aquesta credencial ja es desxifra amb la contrasenya preferida i, per tant, no hi ha cap previsualització de la recuperació.",
+        "description": "Shown when expanding a healthy credential in the vault recovery scan results"
+    },
+    "vault_recovery_file_hits_title": {
+        "message": "Fitxers adjunts",
+        "description": "Heading for per-file decrypt status inside an expanded vault recovery scan row"
+    },
+    "vault_recovery_original_json_title": {
+        "message": "JSON original de la credencial",
+        "description": "Heading for the encrypted credential snapshot shown in an expanded vault recovery scan row"
+    },
+    "vault_recovery_show_original_json": {
+        "message": "Mostra el JSON original",
+        "description": "Toggle that reveals the encrypted credential snapshot under a recovered preview"
+    },
+    "vault_recovery_copy_json": {
+        "message": "Copia el JSON",
+        "description": "Copies the original encrypted credential JSON from an expanded vault recovery scan row"
+    },
+    "vault_recovery_select_all": {
+        "message": "Selecciona totes les credencials que es poden reparar",
+        "description": "Checkbox label to select all actionable hits in the vault recovery tool"
+    },
+    "vault_recovery_selected_count": {
+        "message": "$SELECTED$ de $TOTAL$ seleccionades",
+        "description": "Shows how many repairable credentials are currently selected in the vault recovery tool"
+    },
+    "vault_recovery_status_ok": {
+        "message": "Correcte",
+        "description": "Vault recovery credential status: already encrypted with the preferred key"
+    },
+    "vault_recovery_status_needs_rewrap": {
+        "message": "Cal tornar a xifrar-la",
+        "description": "Vault recovery credential status: decrypts with a non-preferred candidate key"
+    },
+    "vault_recovery_status_shared_key_mismatch": {
+        "message": "Discrepància de la clau compartida",
+        "description": "Vault recovery credential status: shared_key is set but the payload decrypts with a vault key instead"
+    },
+    "vault_recovery_status_partially_broken": {
+        "message": "Parcialment malmesa",
+        "description": "Vault recovery credential status: some fields decrypt with a candidate, others decrypt with none"
+    },
+    "vault_recovery_status_broken": {
+        "message": "Malmesa",
+        "description": "Vault recovery credential status: no candidate key decrypts the credential"
+    },
+    "vault_recovery_status_skipped": {
+        "message": "Omesa",
+        "description": "Vault recovery credential status: not evaluated (e.g. deleted or without probeable fields)"
+    },
+    "vault_recovery_kind_owned": {
+        "message": "Pròpia",
+        "description": "Vault recovery credential kind: owned by the current user"
+    },
+    "vault_recovery_kind_shared_by_us": {
+        "message": "Compartida per vós",
+        "description": "Vault recovery credential kind: shared by the current user with others"
+    },
+    "vault_recovery_kind_shared_with_us": {
+        "message": "Shared with you",
+        "description": "Vault recovery credential kind: shared with the current user by someone else"
+    },
+    "vault_recovery_strategy_rewrap_owned": {
+        "message": "Torna a xifrar amb la contrasenya preferida",
+        "description": "Vault recovery repair strategy: rewrap_owned"
+    },
+    "vault_recovery_strategy_rewrap_shared_by_us_wrapper": {
+        "message": "Torna a xifrar la clau compartida amb la contrasenya preferida",
+        "description": "Vault recovery repair strategy: rewrap_shared_by_us_wrapper"
+    },
+    "vault_recovery_strategy_fix_shared_key_mismatch": {
+        "message": "Restaura el model de xifratge amb clau compartida",
+        "description": "Vault recovery repair strategy: fix_shared_key_mismatch"
+    },
+    "vault_recovery_strategy_clear_undecryptable_shared_key": {
+        "message": "Elimina la clau compartida il·legible i torna a xifrar amb la contrasenya preferida",
+        "description": "Vault recovery repair strategy: clear_undecryptable_shared_key"
+    },
+    "vault_recovery_strategy_rewrap_acl_shared_with_us": {
+        "message": "Torna a xifrar la vostra clau d'accés amb la contrasenya preferida",
+        "description": "Vault recovery repair strategy: rewrap_acl_shared_with_us"
+    },
+    "vault_recovery_write_warning": {
+        "message": "La reparació escriu les credencials xifrades de nou al vostre servidor de Passman. Aquesta acció no es pot desfer.",
+        "description": "Pinned safety warning shown before repairing in the vault recovery tool"
+    },
+    "vault_recovery_dry_run_label": {
+        "message": "Simulació (només previsualització, no es puja res)",
+        "description": "Checkbox label to run the vault recovery repair without uploading changes"
+    },
+    "vault_recovery_dry_run_hint": {
+        "message": "Utilitzeu aquesta opció per comprovar que totes les contrasenyes seleccionades desxifren correctament abans d'escriure cap canvi al servidor.",
+        "description": "Hint below the vault recovery dry run checkbox"
+    },
+    "vault_recovery_repair_button": {
+        "message": "Repara les seleccionades",
+        "description": "Button to start repairing the selected credentials in the vault recovery tool"
+    },
+    "vault_recovery_repair_confirm": {
+        "message": "Les credencials seleccionades es tornaran a xifrar i es pujaran al vostre servidor de Passman. Voleu continuar?",
+        "description": "Confirmation dialog before a non-dry-run vault recovery repair"
+    },
+    "vault_recovery_repair_failed": {
+        "message": "No s'ha pogut reparar la cripta. Torneu-ho a provar.",
+        "description": "Error toast when the vault recovery repair request fails"
+    },
+    "vault_recovery_repair_succeeded": {
+        "message": "S'han reparat totes les credencials seleccionades.",
+        "description": "Success toast after a vault recovery repair with no failures"
+    },
+    "vault_recovery_repair_partial": {
+        "message": "Algunes credencials no s'han pogut reparar. Consulteu-ne els detalls a continuació.",
+        "description": "Warning toast after a vault recovery repair with partial success"
+    },
+    "vault_recovery_repair_item_success": {
+        "message": "S'ha reparat correctament",
+        "description": "Per-credential success note in the vault recovery repair results"
+    },
+    "vault_recovery_repair_item_failed": {
+        "message": "No s'ha pogut reparar: $ERROR$",
+        "description": "Per-credential error note in the vault recovery repair results"
+    },
+    "vault_recovery_done_section": {
+        "message": "Resum de la reparació",
+        "description": "Section title for the vault recovery repair summary"
+    },
+    "vault_recovery_repair_summary": {
+        "message": "$SUCCEEDED$ reparades, $FAILED$ amb errors.",
+        "description": "Summary counts after a vault recovery repair"
+    },
+    "vault_recovery_preferred_password_updated": {
+        "message": "La contrasenya de la cripta per defecte s'ha actualitzat a la contrasenya preferida.",
+        "description": "Shown after the stored default vault password was migrated to the preferred candidate"
+    },
+    "vault_recovery_back_home": {
+        "message": "Torna a la vista general",
+        "description": "Link back to the credential list from the vault recovery tool"
+    },
+    "vault_recovery_open_tool": {
+        "message": "Obre la recuperació de la cripta",
+        "description": "Button on the credential list to open the vault recovery tool after a decrypt failure"
+    },
+    "vault_recovery_entry_hint": {
+        "message": "Si s'ha interromput un canvi de contrasenya de la cripta, o si algunes credencials compartides utilitzen una clau incorrecta, l'eina de recuperació de la cripta pot diagnosticar i reparar les credencials afectades.",
+        "description": "Explanation shown next to the vault recovery entry point on the credential list decrypt-failure error"
+    },
+    "vault_recovery_skipped_encryption_hint": {
+        "message": "S'han detectat $COUNT$ credencials amb errors de desxifratge i s'han exclòs d'aquesta llista. La recuperació de la cripta pot diagnosticar la cripta.",
+        "description": "Notice on the credential list when some credentials were skipped after an encryption error"
+    },
+    "vault_recovery_malformed_list_hint": {
+        "message": "Credencials detectades amb valors de camp no vàlids: $COUNT$. Aquests valors poden fer fallar la cerca i la coincidència d'URL. La recuperació de la cripta les pot reparar.",
+        "description": "Notice on the credential list when credentials with malformed (non-text) field values, like \"false\" instead of a username, have been detected."
+    },
+    "vault_recovery_destination_section": {
+        "message": "Destinació",
+        "description": "Section title for choosing where recovered credentials are written to in the vault recovery tool"
+    },
+    "vault_recovery_destination_new_vault_label": {
+        "message": "Crea una cripta nova (recomanat)",
+        "description": "Radio option label: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_new_vault_hint": {
+        "message": "Copia les credencials recuperables i les correctes, com a credencials pròpies noves, en una cripta completament nova. La cripta original no es toca.",
+        "description": "Radio option hint: copy recovered credentials into a freshly created vault"
+    },
+    "vault_recovery_destination_json_label": {
+        "message": "Baixa l'exportació JSON de Passman",
+        "description": "Radio option label: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_json_hint": {
+        "message": "Genera una exportació JSON clàssica de Passman amb les credencials recuperables i les correctes per baixar-la. No es puja res i la cripta original no es toca.",
+        "description": "Radio option hint: export recovered credentials as a Passman JSON file"
+    },
+    "vault_recovery_destination_in_place_label": {
+        "message": "Repara a la mateixa cripta",
+        "description": "Radio option label: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_destination_in_place_hint": {
+        "message": "Torna a xifrar i sobreescriu les credencials seleccionades directament a la cripta original. Això modifica les dades existents i no es pot desfer.",
+        "description": "Radio option hint: rewrite the selected credentials on the original vault"
+    },
+    "vault_recovery_in_place_nothing_to_repair": {
+        "message": "Cap de les credencials escanejades no es pot reparar a la mateixa cripta. Trieu una altra destinació per copiar-les o exportar-les, o torneu a escanejar amb contrasenyes diferents.",
+        "description": "Shown when in-place repair is selected but the scan found no repairable credentials, while the destination radios stay available"
+    },
+    "vault_recovery_new_vault_name_label": {
+        "message": "Nom de la cripta nova",
+        "description": "Label for the name field of the vault created by the new-vault recovery destination"
+    },
+    "vault_recovery_new_vault_name_required": {
+        "message": "Introduïu un nom per a la cripta nova.",
+        "description": "Validation error when the new vault name is empty"
+    },
+    "vault_recovery_include_healthy_label": {
+        "message": "Inclou també les credencials que ja són correctes",
+        "description": "Checkbox label to also copy/export credentials that are already fine, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_include_healthy_hint": {
+        "message": "Si activeu aquesta opció, també es copien les credencials que ja es desxifren correctament, de manera que el resultat és un reemplaçament complet i utilitzable, i no només el subconjunt malmès.",
+        "description": "Hint below the include-healthy-credentials checkbox"
+    },
+    "vault_recovery_write_warning_new_vault": {
+        "message": "Això crea una cripta nova al vostre servidor de Passman i hi puja les credencials copiades. Aquesta acció no es pot desfer.",
+        "description": "Pinned safety warning shown before creating a new vault in the vault recovery tool"
+    },
+    "vault_recovery_write_warning_json": {
+        "message": "Això només genera un fitxer per baixar-lo al navegador. No es puja res i la cripta original no es modifica.",
+        "description": "Pinned safety warning shown before downloading a Passman JSON export in the vault recovery tool"
+    },
+    "vault_recovery_create_vault_button": {
+        "message": "Crea una cripta nova",
+        "description": "Button to create a new vault and copy the selected credentials into it"
+    },
+    "vault_recovery_download_json_button": {
+        "message": "Baixa l'exportació JSON",
+        "description": "Button to build and download a Passman JSON export of the selected credentials"
+    },
+    "vault_recovery_repair_confirm_new_vault": {
+        "message": "Es crearà una cripta nova anomenada «$NAME$» al vostre servidor de Passman i s'hi pujaran les credencials copiades. Voleu continuar?",
+        "description": "Confirmation dialog before a non-dry-run new-vault copy"
+    },
+    "vault_recovery_created_vault_success": {
+        "message": "S'ha creat la cripta nova «$NAME$». Podeu seleccionar-la com a cripta per defecte als paràmetres de l'extensió.",
+        "description": "Shown after a successful new-vault copy in the vault recovery tool"
+    },
+    "vault_recovery_json_downloaded_hint": {
+        "message": "S'ha baixat l'exportació JSON de Passman.",
+        "description": "Shown after a successful Passman JSON export download in the vault recovery tool"
+    },
+    "vault_recovery_shared_with_us_hint": {
+        "message": "Si la seleccioneu, es copia a la destinació com a credencial pròpia nova. La compartició original no es toca.",
+        "description": "Hint next to a shared-with-us credential explaining that selecting it copies it as owned, for the new-vault / JSON destinations"
+    },
+    "vault_recovery_file_status_ok": {
+        "message": "Correcte",
+        "description": "Vault recovery file blob status: already on the preferred key"
+    },
+    "vault_recovery_file_status_needs_rewrap": {
+        "message": "Cal tornar a xifrar-lo",
+        "description": "Vault recovery file blob status: decrypts with a non-preferred key"
+    },
+    "vault_recovery_file_status_broken": {
+        "message": "Malmès",
+        "description": "Vault recovery file blob status: no candidate key decrypts this file"
+    },
+    "vault_recovery_skip_deleted": {
+        "message": "Omet les credencials suprimides",
+        "description": "Checkbox label to skip deleted credentials during the vault recovery scan"
+    },
+    "vault_recovery_config_changed_hint": {
+        "message": "Les contrasenyes o les opcions de la cripta han canviat des d'aquest escaneig. Torneu a prémer «Escaneja la cripta» abans de reparar o copiar res.",
+        "description": "Shown when the scanned report no longer matches the current password/skip-deleted configuration, in the vault recovery tool"
+    },
+    "vault_recovery_apply_disabled_hint": {
+        "message": "Escanegeu la cripta amb les contrasenyes actuals abans de reparar o copiar res.",
+        "description": "Shown under the destination controls while no dry run matching the current configuration exists yet"
+    },
+    "vault_recovery_dry_run_item_failed": {
+        "message": "Ha fallat la comprovació de la simulació: $ERROR$",
+        "description": "Per-credential error note from the dry-run preview in the vault recovery tool"
+    },
+    "vault_recovery_scan_results_collapsed_hint": {
+        "message": "Els resultats de l'escaneig s'amaguen per estalviar espai. Torneu a escanejar la cripta per veure'ls, o mostreu-los manualment.",
+        "description": "Shown instead of the scan results card after a repair/copy was applied, in the vault recovery tool"
+    },
+    "vault_recovery_show_scan_results": {
+        "message": "Mostra els resultats de l'escaneig",
+        "description": "Button to manually re-expand the collapsed scan results card in the vault recovery tool"
+    },
+    "vault_recovery_hide_scan_results": {
+        "message": "Amaga",
+        "description": "Button to manually collapse the scan results card in the vault recovery tool"
+    },
+    "vault_recovery_working_on_vault": {
+        "message": "S'està treballant en la cripta: $NAME$",
+        "description": "Shown at the top of the vault recovery tool to indicate which vault is being scanned/repaired"
+    },
+    "vault_recovery_progress_working": {
+        "message": "S'està treballant…",
+        "description": "Fallback progress label in the vault recovery tool while a scan/repair step has not reported a stage yet"
+    },
+    "vault_recovery_stage_loading": {
+        "message": "S'està carregant la cripta des del servidor",
+        "description": "Vault recovery progress stage: fetching the full vault, before any decrypt/probe step starts"
+    },
+    "vault_recovery_stage_credentials": {
+        "message": "S'estan escanejant les credencials",
+        "description": "Vault recovery progress stage: scanning credential ciphertext"
+    },
+    "vault_recovery_stage_files": {
+        "message": "S'estan comprovant els fitxers",
+        "description": "Vault recovery progress stage: probing file blobs"
+    },
+    "vault_recovery_stage_repair": {
+        "message": "S'està reparant",
+        "description": "Vault recovery progress stage: applying in-place repairs"
+    },
+    "vault_recovery_stage_materialize": {
+        "message": "S'estan preparant les credencials",
+        "description": "Vault recovery progress stage: decrypting credentials/files for a copy destination"
+    },
+    "vault_recovery_stage_write": {
+        "message": "S'està escrivint",
+        "description": "Vault recovery progress stage: creating the new vault / uploading copied credentials"
     },
     "extName": {
         "message": "Passman",
