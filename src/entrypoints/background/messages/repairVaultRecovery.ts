@@ -1,5 +1,6 @@
 import PassmanClientService from "~/services/PassmanClientService";
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+import SyncedVaultService from "~/services/SyncedVaultService";
+import type { VaultRef } from "~/lib/credentialRef";
 import ServerConnectionDirectoryService from "~/services/ServerConnectionDirectoryService";
 import { VaultRecoveryService } from "@binsky/passman-client-ts/lib/Service/VaultRecovery/VaultRecoveryService";
 import type {
@@ -21,6 +22,8 @@ import { buildOriginalCredentialJsonByGuid } from "~/services/VaultRecoveryOrigi
 export interface RepairVaultRecoveryRequest {
     preferredKeyId: string;
     candidates: VaultKeyCandidateInterface[];
+    /** Vault to repair. Defaults to the default vault. */
+    vaultRef?: VaultRef;
     /** Restrict repair to these credential guids. Default: all credentials with status 'needs_rewrap' or 'shared_key_mismatch'. */
     credentialGuids?: string[];
     dryRun: boolean;
@@ -38,8 +41,8 @@ export interface RepairVaultRecoveryResponse {
     status: boolean;
     errorMessage: string | null;
     result: VaultRecoveryRepairResultInterface | null;
-    /** True if the stored default vault password was migrated to the preferred candidate's password after a successful repair. */
-    defaultVaultPasswordUpdated: boolean;
+    /** True if the stored password of the repaired vault was migrated to the preferred candidate's password after a successful repair. */
+    vaultPasswordUpdated: boolean;
     /**
      * Pretty-printed original ciphertext per guid, for the scan-result detail panel.
      * Set on dry runs, for broken hits and hits that carry a recovered preview.
@@ -48,23 +51,23 @@ export interface RepairVaultRecoveryResponse {
 }
 
 /**
- * Applies {@link VaultRecoveryService.repair} against the default vault (loaded fresh, no cache), then, on a
- * successful non-dry-run repair, migrates the stored default vault password to the preferred candidate's
+ * Applies {@link VaultRecoveryService.repair} against the given vault (loaded fresh, no cache), then, on a
+ * successful non-dry-run repair, migrates the stored password of that vault to the preferred candidate's
  * password if it differs and the preferred candidate is verified to actually unlock the vault.
  */
 onMessage('repairVaultRecovery', async (message) => {
     let result: VaultRecoveryRepairResultInterface | null = null;
-    let defaultVaultPasswordUpdated = false;
+    let vaultPasswordUpdated = false;
 
     try {
         const backendPassmanClient = await PassmanClientService.getBackendPassmanClient();
         if (!backendPassmanClient) {
-            return { status: false, errorMessage: i18n.getMessage('could_not_get_passman_client'), result, defaultVaultPasswordUpdated };
+            return { status: false, errorMessage: i18n.getMessage('could_not_get_passman_client'), result, vaultPasswordUpdated };
         }
 
-        const defaultVaultInfo = await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo);
-        if (!defaultVaultInfo) {
-            return { status: false, errorMessage: i18n.getMessage('no_vault_info_in_extension_settings'), result, defaultVaultPasswordUpdated };
+        const vaultInfo = await SyncedVaultService.getVaultInfoByRefOrDefault(message.data.vaultRef);
+        if (!vaultInfo) {
+            return { status: false, errorMessage: i18n.getMessage('no_vault_info_in_extension_settings'), result, vaultPasswordUpdated };
         }
 
         // Uncached fetch of the full vault may take a while for a large vault and happens before
@@ -73,16 +76,16 @@ onMessage('repairVaultRecovery', async (message) => {
         sendMessage('vaultRecoveryProgress', { stage: 'loading', doneSteps: 0, totalSteps: 0 }).catch(() => {
         });
 
-        const vault = await backendPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, false);
+        const vault = await backendPassmanClient.getFullVaultByGuid(vaultInfo.guid, false);
         if (!vault) {
-            return { status: false, errorMessage: i18n.getMessage('could_not_get_selected_vault_by_guid'), result, defaultVaultPasswordUpdated };
+            return { status: false, errorMessage: i18n.getMessage('could_not_get_selected_vault_by_guid'), result, vaultPasswordUpdated };
         }
         await vault.refresh(false);
 
         const { preferredKeyId, candidates, credentialGuids, dryRun, destination, newVaultName, includeHealthy, skipDeleted } = message.data;
         if (!dryRun) {
             try {
-                await EncryptionErrorSkippedCredentialStore.clear(defaultVaultInfo.guid);
+                await EncryptionErrorSkippedCredentialStore.clear(vaultInfo.guid);
             } catch (exception) {
                 logger.error('[repairVaultRecovery] failed to clear skipped encryption errors', exception);
             }
@@ -109,21 +112,20 @@ onMessage('repairVaultRecovery', async (message) => {
             onError: (errorMessage) => logger.error('[repairVaultRecovery]', errorMessage),
         });
 
-        // Only the in-place destination rewraps credentials still on the current default vault;
+        // Only the in-place destination rewraps credentials still on the repaired vault;
         // the copy destinations leave the original vault (and therefore its stored password) untouched.
         if (!dryRun && result.succeeded > 0 && (destination ?? 'in_place') === 'in_place') {
             const preferredCandidate = candidates.find((candidate) => candidate.id === preferredKeyId);
             if (
                 preferredCandidate
-                && preferredCandidate.password !== defaultVaultInfo.password
+                && preferredCandidate.password !== vaultInfo.password
                 && vault.testVaultKey(preferredCandidate.password)
             ) {
-                await ServerConnectionDirectoryService.setDefaultVaultForActiveConnection({
-                    guid: defaultVaultInfo.guid,
+                vaultPasswordUpdated = await ServerConnectionDirectoryService.updateConfiguredVault(vaultInfo.connectionId, {
+                    guid: vaultInfo.guid,
                     name: vault.name,
                     password: preferredCandidate.password
                 });
-                defaultVaultPasswordUpdated = true;
             }
         }
 
@@ -131,9 +133,9 @@ onMessage('repairVaultRecovery', async (message) => {
             ? buildOriginalCredentialJsonByGuid(result.report.hits, (guid) => vault.getCredentialByGuid(guid))
             : undefined;
 
-        return { status: true, errorMessage: null, result, defaultVaultPasswordUpdated, originalCredentialJsonByGuid };
+        return { status: true, errorMessage: null, result, vaultPasswordUpdated, originalCredentialJsonByGuid };
     } catch (exception) {
         logger.error('[repairVaultRecovery]', exception);
-        return { status: false, errorMessage: i18n.getMessage('vault_recovery_repair_failed'), result, defaultVaultPasswordUpdated };
+        return { status: false, errorMessage: i18n.getMessage('vault_recovery_repair_failed'), result, vaultPasswordUpdated };
     }
 });

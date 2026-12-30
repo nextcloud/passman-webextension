@@ -17,6 +17,7 @@
 
     export let credentialData: DecryptedCredentialInterface;
     export let credential: Credential | null;  // only used for file encryption and upload
+    export let onUploadStarted: () => void = () => {};
 
     const isInPopup = Utils.isInPopup();
 
@@ -57,6 +58,7 @@
         if (input.files && input.files.length > 0 && credential) {
             const localFile: File = input.files[0];
             isUploading = true;
+            onUploadStarted();
 
             reader.onload = async (event) => {
                 if (!event.target?.result) {

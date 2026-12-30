@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+    import SyncedVaultService from "~/services/SyncedVaultService";
     import PassmanClientService from "~/services/PassmanClientService";
     import Loading from "~/spa_components/Loading.svelte";
     import type Vault from "@binsky/passman-client-ts/lib/Model/Vault";
@@ -21,7 +21,7 @@
     import { logger } from "~/services/ConsoleLoggingService";
     import FlexibleSectionsButtonLayout from "@/spa_partials/CredentialEditSections/FlexibleSectionsButtonLayout.svelte";
 
-    export let params: { guid?: string } = {};
+    export let params: { vaultGuid?: string, guid?: string } = {};
     let pageIsLoading = true;
     let lockSaveButton = false;
     let vault: Vault | null = null;
@@ -68,9 +68,10 @@
         logger.debug(params);
         PassmanClientService.getPopupPassmanClient().then(async (popupPassmanClient) => {
             if (popupPassmanClient) {
-                ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
-                    if (!defaultVaultInfo) {
-                        logger.error("No default vault info found");
+                SyncedVaultService.getVaultInfos('all').then(async (vaultInfos) => {
+                    const vaultInfo = vaultInfos.find((info) => info.guid === params.vaultGuid);
+                    if (!vaultInfo) {
+                        logger.error("No vault info found");
                         // I don't think we need a special translated error message here, because this is an internal error, that should really never happen
                         NotyService.notyError(i18n.getMessage('credential_update_error'));
                         pageIsLoading = false;
@@ -84,13 +85,13 @@
                         return;
                     }
                     try {
-                        let myVault = await popupPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, true);
-                        if (myVault && myVault.testVaultKey(defaultVaultInfo.password)) {
-                            myVault.vaultKey = defaultVaultInfo.password;
-                            if (myVault.credentials.length <= 1) {
-                                await myVault.refresh(true);
-                            }
-                            vault = myVault;
+                        const loadResult = await SyncedVaultService.loadVault(popupPassmanClient, vaultInfo, {
+                            cached: true,
+                            refreshIfEmpty: 'cached',
+                            refetchIfLocked: true
+                        });
+                        if (loadResult.status === 'unlocked') {
+                            vault = loadResult.vault;
 
                             credential = vault.getCredentialByGuid(params.guid) ?? null;
                             if (credential === undefined) {
@@ -104,6 +105,8 @@
                             } else {
                                 NotyService.notyError(i18n.getMessage('could_not_find_selected_credential'));
                             }
+                        } else if (loadResult.status === 'failed') {
+                            NotyService.notyError(i18n.getMessage('could_not_get_or_decrypt_vault'));
                         } else {
                             NotyService.notyError(i18n.getMessage('could_not_decrypt_vault'));
                         }

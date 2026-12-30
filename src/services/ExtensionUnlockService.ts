@@ -1,15 +1,10 @@
 import CustomStorageService from "./CustomStorageService";
 import ExtensionAutoUnlockService from "./ExtensionAutoUnlockService";
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "./ExtensionSettingsService";
 import PassmanClientService from "./PassmanClientService";
-import type Vault from "@binsky/passman-client-ts/lib/Model/Vault";
+import SyncedVaultService, { type UnlockedVault, type VaultSelection } from "./SyncedVaultService";
 import { ExtensionBadgeService } from "./backend/ExtensionBadgeService";
 import ContextMenuService from "./backend/ContextMenuService";
-import type { PassmanClient } from "@binsky/passman-client-ts/lib/PassmanClient";
-import type { BackendPassmanClient } from "@/lib/BackendPassmanClient";
-import browser from "webextension-polyfill";
-import { sendMessage } from "@/entrypoints/background/messaging";
-import { RemoteCallableFunctionNames, RemoteCallableFunctions } from "@/entrypoints/content/remoteCallableFunctions";
+import ContentScriptService from "./backend/ContentScriptService";
 import { SecureStorage } from "@/lib/secure-storage";
 import ConsoleLoggingService, { logger } from "./ConsoleLoggingService";
 
@@ -48,7 +43,7 @@ export default class ExtensionUnlockService {
             await SecureStorage.exportStorageKeyBase64(storageKey)
         );
         ExtensionBadgeService.updateAllTabsIcon(isFrontendCall);
-        this.notifyReloadContentScriptPicker();
+        void ContentScriptService.reloadPickerInActiveTabs();
         await ConsoleLoggingService.refreshLogLevel().catch(() => {
             // logging should not block unlock
         });
@@ -66,27 +61,7 @@ export default class ExtensionUnlockService {
         PassmanClientService.invalidatePassmanClients();
         ExtensionBadgeService.displayLockIcons();
         ContextMenuService.reCreateContextMenuParentItems(false);
-        this.notifyReloadContentScriptPicker();
-    }
-
-    protected static notifyReloadContentScriptPicker() {
-        // Query the current active tab
-        browser.tabs.query({ active: true, currentWindow: true }).then(async (tabs) => {
-            if (tabs[0]?.id) {
-                try {
-                    await sendMessage(
-                        RemoteCallableFunctions.remoteFunctionCallMessageName,
-                        {
-                            method: RemoteCallableFunctionNames.reloadPicker,
-                        },
-                        tabs[0]?.id
-                    );
-                } catch (e) {
-                    // fails for non-content-injectable tabs like "chrome://extensions/"
-                    logger.warn("notifyReloadContentScriptPicker failed due to an error. This usually fails for non-content-injectable tabs.", e);
-                }
-            }
-        });
+        void ContentScriptService.reloadPickerInAllTabs();
     }
 
     /**
@@ -179,48 +154,32 @@ export default class ExtensionUnlockService {
     }
 
     /**
-     * Returns the unlocked default vault if possible. It does not refresh the vault to load credentials from the api.
+     * Returns the selected vaults that can be loaded and unlocked, or an empty array if the extension is locked.
+     * Vaults without custom credentials are refreshed, all others are served from the cache if possible.
+     * @param selection Defaults to the vault scope of the extension settings.
      */
-    public static async getUnlockedDefaultVault(isFrontendCall = false): Promise<Vault | undefined> {
-        return await ExtensionUnlockService.isUnlocked().then(async (isUnlocked) => {
-            if (isUnlocked) {
-                let passmanClientPromise: Promise<PassmanClient> | Promise<BackendPassmanClient | null>;
-                if (isFrontendCall) {
-                    passmanClientPromise = PassmanClientService.getPopupPassmanClient();
-                } else {
-                    passmanClientPromise = PassmanClientService.getBackendPassmanClient();
-                }
-                return await passmanClientPromise.then(async (passmanClient) => {
-                    if (passmanClient) {
-                        return await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
-                            if (defaultVaultInfo) {
-                                try {
-                                    let myVault = await passmanClient.getFullVaultByGuid(defaultVaultInfo.guid, true);
-                                    if (myVault) {
-                                        if (myVault.vaultKey === undefined || myVault.vaultKey === null) {
-                                            // seems not to be unlocked yet
-                                            if (myVault.testVaultKey(defaultVaultInfo.password)) {
-                                                // unlock successful
-                                                myVault.vaultKey = defaultVaultInfo.password;
-                                                return myVault;
-                                            } else {
-                                                return;
-                                            }
-                                        }
-                                        return myVault;
-                                    }
-                                } catch (exception) {
-                                    // Could not get or decrypt vault
-                                    logger.error(exception);
-                                }
-                            } else {
-                                logger.error("No default vault info found");
-                                return;
-                            }
-                        });
-                    }
-                });
-            }
+    public static async getUnlockedVaults(selection?: VaultSelection, isFrontendCall = false): Promise<UnlockedVault[]> {
+        if (!await ExtensionUnlockService.isUnlocked()) {
+            return [];
+        }
+
+        const passmanClient = isFrontendCall
+            ? await PassmanClientService.getPopupPassmanClient()
+            : await PassmanClientService.getBackendPassmanClient();
+        if (!passmanClient) {
+            return [];
+        }
+
+        const vaultInfos = await SyncedVaultService.resolveVaultInfos(selection);
+        if (vaultInfos.length === 0) {
+            logger.error("No vault info found");
+            return [];
+        }
+
+        const loadResults = await SyncedVaultService.loadVaults(passmanClient, vaultInfos, {
+            cached: true,
+            refreshIfEmpty: 'cached'
         });
+        return loadResults.filter((result) => result.status === 'unlocked');
     }
 }

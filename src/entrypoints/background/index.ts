@@ -36,6 +36,8 @@ import './messages/probeServerConnection';
 import './messages/recreateOfflineCachePersistence';
 import './messages/scanVaultRecovery';
 import './messages/repairVaultRecovery';
+import './messages/updateSyncedVaults';
+import './messages/getSyncedVaults';
 import { executeOnMessageListenerRegistration } from "@/entrypoints/background/messaging";
 import { DoorhangerPendingCredentialService } from "@/services/backend/DoorhangerPendingCredentialService";
 

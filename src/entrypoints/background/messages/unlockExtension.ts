@@ -1,4 +1,4 @@
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+import SyncedVaultService from "~/services/SyncedVaultService";
 import PassmanClientService from "~/services/PassmanClientService";
 import ExtensionUnlockService from "~/services/ExtensionUnlockService";
 import { onMessage } from '../messaging';
@@ -30,13 +30,14 @@ onMessage('unlockExtension', async (message) => {
                 logger.debug("backendPassmanClient", backendPassmanClient);
 
                 if (backendPassmanClient) {
-                    const defaultVaultInfo = await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo);
+                    const vaultInfos = await SyncedVaultService.getVaultInfos('all');
 
-                    if (defaultVaultInfo) {
-                        await backendPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, false);
+                    if (vaultInfos.length > 0) {
+                        // refreshes all synced vaults, independent of the vault scope; failures are logged per vault
+                        await SyncedVaultService.loadVaults(backendPassmanClient, vaultInfos, { cached: false });
                         await backendPassmanClient.preloadVaults();
                     } else {
-                        logger.error('No vault info provided by ExtensionSettingsService.getPartialExtensionSettings');
+                        logger.error('No configured vault found');
                     }
                 }
             } catch (exception) {

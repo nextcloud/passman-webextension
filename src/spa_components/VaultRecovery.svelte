@@ -24,7 +24,8 @@
     import OriginalCredentialJson from "~/spa_partials/VaultRecovery/OriginalCredentialJson.svelte";
     import { i18n } from "~/lib/i18n";
     import { sendMessage, onMessageDirect } from "@/entrypoints/background/messaging";
-    import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+    import VaultSelect from "~/spa_partials/FormElements/VaultSelect.svelte";
+    import SyncedVaultService, { type SyncedVaultInfo } from "~/services/SyncedVaultService";
     import ExtensionUnlockService from "~/services/ExtensionUnlockService";
     import NotyService from "~/services/frontend/NotyService";
     import { logger } from "~/services/ConsoleLoggingService";
@@ -65,7 +66,14 @@
 
     let pageIsLoading = $state(true);
     let guardErrorMessage = $state<string | null>(null);
-    let vaultName = $state<string | null>(null);
+    /** All synced vaults of the active connection, default vault first. */
+    let vaultInfos = $state<SyncedVaultInfo[]>([]);
+    let selectedVaultGuid = $state('');
+    const selectedVaultInfo = $derived(vaultInfos.find((info) => info.guid === selectedVaultGuid) ?? null);
+    const selectedVaultRef = $derived(selectedVaultInfo ? {
+        connectionId: selectedVaultInfo.connectionId,
+        vaultGuid: selectedVaultInfo.guid
+    } : undefined);
 
     let preferredPassword = $state('');
     let alternateCandidates = $state<AlternateCandidate[]>([{ id: 'old-1', password: '' }]);
@@ -82,7 +90,7 @@
     /** Original ciphertext snapshots for expanded scan rows; from the last dry run. */
     let originalCredentialJsonByGuid = $state<Record<string, string>>({});
     let repairResult = $state<VaultRecoveryRepairResultInterface | null>(null);
-    let defaultVaultPasswordUpdated = $state(false);
+    let vaultPasswordUpdated = $state(false);
     /** Fingerprint of the config a dry run last validated; `null` whenever Apply must not be trusted yet. */
     let lastDryRunFingerprint = $state<string | null>(null);
     /** Collapses the scan results card after a repair/copy to save space; re-expanded by the next scan or manually. */
@@ -100,6 +108,7 @@
     );
     /** Changes whenever anything that would change a dry run's outcome changes. */
     const configFingerprint = $derived(JSON.stringify({
+        vault: selectedVaultRef,
         preferred: preferredPassword,
         alts: alternateCandidates.map((candidate) => candidate.password),
         skipDeleted
@@ -147,6 +156,23 @@
     const showDestinationSection = $derived(visibleHits.length > 0);
     /** In-place repair only rewrites actionable hits. Copy destinations can still export or copy an all-healthy vault. */
     const inPlaceHasNothingToRepair = $derived(destination === 'in_place' && actionableHits.length === 0);
+
+    /** Start over with another vault, since passwords and results of the previous one do not apply to it. */
+    const selectVault = (guid: string) => {
+        selectedVaultGuid = guid;
+        preferredPassword = selectedVaultInfo?.password ?? '';
+        newVaultName = selectedVaultInfo ? `${selectedVaultInfo.name} (recovered)` : '';
+        alternateCandidates = [{ id: `old-${nextAlternateIndex++}`, password: '' }];
+        formErrors = [];
+        report = null;
+        selectedGuids = new Set();
+        dryRunRepairByGuid = {};
+        originalCredentialJsonByGuid = {};
+        repairResult = null;
+        vaultPasswordUpdated = false;
+        lastDryRunFingerprint = null;
+        scanResultsCollapsed = false;
+    };
 
     const addAlternateCandidate = () => {
         alternateCandidates = [...alternateCandidates, { id: `old-${nextAlternateIndex++}`, password: '' }];
@@ -208,7 +234,7 @@
 
         scanning = true;
         repairResult = null;
-        defaultVaultPasswordUpdated = false;
+        vaultPasswordUpdated = false;
         dryRunRepairByGuid = {};
         originalCredentialJsonByGuid = {};
         lastDryRunFingerprint = null;
@@ -218,6 +244,7 @@
         const fingerprint = configFingerprint;
         try {
             const response: RepairVaultRecoveryResponse = await sendMessage('repairVaultRecovery', {
+                vaultRef: selectedVaultRef,
                 preferredKeyId: PREFERRED_ID,
                 candidates: buildCandidates(),
                 dryRun: true,
@@ -302,6 +329,7 @@
         progress = null;
         try {
             const response: RepairVaultRecoveryResponse = await sendMessage('repairVaultRecovery', {
+                vaultRef: selectedVaultRef,
                 preferredKeyId: PREFERRED_ID,
                 candidates: buildCandidates(),
                 credentialGuids: credentialGuidsForDestination(),
@@ -314,7 +342,13 @@
 
             if (response.status && response.result) {
                 repairResult = response.result;
-                defaultVaultPasswordUpdated = response.defaultVaultPasswordUpdated;
+                vaultPasswordUpdated = response.vaultPasswordUpdated;
+                if (vaultPasswordUpdated) {
+                    // keep the stored password current, in case the user switches to another vault and back
+                    vaultInfos = vaultInfos.map((info) =>
+                        info.guid === selectedVaultGuid ? { ...info, password: preferredPassword } : info
+                    );
+                }
                 // Force a fresh dry run before anything can be applied again:
                 // the original vault (in_place) or the selection's relevance (new_vault/passman_json) may
                 // no longer match what was just scanned.
@@ -464,13 +498,13 @@
                 return;
             }
 
-            const defaultVaultInfo = await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo);
-            if (!defaultVaultInfo) {
+            vaultInfos = await SyncedVaultService.getVaultInfos('all');
+            if (vaultInfos.length === 0) {
                 guardErrorMessage = i18n.getMessage('no_default_vault_info_found');
             } else {
-                preferredPassword = defaultVaultInfo.password;
-                newVaultName = `${defaultVaultInfo.name} (recovered)`;
-                vaultName = defaultVaultInfo.name;
+                // optional preselection: #/vaultRecovery?vault=<guid>
+                const requestedGuid = new URLSearchParams(location.hash.split('?')[1] ?? '').get('vault');
+                selectVault((vaultInfos.find((info) => info.guid === requestedGuid) ?? vaultInfos[0]).guid);
             }
             pageIsLoading = false;
         });
@@ -490,10 +524,21 @@
         <div>
             <h2 class="text-xl font-semibold my-2">{i18n.getMessage('vault_recovery')}</h2>
             <p class="text-sm text-gray-500 mt-1">{i18n.getMessage('vault_recovery_description')}</p>
-            {#if vaultName}
+            {#if vaultInfos.length > 1}
+                <label class="text-sm mt-3 flex items-center gap-2">
+                    {i18n.getMessage('select_vault')}
+                    <VaultSelect
+                        id="vaultRecoveryVault"
+                        {vaultInfos}
+                        value={selectedVaultGuid}
+                        onSelect={selectVault}
+                        disabled={busy}
+                    />
+                </label>
+            {:else if selectedVaultInfo}
                 <p class="text-xs text-gray-500 mt-3 flex items-center gap-1">
                     <Icon data={database} width={14} height={14}/>
-                    {i18n.getMessage('vault_recovery_working_on_vault', [vaultName])}
+                    {i18n.getMessage('vault_recovery_working_on_vault', [selectedVaultInfo.name])}
                 </p>
             {/if}
 
@@ -835,8 +880,12 @@
                         String(repairResult.failed),
                     ])}
                 </p>
-                {#if defaultVaultPasswordUpdated}
-                    <p class="text-sm text-green-600">{i18n.getMessage('vault_recovery_preferred_password_updated')}</p>
+                {#if vaultPasswordUpdated}
+                    <p class="text-sm text-green-600">
+                        {selectedVaultGuid === vaultInfos[0]?.guid
+                            ? i18n.getMessage('vault_recovery_preferred_password_updated')
+                            : i18n.getMessage('vault_recovery_additional_vault_password_updated')}
+                    </p>
                 {/if}
                 {#if repairResult.destination === 'new_vault' && repairResult.createdVaultGuid}
                     <p class="text-sm text-green-700 dark:text-green-300">

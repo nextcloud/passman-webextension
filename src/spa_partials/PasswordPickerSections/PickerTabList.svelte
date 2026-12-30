@@ -9,6 +9,7 @@
 
     export let selectedSection: PASSWORD_PICKER_SECTIONS;
     export let enableEmailAsUsernameFallbackFilling: boolean;
+    export let showVaultName: boolean = false;
 
     let allDecryptedPartialCredentialData: DecryptedPartialCredentialData[] = [];
 
@@ -20,8 +21,8 @@
 <div class="tab-list-content">
     {#if allDecryptedPartialCredentialData && allDecryptedPartialCredentialData.length > 0}
         <div class="flex flex-col items-center justify-center">
-            {#each allDecryptedPartialCredentialData as decryptedPartialCredentialData (decryptedPartialCredentialData.guid)}
-                <PickerCredentialListElement bind:decryptedPartialCredentialData bind:enableEmailAsUsernameFallbackFilling/>
+            {#each allDecryptedPartialCredentialData as decryptedPartialCredentialData (decryptedPartialCredentialData.key)}
+                <PickerCredentialListElement bind:decryptedPartialCredentialData bind:enableEmailAsUsernameFallbackFilling {showVaultName}/>
             {/each}
         </div>
     {:else}

@@ -16,6 +16,8 @@ import { DynamicFormDetectionService } from "~/services/frontend/DynamicFormDete
 import { DoorhangerService } from "~/services/frontend/DoorhangerService";
 import { GetPickerPageSettingsResponse } from "@/entrypoints/background/messages/getPickerPageSettings";
 import type { PageRulesInterface } from "@/services/PageRulesService";
+import type { SelectableVault } from "@/entrypoints/background/messages/getSyncedVaults";
+import type { VaultRef } from "~/lib/credentialRef";
 import { logger } from "~/services/ConsoleLoggingService";
 
 export enum PASSWORD_PICKER_SECTIONS {
@@ -30,6 +32,12 @@ export class PasswordPickerService {
     private static showPickerCallback: (left: number, top: number, maxZ: any) => void;
     private static hidePickerCallback: () => void;
     public static decryptedPartialCredentialData: DecryptedPartialCredentialData[] = [];
+    /** True if the credentials of at least one vault are missing in decryptedPartialCredentialData. */
+    private static credentialListIsIncomplete = false;
+    /** Increased by every (re)load and reset of the credential list, to ignore outdated responses. */
+    private static credentialListGeneration = 0;
+    /** True if the credential list has been requested for the current page, so not for pages without a login form. */
+    private static credentialListIsRequested = false;
     protected static modifiedInputElementsIconRemovalCallbacks: (() => void)[] = [];
 
     /**
@@ -48,17 +56,12 @@ export class PasswordPickerService {
             onUrlMatchedCredentials: (credentials) => {
                 // Keep it disabled as long as the doorhanger logic is in experimental state nt prevent unexpected password picker behavior
                 // Main reason to keep it disabled is to be sure not to work-around picker expected credential filters
+                // The doorhanger list also contains credentials of vaults that are excluded by the vault scope setting
                 // PasswordPickerService.decryptedPartialCredentialData = credentials;
             },
-            onCredentialUpsert: (credential) => {
-                const index = PasswordPickerService.decryptedPartialCredentialData.findIndex(
-                    (c) => c.guid === credential.guid
-                );
-                if (index === -1) {
-                    PasswordPickerService.decryptedPartialCredentialData.push(credential);
-                } else {
-                    PasswordPickerService.decryptedPartialCredentialData[index] = credential;
-                }
+            onCredentialsChanged: () => {
+                // reload instead of adding it directly, since its vault may be excluded by the vault scope setting
+                void PasswordPickerService.loadCredentialsForPage();
             }
         });
 
@@ -123,14 +126,10 @@ export class PasswordPickerService {
 
             // Only fetch credentials if we haven't already (to avoid duplicate requests)
             if (PasswordPickerService.decryptedPartialCredentialData.length === 0) {
-                sendMessage('getPartiallyDecryptedFilteredCredentialsList', {
-                    filterText: pageUrl,
-                    filterType: GetCredentialsListMessagingFilterType.SEARCH_BY_URL,
-                    getCachedIfPossible: true
-                }).then(async (value) => {
-                    logger.debug('Found ' + value.decryptedPartialCredentialData.length + ' logins for this site');
-                    PasswordPickerService.decryptedPartialCredentialData = value.decryptedPartialCredentialData;
-                    PasswordPickerService.performAutofillIfEnabled(pickerPageSettings.mergedPageRules);
+                PasswordPickerService.loadCredentialsForPage().then((isLoaded) => {
+                    if (isLoaded) {
+                        PasswordPickerService.performAutofillIfEnabled(pickerPageSettings.mergedPageRules);
+                    }
                 });
             } else {
                 // no need to refetch decrypted credential data, if we already have it
@@ -139,12 +138,69 @@ export class PasswordPickerService {
         }
     }
 
+    /**
+     * Load the credentials matching the current page, from the vaults selected by the vault scope setting.
+     * @returns false if the list has not been updated
+     */
+    private static loadCredentialsForPage = async (): Promise<boolean> => {
+        const generation = ++PasswordPickerService.credentialListGeneration;
+        PasswordPickerService.credentialListIsRequested = true;
+        try {
+            const response = await sendMessage('getPartiallyDecryptedFilteredCredentialsList', {
+                filterText: window.location.href,
+                filterType: GetCredentialsListMessagingFilterType.SEARCH_BY_URL,
+                getCachedIfPossible: true
+            });
+            if (generation !== PasswordPickerService.credentialListGeneration || !response.status) {
+                return false;
+            }
+            logger.debug('Found ' + response.decryptedPartialCredentialData.length + ' logins for this site');
+            PasswordPickerService.decryptedPartialCredentialData = response.decryptedPartialCredentialData;
+            PasswordPickerService.credentialListIsIncomplete = response.failedVaults.length > 0;
+            return true;
+        } catch (error) {
+            logger.error('Error loading credentials for this site:', error);
+            return false;
+        }
+    }
+
+    private static resetCredentials = () => {
+        PasswordPickerService.credentialListGeneration++;
+        PasswordPickerService.decryptedPartialCredentialData = [];
+        PasswordPickerService.credentialListIsIncomplete = false;
+        PasswordPickerService.credentialListIsRequested = false;
+    }
+
+    /**
+     * Drop the credentials of the current page and request them again (if they have been requested before),
+     * after the synced vaults or the vault scope have been changed.
+     * The old list is dropped first, so that removed credentials are gone even if the request fails.
+     * Does not autofill, since this also runs in tabs where the user may already have typed something into the form.
+     */
+    public static readonly reloadCredentials = async (): Promise<void> => {
+        const wasRequested = PasswordPickerService.credentialListIsRequested;
+        PasswordPickerService.resetCredentials();
+        // an open picker keeps its own copy of the credentials until it is opened again
+        PasswordPickerService.hidePicker();
+        if (wasRequested) {
+            await PasswordPickerService.loadCredentialsForPage();
+        }
+    }
+
+    /**
+     * Only fills in an unambiguous match, so not if there are multiple credentials (of any vault),
+     * or if a vault that may contain another match could not be loaded.
+     */
     private static performAutofillIfEnabled = (pageRules: PageRulesInterface) => {
         if (pageRules.autofillEnabled === false) {
             return;
         }
         sendMessage('getAutofillEnabledState').then(async (value) => {
-            if (value.autofillEnabled === true && PasswordPickerService.decryptedPartialCredentialData.length === 1) {
+            if (
+                value.autofillEnabled === true
+                && !PasswordPickerService.credentialListIsIncomplete
+                && PasswordPickerService.decryptedPartialCredentialData.length === 1
+            ) {
                 const credentialToAutofill = PasswordPickerService.decryptedPartialCredentialData[0];
                 LegacyFormManagerService.fillFields(
                     credentialToAutofill.username ?? undefined,
@@ -173,7 +229,7 @@ export class PasswordPickerService {
 
             // Resetting decryptedPartialCredentialData is usually only needed if ignorePath is false, because we then need to refetch the credentials
             if (!pickerPageSettings.mergedPageRules.ignorePath) {
-                PasswordPickerService.decryptedPartialCredentialData = [];
+                PasswordPickerService.resetCredentials();
             }
             PasswordPickerService.processLoginForms(pickerPageSettings);
 
@@ -212,7 +268,7 @@ export class PasswordPickerService {
         DoorhangerService.unload();
         
         // Clear credentials data
-        PasswordPickerService.decryptedPartialCredentialData = [];
+        PasswordPickerService.resetCredentials();
     }
 
     public static readonly hidePicker = () => {
@@ -373,14 +429,30 @@ export class PasswordPickerService {
         });
     }
 
-    public static createCredentialFromPicker = (credentialData: Partial<DecryptedCredentialInterface>): Promise<CreateCredentialForPickerMessagingResponse> => {
+    /** All vaults a new credential can be saved in, default vault first. */
+    public static getSyncedVaults = async (): Promise<SelectableVault[]> => {
+        try {
+            return (await sendMessage('getSyncedVaults')).vaults;
+        } catch (error) {
+            logger.error('Error getting synced vaults:', error);
+            return [];
+        }
+    }
+
+    /**
+     * @param vaultRef vault to save the credential in, defaults to the default vault
+     */
+    public static createCredentialFromPicker = (
+        credentialData: Partial<DecryptedCredentialInterface>,
+        vaultRef?: VaultRef
+    ): Promise<CreateCredentialForPickerMessagingResponse> => {
         return sendMessage('createCredentialForPicker', {
-            credentialData: credentialData
+            credentialData: credentialData,
+            vaultRef
         }).then(async (value: CreateCredentialForPickerMessagingResponse) => {
             logger.debug('Credential creation result:', value);
-            if (value.status && value.decryptedPartialCredentialData) {
-                // this way we don't need to reload the full picker data, but just add the new credential to the list
-                PasswordPickerService.decryptedPartialCredentialData.push(value.decryptedPartialCredentialData);
+            if (value.status) {
+                await PasswordPickerService.loadCredentialsForPage();
             }
             return value;
         });

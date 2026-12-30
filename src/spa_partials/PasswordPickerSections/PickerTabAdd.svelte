@@ -10,9 +10,15 @@
     import OnClickButton from "~/spa_partials/InteractionElements/OnClickButton.svelte";
     import Icon from "svelte-awesome/components/Icon.svelte";
     import { refresh, save } from "svelte-awesome/icons";
+    import VaultSelect from "~/spa_partials/FormElements/VaultSelect.svelte";
+    import type { SelectableVault } from "@/entrypoints/background/messages/getSyncedVaults";
     import { logger } from "~/services/ConsoleLoggingService";
 
     export let selectedSection: PASSWORD_PICKER_SECTIONS;
+    export let syncedVaults: SelectableVault[] = [];
+
+    /** Null as long as the user has not selected another vault than the default vault. */
+    let selectedVaultGuid: string | null = null;
 
     let credentialData: Partial<DecryptedCredentialInterface> = {};
     let password = "", passwordRepeat = "";
@@ -46,7 +52,11 @@
         saveMessageType = "";
 
         try {
-            const result = await PasswordPickerService.createCredentialFromPicker(credentialData);
+            const vault = syncedVaults.find((syncedVault) => syncedVault.guid === selectedVaultGuid);
+            const result = await PasswordPickerService.createCredentialFromPicker(
+                credentialData,
+                vault && { connectionId: vault.connectionId, vaultGuid: vault.guid }
+            );
 
             if (result.status) {
                 saveMessage = i18n.getMessage('credential_created');
@@ -107,6 +117,19 @@
 
 {#if credentialData}
     <h2 class="text-sm font-bold mb-3">{i18n.getMessage('save_site')}</h2>
+
+    {#if syncedVaults.length > 1}
+        <div class="mb-2">
+            <label for="picker_vault" class="text-sm font-medium block mb-1">{i18n.getMessage('vault')}</label>
+            <VaultSelect
+                id="picker_vault"
+                vaultInfos={syncedVaults}
+                value={selectedVaultGuid ?? syncedVaults[0].guid}
+                onSelect={(guid) => selectedVaultGuid = guid}
+                disabled={isSaving}
+            />
+        </div>
+    {/if}
 
     <CustomInputField
         id="label"

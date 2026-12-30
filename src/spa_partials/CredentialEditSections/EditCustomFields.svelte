@@ -18,6 +18,7 @@
 
     export let credentialData: DecryptedCredentialInterface;
     export let credential: Credential | null;  // only used for file encryption and upload
+    export let onUploadStarted: () => void = () => {};
 
     const isInPopup = Utils.isInPopup();
     let newFieldLabel = '';
@@ -62,6 +63,7 @@
         if (newFieldType === 'file' && credential) {
             if (newSelectedLocalFile) {
                 lockAddButton = true;
+                onUploadStarted();
                 const reader = new FileReader();
 
                 const _newSelectedLocalFile = newSelectedLocalFile;

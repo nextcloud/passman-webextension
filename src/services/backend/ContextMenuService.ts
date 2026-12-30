@@ -8,6 +8,10 @@ import browser from "webextension-polyfill";
 import { sendMessage } from "@/entrypoints/background/messaging";
 import { i18n } from "~/lib/i18n";
 import { logger } from "@/services/ConsoleLoggingService";
+import { buildCredentialKey, parseCredentialKey } from "@/lib/credentialRef";
+import type { SyncedVaultInfo } from "@/services/SyncedVaultService";
+
+export type ContextMenuCredential = { credential: Credential, vaultInfo: SyncedVaultInfo };
 
 enum ContextMenuItemId {
     GENERATE_PASSWORD = 'GENERATE_PASSWORD',
@@ -62,18 +66,22 @@ export default class ContextMenuService {
                     break;
                 default:
                     // a credential specific context menu item has been clicked
-                    const [action, credentialGuid] = info.menuItemId.toString().split(':', 2);
-
-                    const vault = await ExtensionUnlockService.getUnlockedDefaultVault();
-                    if (vault && vault.credentials.length <= 1) {
-                        await vault.refresh(true);
+                    // (item id format: "<action>:<credential key>", where only the credential key can contain further colons)
+                    const menuItemId = info.menuItemId.toString();
+                    const separatorIndex = menuItemId.indexOf(':');
+                    const action = menuItemId.slice(0, separatorIndex);
+                    const credentialRef = separatorIndex === -1 ? null : parseCredentialKey(menuItemId.slice(separatorIndex + 1));
+                    if (!credentialRef) {
+                        break;
                     }
-                    if (!vault) {
+
+                    const [unlockedVault] = await ExtensionUnlockService.getUnlockedVaults(credentialRef);
+                    if (!unlockedVault) {
                         logger.error("No vault found");
                         break;
                     }
 
-                    const credential = vault.getCredentialByGuid(credentialGuid);
+                    const credential = unlockedVault.vault.getCredentialByGuid(credentialRef.guid);
                     if (credential) {
                         switch (action) {
                             case ContextMenuItemId.COPY_USERNAME:
@@ -174,7 +182,7 @@ export default class ContextMenuService {
      * Does not include any vault or extension unlock check. That has to be done before by the caller!
      * @param credentials
      */
-    public static readonly updateActiveTabSpecificContextMenuItems = (credentials: Credential[]) => {
+    public static readonly updateActiveTabSpecificContextMenuItems = (credentials: ContextMenuCredential[]) => {
         const fields = [
             { credentialFieldName: 'username' as CredentialField, parentMenuItemId: ContextMenuItemId.COPY_USERNAME, atLeastOneCredentialFieldFound: false },
             { credentialFieldName: 'email' as CredentialField, parentMenuItemId: ContextMenuItemId.COPY_EMAIL, atLeastOneCredentialFieldFound: false },
@@ -187,7 +195,17 @@ export default class ContextMenuService {
         // offer autofill parent context menu entry, if at least one "autofill able" credential has been found
         let foundAtLeastOneAutofillableCredential = false;
 
-        for (const credential of credentials) {
+        // the vault name is only required to distinguish credentials if they come from different vaults
+        const showVaultName = new Set(credentials.map(({ vaultInfo }) => vaultInfo.guid)).size > 1;
+
+        for (const { credential, vaultInfo } of credentials) {
+            const credentialKey = buildCredentialKey({
+                connectionId: vaultInfo.connectionId,
+                vaultGuid: vaultInfo.guid,
+                guid: credential.guid
+            });
+            const title = showVaultName ? `${credential.label} (${vaultInfo.name})` : credential.label;
+
             // offer autofill field for this credential, if at least one "autofill able" field has been found
             let foundAtLeastOneAutofillableFieldForCredential = false;
 
@@ -196,8 +214,8 @@ export default class ContextMenuService {
                 if (credential[field.credentialFieldName]) {
                     fields[f].atLeastOneCredentialFieldFound = true;
                     ContextMenuService.createContextMenuItem(
-                        field.parentMenuItemId + ':' + credential.guid,
-                        credential.label,
+                        field.parentMenuItemId + ':' + credentialKey,
+                        title,
                         field.parentMenuItemId
                     );
 
@@ -211,8 +229,8 @@ export default class ContextMenuService {
             if (foundAtLeastOneAutofillableFieldForCredential) {
                 foundAtLeastOneAutofillableCredential = true;
                 ContextMenuService.createContextMenuItem(
-                    ContextMenuItemId.AUTO_FILL + ':' + credential.guid,
-                    credential.label,
+                    ContextMenuItemId.AUTO_FILL + ':' + credentialKey,
+                    title,
                     ContextMenuItemId.AUTO_FILL
                 );
             }

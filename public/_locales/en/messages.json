@@ -379,6 +379,70 @@
     "message": "Select the vault that you want to keep in sync with the web browser.",
     "description": "Select the vault that you want to keep in sync with the web browser."
   },
+  "all_vaults": {
+    "message": "All vaults",
+    "description": "Option to show the credentials of all synced vaults"
+  },
+  "additional_vaults": {
+    "message": "Additional vaults",
+    "description": "Title of the settings section for vaults that are synced in addition to the default vault"
+  },
+  "additional_vaults_desc": {
+    "message": "Credentials from these vaults are available in addition to the default vault.",
+    "description": "Explains the additional vaults settings section"
+  },
+  "additional_vaults_none_available": {
+    "message": "There are no other vaults on this server connection.",
+    "description": "Shown if no further vault can be added in the additional vaults settings section"
+  },
+  "additional_vault_add": {
+    "message": "Add vault",
+    "description": "Label of the select box to choose a vault that should be synced additionally"
+  },
+  "additional_vault_make_default": {
+    "message": "Make default",
+    "description": "Button to make an additional vault the default vault; could also be interpreset as \"Set as default\""
+  },
+  "additional_vault_change_password": {
+    "message": "Update password",
+    "description": "Button to enter the current password of an additional vault. Does not change the password of the vault itself"
+  },
+  "additional_vault_remove_confirm": {
+    "message": "Stop syncing the vault \"$VAULT_NAME$\"? The vault on the server will not be deleted.",
+    "description": "Confirmation before an additional vault is removed from the extension",
+    "placeholders": {
+      "vault_name": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "vault_scope_label": {
+    "message": "Use credentials from",
+    "description": "Label of the select box to choose between all vaults and only the default vault"
+  },
+  "vault_scope_default": {
+    "message": "Default vault only",
+    "description": "Option to only use the credentials of the default vault"
+  },
+  "vault_scope_desc": {
+    "message": "Applies to the credential list, the password picker and autofill.",
+    "description": "Explains where the selected vaults are used"
+  },
+  "vault_locked_by_file_hint": {
+    "message": "The vault cannot be changed after a file has been uploaded.",
+    "description": "Shown below the disabled vault select box when creating a credential"
+  },
+  "failed_vaults_hint": {
+    "message": "Could not load these vaults: $VAULT_NAMES$",
+    "description": "Shown above the credential list if the credentials of some vaults are missing",
+    "placeholders": {
+      "vault_names": {
+        "content": "$1",
+        "example": "Work, Family"
+      }
+    }
+  },
   "enter_master_password": {
     "message": "Enter master password",
     "description": "Enter master password"
@@ -1667,6 +1731,16 @@
     "message": "Untitled credential",
     "description": "Fallback label when a doorhanger update candidate has no label"
   },
+  "doorhanger_unchecked_vaults": {
+    "message": "This login may already be stored in vaults that could not be checked: $VAULT_NAMES$",
+    "description": "Doorhanger warning when offering to add a new credential while some vaults could not be loaded",
+    "placeholders": {
+      "vault_names": {
+        "content": "$1",
+        "example": "Work, Family"
+      }
+    }
+  },
   "doorhanger_settings": {
     "message": "Doorhanger",
     "description": "Extended settings section title for doorhanger appearance"
@@ -2024,6 +2098,10 @@
   "vault_recovery_preferred_password_updated": {
     "message": "Your default vault password was updated to the preferred password.",
     "description": "Shown after the stored default vault password was migrated to the preferred candidate"
+  },
+  "vault_recovery_additional_vault_password_updated": {
+    "message": "The stored password of this vault was updated to the preferred password.",
+    "description": "Shown after the stored password of an additional (not the default) vault was migrated to the preferred candidate"
   },
   "vault_recovery_back_home": {
     "message": "Back to overview",

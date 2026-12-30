@@ -10,8 +10,10 @@ export type DoorhangerOffer =
         pending: PendingDoorhangerCredential;
         /** Perfect matches that need an update (password and/or identity drift). Empty => Add only. */
         updateCandidates: DecryptedPartialCredentialData[];
-        /** First update candidate guid, or null when Add-only. */
-        preselectedGuid: string | null;
+        /** Key of the first update candidate (unique across vaults), or null when Add-only. */
+        preselectedKey: string | null;
+        /** Vaults that could not be checked, so they may already contain the login. */
+        uncheckedVaultNames: string[];
     };
 
 /**
@@ -79,10 +81,13 @@ export class DoorhangerMatchService {
      * - Any identical perfect match -> hide (nothing to save/update)
      * - Perfect matches with password/identity drift -> Update candidates (add still offered by UI)
      * - Zero perfect matches -> show Add only
+     *
+     * @param uncheckedVaultNames vaults whose credentials are missing in urlMatchedCredentials, passed on to warn the user
      */
     public static resolveOffer = (
         pending: PendingDoorhangerCredential,
-        urlMatchedCredentials: DecryptedPartialCredentialData[]
+        urlMatchedCredentials: DecryptedPartialCredentialData[],
+        uncheckedVaultNames: string[] = []
     ): DoorhangerOffer => {
         const perfectMatches = urlMatchedCredentials.filter((credential) =>
             DoorhangerMatchService.isPerfectMatch(credential, pending)
@@ -100,7 +105,8 @@ export class DoorhangerMatchService {
             show: true,
             pending,
             updateCandidates,
-            preselectedGuid: updateCandidates[0]?.guid ?? null
+            preselectedKey: updateCandidates[0]?.key ?? null,
+            uncheckedVaultNames
         };
     }
 }

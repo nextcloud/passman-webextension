@@ -1,4 +1,9 @@
-import ExtensionSettingsService, { ExtensionSettingsOptions } from "~/services/ExtensionSettingsService";
+import SyncedVaultService, {
+    type LoadVaultFailure,
+    type SyncedVaultInfo,
+    type VaultSelection
+} from "~/services/SyncedVaultService";
+import { buildCredentialKey, type CredentialRef, type VaultRef } from "~/lib/credentialRef";
 import PassmanClientService from "~/services/PassmanClientService";
 import type Credential from "@binsky/passman-client-ts/lib/Model/Credential";
 import { CustomCredentialFilterService } from "~/services/CustomCredentialFilterService";
@@ -21,11 +26,17 @@ export enum GetCredentialsListMessagingFilterType {
 export type GetCredentialsListMessagingConfiguration = {
     filterText: string,
     filterType: GetCredentialsListMessagingFilterType,
-    getCachedIfPossible: boolean
+    getCachedIfPossible: boolean,
+    /** Vaults to list the credentials of. Defaults to the vault scope of the extension settings. */
+    vaults?: VaultSelection
 }
 
-export type DecryptedPartialCredentialData = {
-    guid: string,
+/** Vault an item of the response belongs to. */
+export type NamedVaultRef = VaultRef & { vaultName: string };
+
+export type DecryptedPartialCredentialData = CredentialRef & NamedVaultRef & {
+    /** Unique across all vaults (see {@link buildCredentialKey}), unlike the guid. */
+    key: string,
     label: string | null,
     username: string | null,
     email: string | null,
@@ -38,42 +49,64 @@ export type DecryptedPartialCredentialData = {
 }
 
 /** Non-secret identity of a credential with malformed (non-string) decrypted field values. */
-export type MalformedFieldDataCredential = {
+export type MalformedFieldDataCredential = NamedVaultRef & {
     guid: string,
     label: string,
     malformedFields: string[]
 }
 
+/** A vault whose credentials are missing in the response. */
+export type FailedVault = NamedVaultRef & { reason: LoadVaultFailure['status'] };
+
 export type GetCredentialsListMessagingResponse = {
+    /** True if at least one of the requested vaults could be read, see {@link failedVaults} for the others. */
     status: boolean,
     errorMessage: string | null,
     decryptedPartialCredentialData: DecryptedPartialCredentialData[],
     invalidUrlProvided: boolean | null,
     /** Credentials remembered because a filter skipped them after an encryption error. Empty when this request did not read the store. */
-    encryptionErrorSkippedCredentials: SkippedEncryptionErrorCredential[],
+    failedVaults: FailedVault[],
+    encryptionErrorSkippedCredentials: (SkippedEncryptionErrorCredential & NamedVaultRef)[],
     /**
-     * Not deleted, visible credentials of the vault, where malformed field data has been detected so far.
+     * Not deleted, visible credentials of the vaults, where malformed field data has been detected so far.
      * Only covers fields that have been decrypted (read), like the listed fields of this response.
      */
     malformedFieldDataCredentials: MalformedFieldDataCredential[]
 }
 
+const toNamedVaultRef = (vaultInfo: SyncedVaultInfo): NamedVaultRef => ({
+    connectionId: vaultInfo.connectionId,
+    vaultGuid: vaultInfo.guid,
+    vaultName: vaultInfo.name
+});
+
+const toMalformedFieldDataCredential = (credential: Credential, vaultInfo: SyncedVaultInfo): MalformedFieldDataCredential => ({
+    ...toNamedVaultRef(vaultInfo),
+    guid: credential.guid,
+    label: typeof credential.label === 'string' ? credential.label : '',
+    malformedFields: [...credential.getMalformedFields()]
+});
+
 /**
  * Collects credentials with detected malformed field data, that vault recovery would scan (not hidden, not deleted).
  */
-export function collectMalformedFieldDataCredentials(credentials: Credential[]): MalformedFieldDataCredential[] {
+export function collectMalformedFieldDataCredentials(credentials: Credential[], vaultInfo: SyncedVaultInfo): MalformedFieldDataCredential[] {
     return credentials
         .filter((credential) => !credential.hidden && !CredentialFilterService.isDeleted(credential) && credential.hasMalformedFieldData())
-        .map((credential) => ({
-            guid: credential.guid,
-            label: typeof credential.label === 'string' ? credential.label : '',
-            malformedFields: [...credential.getMalformedFields()]
-        }));
+        .map((credential) => toMalformedFieldDataCredential(credential, vaultInfo));
 }
 
-export function toDecryptedPartialCredentialData(credential: Credential, forPicker: boolean = false): DecryptedPartialCredentialData {
+export function toDecryptedPartialCredentialData(
+    credential: Credential,
+    vaultInfo: SyncedVaultInfo,
+    forPicker: boolean = false
+): DecryptedPartialCredentialData {
+    const vaultRef = toNamedVaultRef(vaultInfo);
+    const key = buildCredentialKey({ ...vaultRef, guid: credential.guid });
     if (forPicker) {
         return {
+            ...vaultRef,
+            key,
             guid: credential.guid,
             label: credential.label,
             username: credential.username,
@@ -87,6 +120,8 @@ export function toDecryptedPartialCredentialData(credential: Credential, forPick
         };
     }
     return {
+        ...vaultRef,
+        key,
         guid: credential.guid,
         label: credential.label,
         username: credential.username,
@@ -103,15 +138,22 @@ export function toDecryptedPartialCredentialData(credential: Credential, forPick
 }
 
 onMessage('getPartiallyDecryptedFilteredCredentialsList', async (message) => {
-    let status = false;
-    let errorMessage = null;
-    let filteredCredentials: Credential[] = [];
-    let decryptedPartialCredentialData: DecryptedPartialCredentialData[] = [];
+    let errorMessage: string | null = null;
     let invalidUrlProvided: boolean | null = null;
-    let encryptionErrorSkippedCredentials: SkippedEncryptionErrorCredential[] = [];
-    let malformedFieldDataCredentials: MalformedFieldDataCredential[] = [];
-    let vaultCredentials: Credential[] = [];
-    const skippedEncryptionErrors: Credential[] = [];
+    const decryptedPartialCredentialData: DecryptedPartialCredentialData[] = [];
+    const failedVaults: FailedVault[] = [];
+    const encryptionErrorSkippedCredentials: (SkippedEncryptionErrorCredential & NamedVaultRef)[] = [];
+    const malformedFieldDataCredentials: MalformedFieldDataCredential[] = [];
+
+    const createResponse = (status: boolean): GetCredentialsListMessagingResponse => ({
+        status,
+        errorMessage,
+        decryptedPartialCredentialData,
+        invalidUrlProvided,
+        failedVaults,
+        encryptionErrorSkippedCredentials,
+        malformedFieldDataCredentials
+    });
 
     const body = message.data;
     const filterTextIsString = typeof body?.filterText === 'string';
@@ -122,106 +164,109 @@ onMessage('getPartiallyDecryptedFilteredCredentialsList', async (message) => {
 
     if (invalidBody) {
         errorMessage = i18n.getMessage('invalid_request_check_body');
-    } else {
-        await PassmanClientService.getBackendPassmanClient().then(async (backendPassmanClient) => {
-            if (backendPassmanClient) {
-                return await ExtensionSettingsService.getPartialExtensionSettings(ExtensionSettingsOptions.defaultVaultInfo).then(async (defaultVaultInfo) => {
-                    if (!defaultVaultInfo) {
-                        errorMessage = i18n.getMessage('could_not_get_default_vault_info');
-                        return;
-                    }
-
-                    try {
-                        const getCachedIfPossible = body.getCachedIfPossible ?? true;
-
-                        if (getCachedIfPossible === false && defaultVaultInfo.guid) {
-                            try {
-                                // clear all stored encryption errors since we'll do a full refresh now
-                                await EncryptionErrorSkippedCredentialStore.clear(defaultVaultInfo.guid);
-                            } catch (exception) {
-                                logger.error('[getPartiallyDecryptedFilteredCredentialsList] failed to clear skipped encryption errors', exception);
-                            }
-                        }
-
-                        let myVault = await backendPassmanClient.getFullVaultByGuid(defaultVaultInfo.guid, getCachedIfPossible);
-                        if (myVault && myVault.testVaultKey(defaultVaultInfo.password)) {
-                            myVault.vaultKey = defaultVaultInfo.password;
-                            if (myVault.credentials.length <= 1) {
-                                // should not be needed, but having no custom credential here could lead to an caching issue
-                                logger.log("refresh vault");
-                                await myVault.refresh();
-                            }
-
-                            const onEncryptionErrorSkippedCredential = (credential: Credential) => {
-                                skippedEncryptionErrors.push(credential);
-                            };
-
-                            if (body.filterType === GetCredentialsListMessagingFilterType.SEARCH_BY_URL) {
-                                const filterResult = await CustomCredentialFilterService.getCredentialsByUrl(
-                                    body.filterText,
-                                    myVault.credentials,
-                                    onEncryptionErrorSkippedCredential
-                                );
-                                if (filterResult === null) {
-                                    // an empty result for an invalid URL is not an error, but we need to know about it, like in the IndexPage UI
-                                    invalidUrlProvided = true;
-                                } else {
-                                    filteredCredentials = filterResult;
-                                }
-                            } else {
-                                filteredCredentials = CredentialFilterService.getFilteredCredentials(
-                                    myVault.credentials,
-                                    FILTERS.SHOW_ALL,
-                                    body.filterText,
-                                    undefined,
-                                    undefined,
-                                    onEncryptionErrorSkippedCredential
-                                );
-                            }
-
-                            vaultCredentials = myVault.credentials;
-                            status = true;
-                        } else {
-                            errorMessage = i18n.getMessage('could_not_decrypt_vault');
-                        }
-                    } catch (exception) {
-                        logger.error('[getPartiallyDecryptedFilteredCredentialsList] background message handler failed to get, decrypt or filter the vault credentials', exception);
-                        errorMessage = i18n.getMessage('could_not_get_or_decrypt_vault');
-                    } finally {
-                        if (defaultVaultInfo.guid) {
-                            try {
-                                encryptionErrorSkippedCredentials = await EncryptionErrorSkippedCredentialStore.merge(defaultVaultInfo.guid, skippedEncryptionErrors);
-                            } catch (exception) {
-                                logger.error('[getPartiallyDecryptedFilteredCredentialsList] failed to store skipped encryption errors', exception);
-                            }
-                        }
-                    }
-                });
-            }
-        });
-        for (const filteredCredential of filteredCredentials) {
-            decryptedPartialCredentialData.push(toDecryptedPartialCredentialData(filteredCredential));
-
-            // may won't cover all credentials with malformed field data, but it's a better solution than adding another loop (see comment below)
-            if (filteredCredential.hasMalformedFieldData()) {
-                malformedFieldDataCredentials.push({
-                    guid: filteredCredential.guid,
-                    label: typeof filteredCredential.label === 'string' ? filteredCredential.label : '',
-                    malformedFields: [...filteredCredential.getMalformedFields()]
-                });
-            }
-        }
-        // after building the response data, since that decrypts (and thereby checks) the listed fields
-        // this would be the best and most reliable solution, but would add up to the response time every time the extension is opened
-        // malformedFieldDataCredentials = collectMalformedFieldDataCredentials(vaultCredentials);
+        return createResponse(false);
     }
 
-    return {
-        status,
-        errorMessage,
-        decryptedPartialCredentialData,
-        invalidUrlProvided,
-        encryptionErrorSkippedCredentials,
-        malformedFieldDataCredentials
-    };
+    const backendPassmanClient = await PassmanClientService.getBackendPassmanClient();
+    if (!backendPassmanClient) {
+        return createResponse(false);
+    }
+
+    const vaultInfos = await SyncedVaultService.resolveVaultInfos(body.vaults);
+    if (vaultInfos.length === 0) {
+        errorMessage = typeof body.vaults === 'object'
+            ? i18n.getMessage('could_not_get_selected_vault_by_guid')
+            : i18n.getMessage('could_not_get_default_vault_info');
+        return createResponse(false);
+    }
+
+    // The skipped credentials store reads and rewrites the entries of all vaults at once, so never access it in parallel
+    if (body.getCachedIfPossible === false) {
+        for (const vaultInfo of vaultInfos) {
+            try {
+                // clear all stored encryption errors since we'll do a full refresh now
+                await EncryptionErrorSkippedCredentialStore.clear(vaultInfo.guid);
+            } catch (exception) {
+                logger.error('[getPartiallyDecryptedFilteredCredentialsList] failed to clear skipped encryption errors', exception);
+            }
+        }
+    }
+
+    const loadResults = await SyncedVaultService.loadVaults(backendPassmanClient, vaultInfos, {
+        cached: body.getCachedIfPossible,
+        // should not be needed, but having no custom credential here could lead to an caching issue
+        refreshIfEmpty: 'network'
+    });
+
+    for (const loadResult of loadResults) {
+        const vaultInfo = loadResult.vaultInfo;
+        const namedVaultRef = toNamedVaultRef(vaultInfo);
+        const skippedEncryptionErrors: Credential[] = [];
+
+        if (loadResult.status === 'unlocked') {
+            try {
+                const onEncryptionErrorSkippedCredential = (credential: Credential) => {
+                    skippedEncryptionErrors.push(credential);
+                };
+                const vaultCredentials = loadResult.vault.credentials;
+                const filteredCredentials = body.filterType === GetCredentialsListMessagingFilterType.SEARCH_BY_URL
+                    ? await CustomCredentialFilterService.getCredentialsByUrl(
+                        body.filterText,
+                        vaultCredentials,
+                        onEncryptionErrorSkippedCredential
+                    )
+                    : CredentialFilterService.getFilteredCredentials(
+                        vaultCredentials,
+                        FILTERS.SHOW_ALL,
+                        body.filterText,
+                        undefined,
+                        undefined,
+                        onEncryptionErrorSkippedCredential
+                    );
+
+                if (filteredCredentials === null) {
+                    // an empty result for an invalid URL is not an error, but we need to know about it, like in the IndexPage UI
+                    invalidUrlProvided = true;
+                }
+
+                const vaultItems: DecryptedPartialCredentialData[] = [];
+                const vaultMalformedCredentials: MalformedFieldDataCredential[] = [];
+                for (const filteredCredential of filteredCredentials ?? []) {
+                    vaultItems.push(toDecryptedPartialCredentialData(filteredCredential, vaultInfo));
+
+                    // Checked after building the response item, since that decrypts (and thereby checks) the listed fields.
+                    // May won't cover all credentials with malformed field data. Using collectMalformedFieldDataCredentials would be
+                    // the most reliable solution, but would add up to the response time every time the extension is opened.
+                    if (filteredCredential.hasMalformedFieldData()) {
+                        vaultMalformedCredentials.push(toMalformedFieldDataCredential(filteredCredential, vaultInfo));
+                    }
+                }
+                // not via push(...items), since that is limited by the maximum amount of function arguments
+                vaultItems.forEach((item) => decryptedPartialCredentialData.push(item));
+                vaultMalformedCredentials.forEach((item) => malformedFieldDataCredentials.push(item));
+            } catch (exception) {
+                logger.error('[getPartiallyDecryptedFilteredCredentialsList] failed to filter the vault credentials', exception);
+                failedVaults.push({ ...namedVaultRef, reason: 'failed' });
+            }
+        } else {
+            failedVaults.push({ ...namedVaultRef, reason: loadResult.status });
+        }
+
+        try {
+            const skippedCredentials = await EncryptionErrorSkippedCredentialStore.merge(vaultInfo.guid, skippedEncryptionErrors);
+            for (const skippedCredential of skippedCredentials) {
+                encryptionErrorSkippedCredentials.push({ ...skippedCredential, ...namedVaultRef });
+            }
+        } catch (exception) {
+            logger.error('[getPartiallyDecryptedFilteredCredentialsList] failed to store skipped encryption errors', exception);
+        }
+    }
+
+    const status = failedVaults.length < vaultInfos.length;
+    if (!status) {
+        errorMessage = failedVaults[0].reason === 'wrong_password'
+            ? i18n.getMessage('could_not_decrypt_vault')
+            : i18n.getMessage('could_not_get_or_decrypt_vault');
+    }
+    return createResponse(status);
 });

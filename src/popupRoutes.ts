@@ -22,7 +22,7 @@ const routes = {
     '/unlock': Unlock,
 
     '/home': IndexPage,
-    '/credential/edit/:guid': CredentialEdit,
+    '/credential/edit/:vaultGuid/:guid': CredentialEdit,
     '/credential/add': CredentialAdd,
 
     '/generator': PasswordGenerator,
