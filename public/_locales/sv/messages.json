@@ -60,7 +60,7 @@
         "description": "Toggle advanced options"
     },
     "use_generated_password": {
-        "message": "Använd det genererade lösenordet",
+        "message": "Använd lösenordet",
         "description": "Use password"
     },
     "add_hint": {
@@ -160,7 +160,7 @@
         "description": "Password"
     },
     "detected_new_login": {
-        "message": "Ny inloggning identifierades",
+        "message": "Ny inloggning upptäcktes",
         "description": "Detected new login"
     },
     "detected_changed_login": {
@@ -540,7 +540,7 @@
         "description": "Invalid one time password configuration"
     },
     "otp_secret": {
-        "message": "OTP-hemlighet",
+        "message": "Hemlig OTP-nyckel",
         "description": "OTP secret"
     },
     "otp_clear_all": {
@@ -556,7 +556,7 @@
         "description": "OTP type"
     },
     "digits": {
-        "message": "Siffror",
+        "message": "Antal siffror",
         "description": "OTP digits"
     },
     "period": {
@@ -608,7 +608,7 @@
         "description": "Mark credential as deleted button label"
     },
     "select_password_picker_default_tab": {
-        "message": "När lösenordsväljaren inte hittar några inloggningsuppgifter går den till:",
+        "message": "När lösenordsväljaren inte hittar några inloggningsuppgifter öppnar den följande:",
         "description": "Select password picker default tab"
     },
     "no_vaults": {
@@ -636,7 +636,7 @@
         "description": "Search"
     },
     "edit_insufficient_permissions": {
-        "message": "Du har inte behörighet att redigera den här inloggningsuppgiften.",
+        "message": "Du har inte behörighet att redigera de här inloggningsuppgifterna.",
         "description": "You don't have permissions to edit this credential."
     },
     "invalid_server_settings": {
@@ -896,11 +896,11 @@
         "description": "Select option label for inheriting from global settings"
     },
     "page_rules_force_enable": {
-        "message": "Tvinga aktivering",
+        "message": "Aktivera alltid",
         "description": "Select option label for forcing setting to enabled"
     },
     "page_rules_force_disable": {
-        "message": "Tvinga inaktivering",
+        "message": "Inaktivera alltid",
         "description": "Select option label for forcing setting to disabled"
     },
     "page_rules_selected_rule": {
@@ -972,7 +972,7 @@
         "description": "Enable form detection by mutation observer"
     },
     "enable_form_detection_by_mutation_observer_description": {
-        "message": "Den effektivaste men också mest resurskrävande metoden för att identifiera dynamiskt tillagda formulär och inmatningsfält vid DOM-ändringar",
+        "message": "Den effektivaste men också mest resurskrävande metoden för att identifiera dynamiskt tillagda formulär och inmatningsfält vid DOM-ändringar.",
         "description": "Description for detection by mutation observer"
     },
     "page_rules_global_value_enabled": {
@@ -1036,7 +1036,7 @@
         "description": "Offline cache backend option: volatile in-memory model store (cleared when the extension background script restarts)"
     },
     "offline_cache_memory_mode_notice": {
-        "message": "Minnescache används. Cachade valv försvinner när tilläggets bakgrundsskript startas om; de läses in från servern vid behov.",
+        "message": "Minnescache används. De cachade valven försvinner när tilläggets bakgrundsskript startas om och läses in från servern vid behov.",
         "description": "Amber notice when effective offline cache backend is memory"
     },
     "offline_cache_forced_fallback_notice": {
@@ -1156,7 +1156,7 @@
         "description": "Trade-off hint under the auto-unlock checkbox"
     },
     "enable_auto_unlock_lock_note": {
-        "message": "När tillägget låses stängs automatisk upplåsning av. Aktivera den här igen efteråt.",
+        "message": "När tillägget låses stängs automatisk upplåsning av. Aktivera funktionen igen här efteråt.",
         "description": "Note that an explicit lock permanently disables auto-unlock until the user re-enables it"
     },
     "enable_auto_unlock_local_fallback_notice": {
@@ -1524,7 +1524,7 @@
         "description": "Label for doorhanger layout dropdown"
     },
     "doorhanger_layout_description": {
-        "message": "Kortet flyter i ett hörn. Översta raden är en banner som täcker hela sidans bredd.",
+        "message": "Kortet visas i ett hörn. Toppfältet är en banderoll som sträcker sig över hela sidans bredd.",
         "description": "Help text for doorhanger layout setting"
     },
     "doorhanger_layout_card": {
@@ -1540,7 +1540,7 @@
         "description": "Label for doorhanger gravity/position dropdown"
     },
     "doorhanger_gravity_description": {
-        "message": "Välj kortets hörn eller innehållets justering i toppfältet.",
+        "message": "Välj hörn för kortet eller justering av innehållet i toppfältet.",
         "description": "Help text for doorhanger gravity setting"
     },
     "doorhanger_gravity_top_right": {
@@ -1672,7 +1672,7 @@
         "description": "Notice above the recovered credential field preview in the vault recovery tool"
     },
     "vault_recovery_ok_detail": {
-        "message": "Den här inloggningsuppgiften kan redan dekrypteras med det önskade lösenordet. Därför finns ingen återställning att förhandsgranska.",
+        "message": "De här inloggningsuppgifterna kan redan dekrypteras med det önskade lösenordet. Därför finns ingen återställning att förhandsgranska.",
         "description": "Shown when expanding a healthy credential in the vault recovery scan results"
     },
     "vault_recovery_file_hits_title": {
@@ -1904,7 +1904,7 @@
         "description": "Shown after a successful Passman JSON export download in the vault recovery tool"
     },
     "vault_recovery_shared_with_us_hint": {
-        "message": "Om du väljer detta kopieras uppgiften till destinationen som en ny inloggningsuppgift som du äger. Den ursprungliga delningen ändras inte.",
+        "message": "Om du väljer detta kopieras uppgiften till målet som nya inloggningsuppgifter som du äger. Den ursprungliga delningen lämnas orörd.",
         "description": "Hint next to a shared-with-us credential explaining that selecting it copies it as owned, for the new-vault / JSON destinations"
     },
     "vault_recovery_file_status_ok": {
