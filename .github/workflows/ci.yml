@@ -119,7 +119,7 @@ jobs:
             ".output/passman-webextension_sources-mv3-prod_${TAG}.zip"
 
       - name: Create release
-        uses: softprops/action-gh-release@v3.0.6
+        uses: softprops/action-gh-release@v3.1.0
         with:
           name: Release ${{ github.ref_name }}
           body: Release ${{ github.ref_name }} of the Passman Webextension
